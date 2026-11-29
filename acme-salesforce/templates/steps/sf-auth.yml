@@ -1,0 +1,18 @@
+# Placeholder auth step template (Module 6 fills this in with JWT + secure files)
+parameters:
+  - name: alias
+    type: string
+    default: ci
+  - name: username
+    type: string
+  - name: clientId
+    type: string
+  - name: keyFile
+    type: string
+    default: server.key
+
+steps:
+  - script: |
+      echo "TODO (Module 6): download secure file ${{ parameters.keyFile }}"
+      echo "TODO: sf org login jwt --client-id ... --jwt-key-file ${{ parameters.keyFile }} --username ${{ parameters.username }} --alias ${{ parameters.alias }}"
+    displayName: 'Salesforce JWT auth (placeholder)'

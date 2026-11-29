@@ -1,0 +1,14 @@
+{
+  "name": "acme-salesforce",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Acme Project Portfolio — sample Salesforce app for the DevOps Mastery course",
+  "scripts": {
+    "lint": "echo \"Add ESLint when you introduce more LWC (Module 4)\"",
+    "test:unit": "echo \"Add LWC Jest in the Quality module\"",
+    "prettier": "echo \"Optional: npx prettier --write '**/*.{cls,cmp,component,css,html,js,json,md,page,trigger,xml,yaml,yml}'\""
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

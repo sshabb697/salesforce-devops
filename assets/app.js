@@ -96,6 +96,7 @@
         <div class="callout info" style="margin-top:16px;background:rgba(255,255,255,.12);border-left-color:#fff;color:#fff">
           📤 <b>Students:</b> bookmark this page — no install needed. Progress stays in your browser.
           Instructors: push to <code>main</code> and share the GitHub Pages URL (see README).
+          Hands-on app: deploy the sample project in <code>acme-salesforce/</code> (see <a href="#setup" style="color:#fff;text-decoration:underline">Setup</a>).
         </div>
         <div class="stats">
           <div class="stat"><b>${days.length}</b>Daily sessions</div>
@@ -114,6 +115,8 @@
           <div class="concept"><h4>❓ Quick quiz</h4><p>Instant feedback with explanations.</p></div>
           <div class="concept"><h4>🧪 Lab</h4><p>Step-by-step practice with a checklist, a way to verify it and a stretch challenge.</p></div>
         </div>
+        <div class="callout ok">📦 <b>Shared sample app:</b> <code>acme-salesforce/</code> is a ready DX project (Project__c, Apex, LWC, Flow, CI starters).
+          Use one app across CLI → GitHub → Azure DevOps → Copado instead of reinventing metadata every module.</div>
         <div class="callout info">👩‍🏫 Turn on <b>Trainer mode</b> (top right) to see timings, talking points and discussion prompts for teaching each session.</div>
       </div>
       <h2>📚 Modules</h2>

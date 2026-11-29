@@ -132,9 +132,9 @@ git restore <file>       # discard unstaged edits` }],
       ],
       lab: {
         title: 'Build a 4-commit local album',
-        goal: 'Create acme-salesforce locally with at least 4 meaningful commits. Do NOT create GitHub yet.',
+        goal: 'Create a local Git history for Acme (empty folder <b>or</b> the course sample in <code>acme-salesforce/</code>) with at least 4 meaningful commits. Do NOT create GitHub yet.',
         steps: [
-          ['Create folder and init.', 'mkdir acme-salesforce && cd acme-salesforce\ngit init\ngit branch -M main'],
+          ['Create folder and init (or cd into the course sample).', '# Option A — course sample (recommended):\ncd acme-salesforce\ngit init\ngit branch -M main\n\n# Option B — empty folder:\nmkdir acme-salesforce && cd acme-salesforce\ngit init\ngit branch -M main'],
           ['Commit README.', 'echo "# Acme Salesforce" > README.md\ngit add README.md\ngit commit -m "docs: add README"'],
           'Add <code>notes/environments.md</code> with your Day 5 environment ideas and commit.',
           'Edit README twice more; commit after each edit with clear messages.',

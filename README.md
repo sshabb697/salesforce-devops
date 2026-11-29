@@ -54,6 +54,20 @@ GitHub Actions republishes the site automatically. Refresh the Course URL after 
 
 ---
 
+## Hands-on sample app (`acme-salesforce/`)
+
+A ready Salesforce DX project (**Acme Project Portfolio**) lives in [`acme-salesforce/`](acme-salesforce/). Use it for interactive labs with Salesforce CLI, GitHub, Azure DevOps, and Copado.
+
+```powershell
+cd acme-salesforce
+sf org login web --alias acme-dev --set-default
+sf project deploy start --source-dir force-app --target-org acme-dev --test-level RunLocalTests --wait 30
+sf org assign permset --name Project_User --target-org acme-dev
+sf org open --path /lightning/app/c__Acme_Projects --target-org acme-dev
+```
+
+Details: [`acme-salesforce/README.md`](acme-salesforce/README.md) · tooling guide: [`acme-salesforce/docs/TOOLING.md`](acme-salesforce/docs/TOOLING.md)
+
 ## Run locally (optional)
 
 ```powershell

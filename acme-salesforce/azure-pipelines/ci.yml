@@ -1,0 +1,25 @@
+# Starter Azure Pipeline — expand in Module 6
+trigger:
+  branches:
+    include: [main, develop]
+pr:
+  branches:
+    include: [main, develop]
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - checkout: self
+
+  - script: |
+      echo "DX project:"
+      cat sfdx-project.json
+      test -f force-app/main/default/objects/Project__c/Project__c.object-meta.xml
+      test -f force-app/main/default/classes/ProjectService.cls
+      echo "Required Acme metadata present."
+    displayName: Smoke check project shape
+
+  # After Module 6 secure-file / JWT labs, add:
+  # - template: ../templates/steps/sf-auth.yml
+  # - script: sf project deploy start --source-dir force-app --dry-run --test-level RunLocalTests --wait 30

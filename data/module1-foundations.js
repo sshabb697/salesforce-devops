@@ -527,19 +527,20 @@ force-app/main/default/
         title: 'Explore metadata in your org',
         goal: 'Create a few components by clicks and see how they look as metadata files.',
         steps: [
-          'In your Dev org, create a custom object <code>Project__c</code> with fields <code>Status__c</code> (picklist) and <code>Budget__c</code> (currency).',
-          'Create a permission set <code>Project_User</code> that grants access to the object and fields.',
+          '<b>Option A (clicks):</b> In your Dev org, create custom object <code>Project__c</code> with fields <code>Status__c</code> (picklist) and <code>Budget__c</code> (currency), plus permission set <code>Project_User</code>.',
+          '<b>Option B (faster / recommended for later modules):</b> deploy the course sample from <code>acme-salesforce/</code> with Salesforce CLI (see Setup checklist) so you already have Project__c, Milestone__c, Apex, LWC and Flow.',
           'Open Workbench (workbench.developerforce.com) → Info → Metadata Types & Components, and browse <code>CustomObject</code>.',
           'Open the Metadata Coverage Report and find two metadata types that are <b>not</b> supported by the Metadata API.',
-          'Start a "Manual Steps Runbook" document that lists those types.'
+          'Start a "Manual Steps Runbook" document that lists those types.',
+          'Open <code>acme-salesforce/force-app/main/default/objects/Project__c/fields/Budget__c.field-meta.xml</code> in VS Code and compare it to what you see in Setup.'
         ],
-        verify: 'You can find Project__c in Workbench metadata, and your runbook has at least 2 entries.',
+        verify: 'You can find Project__c in Workbench (or in the sample folder), and your runbook has at least 2 entries.',
         challenge: 'Find out what happens when you deploy a Profile that references a field not in the package.'
       },
       teach: [
-        'Use the house blueprint analogy, then show a real field-meta.xml so learners see that "clicks become XML".',
+        'Use the house blueprint analogy, then show a real field-meta.xml from <code>acme-salesforce/</code> so learners see that "clicks become XML".',
         'Demo the difference between a Profile and a Permission Set file size.',
-        'Keep the Project__c object, because it is reused in later labs.'
+        'Keep/deploy Project__c — it is reused in CLI, GitHub, Azure DevOps and Copado labs.'
       ]
     },
     {

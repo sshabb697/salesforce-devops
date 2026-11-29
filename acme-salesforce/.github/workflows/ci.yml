@@ -1,0 +1,49 @@
+# Starter workflow — expand in Module 5 (GitHub Actions)
+name: Acme CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  smoke:
+    name: Project smoke checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show project shape
+        run: |
+          echo "DX project:"
+          cat sfdx-project.json
+          echo ""
+          echo "Source tree (top):"
+          find force-app -maxdepth 4 -type d | head -n 40
+
+      - name: Ensure key metadata files exist
+        run: |
+          test -f force-app/main/default/objects/Project__c/Project__c.object-meta.xml
+          test -f force-app/main/default/classes/ProjectService.cls
+          test -f force-app/main/default/permissionsets/Project_User.permissionset-meta.xml
+          echo "Required Acme metadata present."
+
+  # Uncomment after Module 5 JWT / CLI auth labs:
+  # validate:
+  #   needs: smoke
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #     - uses: actions/setup-node@v4
+  #       with: { node-version: '20' }
+  #     - run: npm install --global @salesforce/cli
+  #     - name: Auth + validate deploy
+  #       env:
+  #         SF_CONSUMER_KEY: ${{ secrets.SF_CONSUMER_KEY }}
+  #         SF_USERNAME: ${{ secrets.SF_USERNAME }}
+  #       run: |
+  #         echo "${{ secrets.SF_JWT_KEY }}" > server.key
+  #         sf org login jwt --client-id "$SF_CONSUMER_KEY" --jwt-key-file server.key \
+  #           --username "$SF_USERNAME" --alias ci --set-default
+  #         sf project deploy start --source-dir force-app --dry-run --test-level RunLocalTests --wait 30

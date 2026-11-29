@@ -1,0 +1,6 @@
+# Default owners — replace with your GitHub usernames
+* @YOUR_GITHUB_USERNAME
+
+# Security-sensitive metadata
+/force-app/main/default/permissionsets/ @YOUR_GITHUB_USERNAME
+/force-app/main/default/profiles/ @YOUR_GITHUB_USERNAME

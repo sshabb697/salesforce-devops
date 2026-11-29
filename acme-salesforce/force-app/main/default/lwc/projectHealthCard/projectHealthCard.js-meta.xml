@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Project Health Card</masterLabel>
+    <description>Simple health badge for Acme Projects — used in quality and capstone labs.</description>
+    <targets>
+        <target>lightning__AppPage</target>
+        <target>lightning__RecordPage</target>
+        <target>lightning__HomePage</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__RecordPage,lightning__AppPage,lightning__HomePage">
+            <property name="health" type="String" default="Green" label="Health"/>
+            <property name="projectName" type="String" default="Sample Project" label="Project Name"/>
+            <property name="status" type="String" default="Open" label="Status"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

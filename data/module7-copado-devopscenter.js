@@ -113,7 +113,7 @@ flowchart LR
           'Add a static analysis gate and an Apex test gate (coverage threshold of 80%) on promotions to Production.',
           'Add a manual approval gate for the Release Manager.',
           'Try to promote a story with a PMD violation and confirm that it is blocked.',
-          'Create a Data Deploy template for Account → Project__c reference records.',
+          'Use the course sample in <code>acme-salesforce/</code> (Project__c + Milestone__c + Project_User). Create a Data Deploy template for Project__c using <code>Project_Code__c</code> (see <code>data/projects.csv</code>).',
           'Deploy the template from UAT to a Dev org.'
         ],
         verify: 'The gate blocks the bad story, and the data template moves related records.',

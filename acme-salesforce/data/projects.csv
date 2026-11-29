@@ -1,0 +1,6 @@
+Name,Project_Code__c,Status__c,Budget__c,Health__c,Start_Date__c,End_Date__c
+Website Refresh,WEB-001,In Progress,25000,Green,2026-01-15,2026-06-30
+Mobile App Launch,MOB-002,Open,80000,Yellow,2026-03-01,2026-09-15
+Data Cleanse,DATA-003,On Hold,12000,Yellow,2026-02-01,2026-04-30
+Customer Portal,PORT-004,Closed,45000,Green,2025-06-01,2025-12-15
+AI Pilot,AI-005,In Progress,150000,Red,2026-01-01,2026-02-28

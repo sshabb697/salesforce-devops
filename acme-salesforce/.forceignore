@@ -1,0 +1,22 @@
+# Local tooling / non-metadata
+**/.eslintrc.json
+**/jsconfig.json
+**/.prettierrc
+
+# LWC Jest (when added in Quality module)
+**/__tests__/**
+
+# Repo / docs / CI (not Salesforce metadata)
+.git/**
+.github/**
+azure-pipelines/**
+templates/**
+docs/**
+scripts/**
+data/**
+README.md
+CODEOWNERS
+package.json
+package-lock.json
+.gitignore
+.forceignore

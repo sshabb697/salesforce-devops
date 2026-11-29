@@ -35,15 +35,16 @@ sf org open --target-org acme-dev` }],
       ],
       lab: {
         title: 'Set up your DX project',
-        goal: 'Create a DX project inside your Git repo and connect both orgs.',
+        goal: 'Use the course sample app in <code>acme-salesforce/</code> (or generate a fresh DX project) and connect both orgs.',
         steps: [
-          'Inside your acme-salesforce repo, run <code>sf project generate</code> (or move the generated files into the repo).',
-          'Open <code>sfdx-project.json</code> and set <code>sourceApiVersion</code> to the latest version.',
-          'Log in to your Dev org as <code>acme-dev</code> and your second org as <code>acme-prod</code>.',
+          '<b>Recommended:</b> open the course folder <code>acme-salesforce/</code> — it already has Project__c, Apex, LWC, Flow, permission set, scripts and CI starters. Alternative: run <code>sf project generate --name acme-salesforce --template standard</code>.',
+          'Open <code>sfdx-project.json</code> and confirm <code>sourceApiVersion</code> (sample uses 62.0; update if your org is newer).',
+          'Log in to your Dev org as <code>acme-dev</code> and your second org as <code>acme-prod</code> (set Dev Hub on prod).',
           'Run <code>sf org list</code> and take a screenshot.',
-          'Commit the project skeleton on a feature branch and open a PR.'
+          'Deploy the sample: <code>sf project deploy start --source-dir force-app --target-org acme-dev --test-level RunLocalTests --wait 30</code>, then <code>sf org assign permset --name Project_User</code>.',
+          'Commit on a feature branch (if this folder is its own Git repo) and open a PR — or note the path for Module 2/5 remotes.'
         ],
-        verify: '<code>sf org list</code> shows both aliases as Connected.',
+        verify: '<code>sf org list</code> shows both aliases as Connected, and App Launcher shows <b>Acme Projects</b> in acme-dev.',
         challenge: 'Explore <code>sf commands --json</code> and <code>sf search</code> to discover commands.'
       },
       teach: ['Check that everyone completed setup before class. CLI install issues on corporate laptops eat time.']
