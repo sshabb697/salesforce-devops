@@ -1,5 +1,118 @@
 window.COURSE = { modules: [] };
 
+COURSE.projectGuide = {
+  title: 'Acme Project Portfolio — Visual Guide',
+  intro: 'This is the shared hands-on Salesforce app for the course. One simple “Project Portfolio” you deploy once, then reuse in Salesforce CLI, GitHub, Azure DevOps, and Copado labs.',
+  sections: [
+    {
+      title: 'What is this project?',
+      text: 'Imagine a small company app that tracks <b>Projects</b> for customers, breaks them into <b>Milestones</b>, and shows whether each project is healthy (Green / Yellow / Red). That is Acme. It is intentionally small so you can practice real DevOps without drowning in complexity.',
+      image: { src: 'assets/images/acme-project-overview.jpg', alt: 'Acme Project Portfolio overview poster', caption: 'Four jobs: track projects · milestones · health · practice DevOps' },
+      diagramTitle: 'Big picture flow',
+      diagram: `
+flowchart LR
+  USER["👤 Business user"] --> APP["📱 Acme Projects app"]
+  APP --> P["📂 Project__c"]
+  APP --> M["✅ Milestone__c"]
+  P --> H["🚦 Health<br/>Green / Yellow / Red"]
+  META["📐 Metadata in Git<br/>acme-salesforce/"] -. deploy .-> APP`
+    },
+    {
+      title: 'Data model (who owns what)',
+      text: '<b>Account</b> = customer company (standard). <b>Project__c</b> = a piece of work for that customer. <b>Milestone__c</b> = a step inside the project (created automatically as “Kickoff” by a Flow when you create a Project).',
+      image: { src: 'assets/images/acme-data-model.jpg', alt: 'Acme data model Account Project Milestone', caption: 'Account → Project → Milestone' },
+      image2: { src: 'assets/images/acme-data-model.svg', alt: 'SVG Acme data model poster', caption: 'Classroom poster — metadata vs data reminder at the bottom' },
+      diagramTitle: 'Objects & key fields',
+      diagram: `
+flowchart TB
+  ACC["🏢 Account<br/>Acme Corp"] --> PRJ["📁 Project__c<br/>Website Refresh"]
+  PRJ --> F1["Status__c · Budget__c · Health__c"]
+  PRJ --> F2["Project_Code__c · Start/End dates"]
+  PRJ --> MS["🧩 Milestone__c<br/>Kickoff · Due Date · Completed"]`
+    },
+    {
+      title: 'What is already built for you',
+      text: 'The folder <code>acme-salesforce/</code> already contains the blueprint (metadata) plus starter pipelines.',
+      bullets: [
+        ['Project__c + fields', 'Status, Budget, Health, Project Code, Account lookup, dates'],
+        ['Milestone__c', 'Child of Project (master-detail)'],
+        ['Apex + trigger + tests', 'ProjectService (no negative budgets), ProjectHealth (colour logic)'],
+        ['LWC projectHealthCard', 'Simple health badge for Lightning pages'],
+        ['Flow Project_Status_Defaults', 'Creates a Kickoff milestone after Project insert'],
+        ['Permission set Project_User', 'Access without editing Profiles'],
+        ['App Acme_Projects', 'App Launcher entry with Project & Milestone tabs'],
+        ['CI starters', '.github/workflows/ci.yml and azure-pipelines/ci.yml']
+      ],
+      diagramTitle: 'Inside the Git folder',
+      diagram: `
+flowchart TB
+  ROOT["📂 acme-salesforce"] --> FA["force-app/ — Salesforce metadata"]
+  ROOT --> CFG["config/ — scratch org recipe"]
+  ROOT --> DATA["data/projects.csv — sample records"]
+  ROOT --> SCR["scripts/ — deploy & scratch setup"]
+  ROOT --> GH[".github/ — GitHub Actions starter"]
+  ROOT --> ADO["azure-pipelines/ — Azure DevOps starter"]`
+    },
+    {
+      title: 'How to create it in Salesforce — two paths',
+      text: 'You can build Acme with Setup clicks (to learn) or deploy the ready project with the CLI (recommended for the rest of the course). Both end with the same kind of app.',
+      image: { src: 'assets/images/acme-create-paths.svg', alt: 'Two paths: clicks vs Git deploy', caption: 'Path A = learn by clicks · Path B = DevOps-ready deploy' },
+      image2: { src: 'assets/images/acme-create-by-clicks.jpg', alt: 'Create Acme by clicks in Setup steps', caption: 'Path A visual — Object Manager → fields → Milestone → permission set → app' }
+    },
+    {
+      title: 'Path B (recommended): deploy with Salesforce CLI',
+      text: 'This is the DevOps way: the blueprint lives in Git, and you push it into an org.',
+      image: { src: 'assets/images/acme-deploy-steps.jpg', alt: 'Six steps to deploy Acme into Salesforce', caption: 'Folder → CLI → Login → Deploy → Permission set → Open app' },
+      steps: [
+        ['Open the sample folder', 'cd acme-salesforce'],
+        ['Log in to your Dev org', 'sf org login web --alias acme-dev --set-default'],
+        ['Deploy metadata', 'sf project deploy start --source-dir force-app --target-org acme-dev --test-level RunLocalTests --wait 30'],
+        ['Assign access', 'sf org assign permset --name Project_User --target-org acme-dev'],
+        ['Open the app', 'sf org open --path /lightning/app/c__Acme_Projects --target-org acme-dev'],
+        ['Optional: load sample data', 'sf data upsert bulk --sobject Project__c --file data/projects.csv --external-id Project_Code__c --wait 10 --target-org acme-dev']
+      ],
+      diagramTitle: 'Deploy path',
+      diagram: `
+sequenceDiagram
+  participant You
+  participant CLI as Salesforce CLI
+  participant Org as acme-dev org
+  You->>CLI: login web (alias acme-dev)
+  You->>CLI: project deploy start (force-app)
+  CLI->>Org: send metadata + run tests
+  Org-->>CLI: Succeeded
+  You->>CLI: assign permset Project_User
+  You->>Org: App Launcher → Acme Projects`
+    },
+    {
+      title: 'Path A (learning): create with clicks',
+      text: 'Use this if you want to feel how Setup builds the same pieces. Later modules still expect the Git folder for automation.',
+      steps: [
+        ['Create the object', 'Setup → Object Manager → Create → Custom Object → Label Project, Object Name Project (API Project__c).'],
+        ['Add fields', 'Status (picklist: Open, In Progress, On Hold, Closed), Budget (Currency), Health (Green/Yellow/Red), Project Code (Text, External ID + Unique), Account (Lookup to Account), Start Date, End Date.'],
+        ['Create Milestone', 'Custom Object Milestone__c with Master-Detail to Project, plus Due Date and Completed checkbox.'],
+        ['Permission set', 'Setup → Permission Sets → Project User → object + field access + tab visibility.'],
+        ['App', 'App Manager → New Lightning App “Acme Projects” → add Project and Milestone tabs.'],
+        ['Try it', 'Create a Project record. (In the Git sample, a Flow also creates a Kickoff milestone automatically.)']
+      ]
+    },
+    {
+      title: 'How the course uses Acme',
+      text: 'One app, many tools — so labs stay interactive instead of inventing new metadata every week.',
+      diagramTitle: 'Course journey with Acme',
+      diagram: `
+flowchart LR
+  M1["Module 1<br/>See objects"] --> M2["Module 2<br/>Git commits"]
+  M2 --> M3["Module 3<br/>sf retrieve/deploy"]
+  M3 --> M4["Module 4<br/>Tests & analyzer"]
+  M4 --> M5["Module 5<br/>GitHub Actions"]
+  M5 --> M6["Module 6<br/>Azure DevOps"]
+  M6 --> M7["Module 7<br/>Copado"]
+  M7 --> M8["Module 8<br/>Capstone"]`
+    }
+  ]
+};
+
 COURSE.setup = {
   intro: 'Tick each item as you go. Use a <b>personal Developer Edition org</b> and free accounts, so you can break things safely. Students should finish this before Day 1. The shared hands-on app lives in <code>acme-salesforce/</code> (Project Portfolio).',
   items: [

@@ -116,7 +116,8 @@
           <div class="concept"><h4>🧪 Lab</h4><p>Step-by-step practice with a checklist, a way to verify it and a stretch challenge.</p></div>
         </div>
         <div class="callout ok">📦 <b>Shared sample app:</b> <code>acme-salesforce/</code> is a ready DX project (Project__c, Apex, LWC, Flow, CI starters).
-          Use one app across CLI → GitHub → Azure DevOps → Copado instead of reinventing metadata every module.</div>
+          Use one app across CLI → GitHub → Azure DevOps → Copado.
+          <a href="#project"><b>See the visual guide →</b></a> (what it is + how to create it in Salesforce with pictures).</div>
         <div class="callout info">👩‍🏫 Turn on <b>Trainer mode</b> (top right) to see timings, talking points and discussion prompts for teaching each session.</div>
       </div>
       <h2>📚 Modules</h2>
@@ -145,11 +146,57 @@
     const s = COURSE.setup;
     main.innerHTML = `<div class="card"><h1>🧰 Setup checklist (do this before Day 1)</h1>
       <p>${s.intro}</p>
+      <div class="callout info">📦 New here? Read the visual guide first: <a href="#project"><b>Acme Project Portfolio</b></a> — what it is and how to create it in Salesforce with pictures.</div>
       ${s.items.map((it, i) => `<div class="lab-step ${state.lab['setup-' + i] ? 'checked' : ''}">
         <input type="checkbox" data-k="setup-${i}" ${state.lab['setup-' + i] ? 'checked' : ''}/>
         <div><b>${esc(it[0])}</b><br>${it[1]}${it[2] ? codeBlock({ src: it[2] }) : ''}</div></div>`).join('')}
       </div>`;
     wireChecks(); wireCopy(main); renderNav(0);
+  }
+
+  function projectGuide() {
+    const g = COURSE.projectGuide;
+    if (!g) return home();
+    const media = (img) => {
+      if (!img) return '';
+      const isSvg = /\.svg(\?|$)/i.test(img.src);
+      const el = isSvg
+        ? `<object class="lesson-img" type="image/svg+xml" data="${esc(img.src)}" aria-label="${esc(img.alt || '')}"></object>`
+        : `<img class="lesson-img" src="${esc(img.src)}" alt="${esc(img.alt || '')}" loading="lazy"/>`;
+      return `${el}${img.caption ? `<div class="diagram-caption">${img.caption}</div>` : ''}`;
+    };
+    main.innerHTML = `
+      <div class="eyebrow">Shared sample app · used in every DevOps module</div>
+      <h1>${esc(g.title)}</h1>
+      <div class="card"><p>${g.intro}</p>
+        <a class="btn" href="#setup">🧰 Go to Setup checklist</a>
+        <a class="btn secondary" style="margin-left:8px" href="#day-1">▶ Start Day 1</a>
+      </div>
+      ${g.sections.map((sec, si) => `
+        <div class="card">
+          <h2>${si + 1}. ${esc(sec.title)}</h2>
+          ${sec.text ? `<p>${sec.text}</p>` : ''}
+          ${media(sec.image)}
+          ${media(sec.image2)}
+          ${sec.bullets ? `<div class="concepts">${sec.bullets.map(([h, p]) =>
+            `<div class="concept"><h4>${esc(h)}</h4><p>${p}</p></div>`).join('')}</div>` : ''}
+          ${sec.steps ? sec.steps.map((st, i) => {
+            const [t, c] = Array.isArray(st) ? st : [st];
+            const isCmd = c && /^(sf |cd |mkdir |\.\\)/.test(c);
+            return `<div class="wt-step"><h3>Step ${i + 1}. ${esc(t)}</h3>${c
+              ? (isCmd ? codeBlock({ src: c }) : `<p>${esc(c)}</p>`)
+              : ''}</div>`;
+          }).join('') : ''}
+          ${sec.diagram ? `<h3>🖼️ ${esc(sec.diagramTitle || 'Diagram')}</h3>
+            <div class="diagram"><pre class="mermaid">${esc(sec.diagram.trim())}</pre></div>` : ''}
+        </div>`).join('')}
+      <div class="card callout ok">
+        ✅ <b>Success check:</b> In your Dev org, App Launcher shows <b>Acme Projects</b>, you can create a Project,
+        and (if you deployed the sample) a Kickoff milestone appears. Then continue with Git / CLI / pipelines using the same folder.
+      </div>`;
+    wireCopy(main);
+    renderNav(0);
+    renderDiagrams();
   }
 
   function wireChecks() {
@@ -300,6 +347,7 @@
     if (h.startsWith('day-')) lesson(parseInt(h.slice(4), 10));
     else if (h === 'glossary') glossary();
     else if (h === 'setup') setup();
+    else if (h === 'project') projectGuide();
     else home();
   }
   window.addEventListener('hashchange', route);

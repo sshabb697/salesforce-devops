@@ -2,6 +2,14 @@
 
 Simple Salesforce DX project used across **Salesforce CLI**, **GitHub**, **Azure DevOps**, and **Copado / DevOps Center** labs in [Salesforce DevOps Mastery](../README.md).
 
+**Prefer pictures?** Open the course site → sidebar **📦 Acme Project** (`#project`) for a full visual guide (overview, data model, click path vs deploy path).
+
+![What is Acme](../assets/images/acme-project-overview.jpg)
+
+![Data model](../assets/images/acme-data-model.jpg)
+
+![Deploy steps](../assets/images/acme-deploy-steps.jpg)
+
 ## What you get
 
 | Piece | API name | Why it exists |
