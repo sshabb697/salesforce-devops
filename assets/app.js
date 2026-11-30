@@ -118,6 +118,18 @@
         <div class="callout ok">📦 <b>Shared sample app:</b> <code>acme-salesforce/</code> is a ready DX project (Project__c, Apex, LWC, Flow, CI starters).
           Use one app across CLI → GitHub → Azure DevOps → Copado.
           <a href="#project"><b>See the visual guide →</b></a> (what it is + how to create it in Salesforce with pictures).</div>
+        <div class="card">
+          <h2>🗺️ Learn Salesforce DevOps the easy way</h2>
+          <p>Research-backed order: understand Salesforce → Git → CLI → quality gates → automate (GitHub/Azure) → promote (Copado / DevOps Center).</p>
+          <img class="lesson-img" src="assets/images/sf-devops-learning-path.jpg" alt="Salesforce DevOps learning path" loading="lazy"/>
+          <div class="diagram-caption">New Module 1 topics: roles · three ways of working · shift-left quality gates — with posters.</div>
+          <div class="concepts" style="margin-top:12px">
+            <div class="concept"><h4>👥 Roles</h4><p>Admin, developer, release manager, business — one Git process for clicks and code.</p></div>
+            <div class="concept"><h4>🗺️ Three models</h4><p>Org-based → source-driven (start here) → packages when you scale.</p></div>
+            <div class="concept"><h4>🧯 Shift-left</h4><p>Catch Flow/Apex mistakes in a PR, not after customers feel them.</p></div>
+            <div class="concept"><h4>📦 Acme app</h4><p>Practice on one sample Project Portfolio instead of reinventing metadata.</p></div>
+          </div>
+        </div>
         <div class="callout info">👩‍🏫 Turn on <b>Trainer mode</b> (top right) to see timings, talking points and discussion prompts for teaching each session.</div>
       </div>
       <h2>📚 Modules</h2>
@@ -152,6 +164,34 @@
         <div><b>${esc(it[0])}</b><br>${it[1]}${it[2] ? codeBlock({ src: it[2] }) : ''}</div></div>`).join('')}
       </div>`;
     wireChecks(); wireCopy(main); renderNav(0);
+  }
+
+  function cheatsheet() {
+    const c = COURSE.cheatsheet;
+    if (!c) return home();
+    main.innerHTML = `
+      <div class="eyebrow">Quick reference · sourced from Salesforce Help, Well-Architected, Lifecycle Center</div>
+      <h1>${esc(c.title)}</h1>
+      <div class="card"><p>${c.intro}</p>
+        <a class="btn" href="#project">📦 Acme visual guide</a>
+        <a class="btn secondary" style="margin-left:8px" href="#day-1">▶ Start Day 1</a>
+      </div>
+      ${c.groups.map(gr => `
+        <div class="card">
+          <h2>${esc(gr.title)}</h2>
+          <div class="concepts">${gr.items.map(([h, p]) =>
+            `<div class="concept"><h4>${esc(h)}</h4><p>${p}</p></div>`).join('')}</div>
+        </div>`).join('')}
+      <div class="card">
+        <h2>🖼️ Keep these posters handy</h2>
+        <img class="lesson-img" src="assets/images/sf-devops-learning-path.jpg" alt="Learning path" loading="lazy"/>
+        <div class="diagram-caption">Learning order</div>
+        <img class="lesson-img" src="assets/images/sf-dependencies.jpg" alt="Dependencies" loading="lazy"/>
+        <div class="diagram-caption">Bring the dependencies</div>
+        <img class="lesson-img" src="assets/images/sf-permsets-vs-profiles.jpg" alt="Permission sets vs profiles" loading="lazy"/>
+        <div class="diagram-caption">Safer access in Git</div>
+      </div>`;
+    renderNav(0);
   }
 
   function projectGuide() {
@@ -348,6 +388,7 @@
     else if (h === 'glossary') glossary();
     else if (h === 'setup') setup();
     else if (h === 'project') projectGuide();
+    else if (h === 'cheatsheet') cheatsheet();
     else home();
   }
   window.addEventListener('hashchange', route);

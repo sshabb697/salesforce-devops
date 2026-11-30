@@ -80,16 +80,18 @@ Mermaid diagrams need internet once; images under `assets/images/` work offline.
 
 ## Syllabus (12 weeks × 5 sessions)
 
-| Week | Days | Module |
+| Week | Focus | Module |
 |------|------|--------|
-| 1 | 1–5 | 🏗️ Foundations: DevOps, environments, metadata, change sets, DORA |
-| 2–3 | 6–12 | 🌿 Git: commits, branches, PRs, conflicts, branching strategies, hygiene |
-| 3–4 | 13–20 | ⌨️ Salesforce CLI: retrieve/deploy, quick deploy, destructive changes, scratch orgs, JWT, data, tests |
-| 5 | 21–26 | 🛡️ Quality: test strategy, Code Analyzer, LWC Jest, hooks, sfdx-git-delta, unlocked packages |
-| 6–7 | 27–36 | 🐙 GitHub Actions: PR validation, environments & approvals, quick deploy, reusable workflows, releases |
-| 8–10 | 37–48 | 🔷 Azure DevOps: Boards, Repos policies, YAML, secure files, multi-stage CD, templates, artifacts, dashboards |
-| 10–11 | 49–53 | 🧭 Copado & DevOps Center, tool selection |
-| 11–12 | 54–60 | 🎓 Security, rollback, hotfix & drift, monitoring, AI-assisted DevOps, capstone & demo day |
+| 1–2 | Salesforce basics, roles, org vs source vs packages, shift-left, environments, metadata, change sets, DORA | 🏗️ Foundations |
+| 2–3 | Commits, branches, PRs, conflicts, branching ↔ orgs | 🌿 Git |
+| 3–4 | Retrieve/deploy, destructive changes, scratch orgs, JWT, data, tests | ⌨️ Salesforce CLI |
+| 5 | Test strategy, Code Analyzer, LWC Jest, hooks, delta, unlocked packages | 🛡️ Quality |
+| 6–7 | PR validation, environments, deploy, reusable workflows | 🐙 GitHub Actions |
+| 8–10 | Boards, policies, YAML, secure files, multi-stage CD | 🔷 Azure DevOps |
+| 10–11 | Copado & DevOps Center / Lifecycle Center | 🧭 Promotion tools |
+| 11–12 | Security, rollback, hotfix, monitoring, AI, capstone | 🎓 Advanced |
+
+Hands-on sample: [`acme-salesforce/`](acme-salesforce/) · Visual project guide on the site: `#project`
 
 ## Editing content
 

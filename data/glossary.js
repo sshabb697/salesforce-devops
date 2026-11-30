@@ -109,6 +109,71 @@ flowchart LR
   M5 --> M6["Module 6<br/>Azure DevOps"]
   M6 --> M7["Module 7<br/>Copado"]
   M7 --> M8["Module 8<br/>Capstone"]`
+    },
+    {
+      title: '10 tips that make Salesforce DevOps easier',
+      text: 'Research-backed habits from Salesforce DX and Well-Architected DevOps patterns — keep this list near your desk.',
+      bullets: [
+        ['Git is the cookbook', 'Orgs are kitchens. Cook from the book; do not invent secret recipes only in production.'],
+        ['Small PRs win', 'One story → one branch → one PR. Giant change sets are hard to review and harder to roll back.'],
+        ['Clicks count too', 'Flows and fields need review just like Apex.'],
+        ['Permission sets > Profiles in Git', 'Profiles cause merge pain. Keep profiles thin.'],
+        ['Validate before you save', 'Use check-only / validate deploys on PRs.'],
+        ['Name environments clearly', 'Dev / QA / UAT / Prod — and map each long-lived branch to one org.'],
+        ['Automate the boring path', 'Same CLI commands locally and in CI (GitHub Actions or Azure Pipelines).'],
+        ['Shift left', 'Catch bugs on the laptop/PR, not after customers feel them.'],
+        ['Learn CLI before heavy tools', 'Copado and Lifecycle Center sit on the same foundations.'],
+        ['Measure DORA lightly', 'Ship frequency, lead time, failure rate, restore time — improve one notch at a time.']
+      ],
+      image: { src: 'assets/images/sf-devops-learning-path.jpg', alt: 'Salesforce DevOps learning path', caption: 'Follow this order — it matches how teams successfully adopt DevOps.' },
+      image2: { src: 'assets/images/sf-shift-left.jpg', alt: 'Shift left cost poster', caption: 'Cheaper on the left. Expensive on the right.' }
+    }
+  ]
+};
+
+COURSE.cheatsheet = {
+  title: 'Salesforce DevOps Cheatsheet',
+  intro: 'Short, sourced reminders you can share with non-IT stakeholders. Dig deeper in Module 1 days and the Acme project guide.',
+  groups: [
+    {
+      title: 'From Salesforce Help & Metadata API docs',
+      items: [
+        ['Bring dependencies', 'Deploy interdependent components together (object + fields + access + tests). Missing “friends” fail or leave empty shells.'],
+        ['Validate first', 'Validate / check-only before the real production deploy — especially on a schedule.'],
+        ['Clone change sets', 'Uploaded change sets cannot be edited — clone, fix, re-upload.'],
+        ['Permission sets > fat Profiles', 'Use permission sets for object/field/Apex/tab access; keep Profiles thin to avoid overwrite risk.'],
+        ['Destructive changes', 'Deletes need destructiveChanges (pre/post) via Metadata API / CLI — not change sets.']
+      ]
+    },
+    {
+      title: 'From Salesforce Well-Architected (DevOps patterns)',
+      items: [
+        ['Git is source of truth', 'DX project + source format in a central repo; orgs are built from source.'],
+        ['PR for clicks and code', 'Flows/fields get the same review as Apex.'],
+        ['CI stages', 'Commit → static analysis → unit tests → validate deploy → UAT → prod with logging/rollback.'],
+        ['Short-lived branches', 'Reduce metadata merge pain.'],
+        ['Document rollback', 'Practice restore/hotfix paths before you need them.']
+      ]
+    },
+    {
+      title: 'From Lifecycle Center / DevOps Center docs',
+      items: [
+        ['Naming', 'Product is transitioning to Lifecycle Center — both names appear in docs/UI.'],
+        ['Work items + pipeline', 'Click promotions with Git underneath — alternative to change sets.'],
+        ['Plan stages early', 'Hard to redesign a pipeline after promotions start.'],
+        ['GitHub / Bitbucket Cloud', 'Confirm current provider support before promising GitLab or Azure Repos.'],
+        ['Limit promoters', 'Only a few users get Deployment Manager rights.']
+      ]
+    },
+    {
+      title: 'Learning order that works',
+      items: [
+        ['1. Salesforce basics', 'Org, object, field, record, metadata vs data.'],
+        ['2. Git + PRs', 'History, review, small changes.'],
+        ['3. Salesforce CLI', 'Retrieve, deploy, validate, scratch orgs.'],
+        ['4. Quality gates', 'Tests, Code Analyzer, shift-left.'],
+        ['5. Automate & promote', 'GitHub Actions / Azure DevOps, then Copado or Lifecycle Center.']
+      ]
     }
   ]
 };
@@ -118,7 +183,7 @@ COURSE.setup = {
   items: [
     ['Salesforce Developer Edition org (x2)', 'Sign up at <a href="https://developer.salesforce.com/signup" target="_blank">developer.salesforce.com/signup</a>. One org will act as "Dev", the other as "Prod". Also enable <b>Dev Hub</b> in one of them (Setup → Dev Hub).'],
     ['Git', 'Install from <a href="https://git-scm.com" target="_blank">git-scm.com</a>, then configure your identity.', 'git config --global user.name "Your Name"\ngit config --global user.email "you@example.com"\ngit config --global init.defaultBranch main'],
-    ['Node.js LTS + Salesforce CLI', 'Install Node.js LTS from <a href="https://nodejs.org" target="_blank">nodejs.org</a>, then install the CLI.', 'npm install --global @salesforce/cli\nsf --version\nsf plugins install code-analyzer      # used from Day 25\nsf plugins install sfdx-git-delta     # used from Day 28'],
+    ['Node.js LTS + Salesforce CLI', 'Install Node.js LTS from <a href="https://nodejs.org" target="_blank">nodejs.org</a>, then install the CLI.', 'npm install --global @salesforce/cli\nsf --version\nsf plugins install code-analyzer      # used from Day 29\nsf plugins install sfdx-git-delta     # used from Day 32'],
     ['VS Code + Salesforce Extension Pack', 'Install VS Code and the "Salesforce Extension Pack (Expanded)" extension.'],
     ['Acme sample project', 'Open the course folder <code>acme-salesforce/</code>. This is the Project Portfolio app used in CLI, GitHub, Azure DevOps and Copado labs. Read its README, then deploy when your orgs are ready.', 'cd acme-salesforce\nsf org login web --alias acme-dev --set-default\nsf project deploy start --source-dir force-app --target-org acme-dev --test-level RunLocalTests --wait 30\nsf org assign permset --name Project_User --target-org acme-dev'],
     ['GitHub account', 'Free account at <a href="https://github.com" target="_blank">github.com</a>. GitHub Actions minutes are free for public repos. Later, push <code>acme-salesforce</code> as its own repo (or keep it inside this course repo while learning).'],
@@ -139,6 +204,13 @@ COURSE.glossary = [
   ['Apex', 'Salesforce\'s programming language (similar to Java) used when clicks are not enough — complex logic, integrations, automated tests.'],
   ['LWC (Lightning Web Components)', 'Modern UI building blocks (web components) developers use to create custom screens in Salesforce.'],
   ['Admin (Salesforce)', 'A builder who mostly configures with clicks: objects, fields, flows, security, page layouts.'],
+  ['Source-driven development', 'A way of working where Git (not a Salesforce org) is the source of truth. You build from source and deploy to orgs.'],
+  ['Org-based development', 'A way of working where the Salesforce org holds the latest truth and people often move changes with change sets or manual setup.'],
+  ['Package-based development', 'Shipping Salesforce metadata as versioned packages (often unlocked packages) so teams can install and upgrade modules cleanly.'],
+  ['Shift-left', 'Finding and fixing problems earlier (on a laptop or in a Pull Request) where fixes are cheaper than in production.'],
+  ['Quality gate', 'A pass/fail checkpoint in the release path — for example tests, code scan, validate deploy, or business approval.'],
+  ['RACI', 'A simple responsibility chart: Responsible, Accountable, Consulted, Informed — who does the work and who signs off.'],
+  ['Lifecycle Center / DevOps Center', 'Salesforce\'s native work-item and pipeline experience for promoting changes with Git under the hood (product naming has been evolving).'],
   ['DevOps', 'A way of working where the people who build software and the people who release it work as one team, using automation so changes reach users quickly and safely.'],
   ['Org', 'A single Salesforce environment (like a separate copy of the Salesforce app) with its own data, users and configuration.'],
   ['Sandbox', 'A copy of your production org used for building and testing, so mistakes do not affect real users.'],

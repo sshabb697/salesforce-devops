@@ -2,7 +2,7 @@ COURSE.modules.push({
   title: 'Foundations of Salesforce DevOps',
   icon: '🏗️',
   color: '#0b5cab',
-  summary: 'What Salesforce is (for everyone), real use cases, core building blocks, then why DevOps, environments, metadata, change sets and delivery metrics.',
+  summary: 'Salesforce basics for everyone, DevOps roles, org vs source vs packages, shift-left quality gates, environments, metadata, change sets and DORA metrics — with plain-English visuals.',
   days: [
     {
       t: 'What is Salesforce? (for everyone)',
@@ -387,13 +387,20 @@ flowchart LR
           src: 'assets/images/why-salesforce-devops.jpg',
           alt: 'Before and after Salesforce delivery with DevOps',
           caption: 'Culture + process + tools — not tools alone.'
+        },
+        {
+          title: 'Easy learning order',
+          text: 'Do not skip ahead to YAML or Copado before Git + CLI. This path matches Salesforce DX and Well-Architected DevOps patterns.',
+          src: 'assets/images/sf-devops-learning-path.jpg',
+          alt: 'Salesforce DevOps learning path poster',
+          caption: 'Basics → Git → CLI → Quality → GitHub/Azure → Copado / DevOps Center'
         }
       ],
       concepts: [
         ['DevOps = Culture + Process + Tools', 'Tools (Git, CI) are only one third. Without shared ownership and agreed process, tools just automate chaos.'],
         ['Why Salesforce is different', 'Much of the "code" is configuration built with clicks. Admins and developers share the same orgs, and some metadata is not deployable. Production also enforces 75% Apex test coverage.'],
         ['Source of truth', 'In mature teams, <b>Git</b>, not an org, is the source of truth. The org is the result of deploying what is in Git.'],
-        ['Your course journey', 'Salesforce basics → DevOps foundations → Git → Salesforce CLI → Quality gates → GitHub Actions → Azure DevOps → Copado & DevOps Center → Advanced topics & capstone.']
+        ['Your course journey', 'Salesforce basics → roles & models → shift-left → environments → metadata → Git → CLI → Quality → GitHub Actions → Azure DevOps → Copado & DevOps Center → capstone.']
       ],
       pitfall: 'Buying a DevOps tool before agreeing on a branching strategy and environment plan. The tool will encode whatever mess already exists.',
       quiz: [
@@ -418,6 +425,236 @@ flowchart LR
         'Draw the infinity loop on the whiteboard and ask learners to place their current tools on it.',
         'Set expectations: ~90-minute sessions with a lab every day. Labs are where the learning happens.',
         'Discussion prompt: "If Git were the source of truth, what would change for your admins?"'
+      ]
+    },
+    {
+      t: 'Who Does What? Roles in a Salesforce DevOps Team',
+      mins: 75, level: 'Beginner', tags: ['roles', 'collaboration', 'raci', 'non-it'],
+      obj: [
+        'Name the four common roles and what each owns in a release',
+        'Explain why admins and developers must share the same Git process',
+        'Draft a simple RACI for one Acme Project change'
+      ],
+      analogy: { icon: '🎬', text: 'A movie set needs a director, camera crew, editor and producer. If everyone tries to edit the final cut alone at midnight, the film breaks. Salesforce DevOps is the same: admins build with clicks, developers write code, release managers run the pipeline, and business owners accept the result — but they all use one shared script (Git).' },
+      diagramTitle: 'Picture — One change, four kinds of work',
+      diagram: `
+flowchart LR
+  STORY["🎫 User story<br/>Add Priority on Project"] --> ADM["🖱️ Admin<br/>Field + layout + perm set"]
+  STORY --> DEV["💻 Developer<br/>Apex / LWC / tests"]
+  ADM --> PR["🔀 Pull Request<br/>in Git"]
+  DEV --> PR
+  PR --> RM["🚦 Release manager<br/>Pipeline + approvals"]
+  RM --> BO["✅ Business owner<br/>UAT sign-off"]
+  BO --> PROD["🌍 Production"]`,
+      diagramCaption: 'You do not need all four job titles on a small team — you still need the four jobs done.',
+      images: [
+        {
+          title: 'Classroom poster — Who does what?',
+          text: 'Hang this so non-IT learners see themselves in the picture. DevOps is not "only for developers".',
+          src: 'assets/images/sf-devops-roles.jpg',
+          alt: 'Four Salesforce DevOps roles: Admin Developer Release manager Business owner',
+          caption: 'Shared ribbon: one Git source of truth for clicks AND code.'
+        }
+      ],
+      concepts: [
+        ['Admin / declarative builder', 'Objects, fields, Flows, page layouts, permission sets. Their clicks become metadata files just like Apex.'],
+        ['Developer', 'Apex, LWC, integrations, automated tests. Owns technical quality in the PR.'],
+        ['Release manager / DevOps engineer', 'Branching rules, pipelines, secrets, deployment windows, CAB evidence.'],
+        ['Business owner / product', 'Priorities, UAT acceptance, "is this valuable and safe for users?"'],
+        ['RACI in one line', '<b>R</b>esponsible does the work · <b>A</b>ccountable signs off · <b>C</b>onsulted advises · <b>I</b>nformed is told.'],
+        ['Why this makes learning easier', 'When something fails, ask "which role\'s step broke?" instead of blaming "Salesforce" or "IT".']
+      ],
+      pitfall: 'Admins change production directly while developers use Git. Two sources of truth = drift and surprise outages.',
+      quiz: [
+        ['Who should review a new Flow the same way as Apex?', ['Nobody — Flows are clicks', 'Peers via a Pull Request / work item, like any other metadata', 'Only the CEO', 'Only Salesforce Support'], 1, 'Declarative changes are metadata and need the same review path.'],
+        ['In RACI, the person who must sign off is…', ['Responsible', 'Accountable', 'Consulted', 'Informed'], 1, 'Accountable owns the yes/no decision.']
+      ],
+      lab: {
+        title: 'RACI for one Acme change',
+        goal: 'Practice teamwork on a tiny change: add Priority__c (Low/Medium/High) to Project__c.',
+        steps: [
+          'Write the user story in one sentence from a business view.',
+          'Fill a RACI table for: create field, update permission set, add to layout, write/adjust Apex test if needed, open PR, deploy to UAT, accept UAT.',
+          'Mark which steps an admin can do alone vs needs a developer.',
+          'List 3 people (real or fictional) and assign roles.',
+          'Share: where would your company argue about ownership today?'
+        ],
+        verify: 'A one-page RACI + story that a non-IT manager can understand.',
+        challenge: 'Add a "break glass" row: who may hotfix production and how they back-promote.'
+      },
+      teach: [
+        'Ask admins to stand on one side, developers on the other, then walk them to a shared "Git" mark on the floor.',
+        'Emphasize: small teams wear multiple hats — the hats still exist.'
+      ]
+    },
+    {
+      t: 'Three Ways of Working + Your DevOps Tool Map',
+      mins: 90, level: 'Beginner', tags: ['source-driven', 'packages', 'tools', 'learning-path'],
+      obj: [
+        'Compare org-based, source-driven and package-based development in plain English',
+        'Place Change Sets, CLI, DevOps Center / Lifecycle Center, Copado, GitHub Actions and Azure DevOps on a learning map',
+        'Choose a sensible starting path for a small team'
+      ],
+      analogy: { icon: '🗺️', text: 'Think of three ways to run a kitchen. Org-based: each chef keeps recipes only in their head (the live restaurant). Source-driven: recipes live in a shared cookbook (Git) and every kitchen cooks from that book. Package-based: recipes are printed as versioned cookbooks you can install aisle by aisle (unlocked packages). Most teams should move from "in their head" to "shared cookbook" first.' },
+      diagramTitle: 'Picture — Pick a working model',
+      diagram: `
+flowchart TB
+  subgraph ORG["😓 Org-based"]
+    O1["Org is the truth"] --> O2["Change sets / manual"]
+  end
+  subgraph SRC["😎 Source-driven (start here)"]
+    S1["Git is the truth"] --> S2["CLI + PR + pipeline"]
+  end
+  subgraph PKG["📦 Package-based (later scale)"]
+    P1["Versioned unlocked packages"] --> P2["Install / upgrade modules"]
+  end
+  ORG -->|"grow up"| SRC
+  SRC -->|"modularise"| PKG`,
+      diagramCaption: 'Salesforce Architect Well-Architected guidance: store metadata in Git (DX source format) and treat PRs as the gate.',
+      images: [
+        {
+          title: 'Three ways teams work',
+          text: 'Memorise the middle column first — source-driven is what this course builds toward.',
+          src: 'assets/images/sf-three-ways.jpg',
+          alt: 'Org-based vs source-driven vs package-based development',
+          caption: 'Start → Source-driven. Add packages when multiple teams need clear boundaries.'
+        },
+        {
+          title: 'Learning path (easy order)',
+          text: 'Do not jump to Copado or Azure Pipelines before Git + CLI basics. This order matches how strong teams actually upskill.',
+          src: 'assets/images/sf-devops-learning-path.jpg',
+          alt: 'Salesforce DevOps learning path from basics to Copado',
+          caption: 'Basics → Git → CLI → Quality → GitHub/Azure → Copado/DevOps Center'
+        }
+      ],
+      diagrams: [
+        {
+          title: 'Tool map — what each tool is for',
+          caption: 'Tools overlap. Learn the job first (version, validate, promote), then pick the tool.',
+          src: `
+flowchart TB
+  CS["📮 Change Sets<br/>Simple connected-org moves"]
+  CLI["⌨️ Salesforce CLI<br/>Retrieve / deploy / test / scratch"]
+  DOC["🧭 DevOps Center / Lifecycle Center<br/>Work items + Git promotions (native)"]
+  COP["🧩 Copado<br/>Enterprise stories, pipelines, data deploy"]
+  GHA["🐙 GitHub Actions<br/>CI/CD in GitHub"]
+  ADO["🔷 Azure DevOps<br/>Boards + Repos + Pipelines"]
+  CS -.->|"outgrow"| CLI
+  CLI --> GHA
+  CLI --> ADO
+  CLI --> DOC
+  CLI --> COP`
+        }
+      ],
+      concepts: [
+        ['Org-based', 'The org holds the latest truth. Fine for tiny teams; painful with parallel work and no history.'],
+        ['Source-driven', 'Git holds the truth. Orgs are built/deployed from source. This is the modern default.'],
+        ['Package-based', 'Unlocked packages version modules of metadata. Powerful for scale; learn source-driven first.'],
+        ['Change Sets', 'Click deploy between connected orgs. No real version control, no deletes, hard to automate.'],
+        ['Salesforce CLI', 'The universal remote — foundation under almost every modern pipeline.'],
+        ['DevOps Center / Lifecycle Center', 'Salesforce-native Git promotions with work items. Great when you want Git without living in YAML on day one.'],
+        ['Copado', 'Salesforce-native enterprise DevOps (stories, promotions, quality, often data). Use when process + scale need a platform.'],
+        ['GitHub Actions / Azure DevOps', 'General CI/CD. You wire CLI commands into YAML. Maximum control; you own the plumbing.']
+      ],
+      pitfall: 'Buying Copado or building complex YAML before the team can explain source-driven development. Tooling amplifies habits — good or bad.',
+      quiz: [
+        ['Which model treats Git as the source of truth?', ['Org-based', 'Source-driven', 'Email-based', 'Production-only'], 1, 'Source-driven = Git is truth; orgs are deployment targets.'],
+        ['Best first automation skill for most learners?', ['Write a Copado robot test', 'Salesforce CLI retrieve/deploy + Git PR', 'Custom ANT only', 'Edit production nightly'], 1, 'CLI + Git unlock every other tool in this course.']
+      ],
+      lab: {
+        title: 'Choose your path for Acme',
+        goal: 'Recommend a 90-day DevOps path for a fictional 8-person Acme team.',
+        steps: [
+          'Assume: 3 admins, 3 developers, 1 QA, 1 release owner; monthly releases; currently using change sets.',
+          'Pick starting model: org-based, source-driven, or packages — and justify in 3 bullets.',
+          'Pick tools for days 1–30, 31–60, 61–90 (from: Change Sets, CLI, GitHub/Azure, DevOps Center, Copado).',
+          'List 5 metadata types you would onboard to Git first (hint: start with Project__c from the sample app).',
+          'Write one risk if they skip Git and jump straight to a paid DevOps tool.'
+        ],
+        verify: 'A one-page 90-day path a manager can approve.',
+        challenge: 'Add cost/effort: free vs paid tools, and training hours per role.'
+      },
+      teach: [
+        'Show the learning-path poster full screen before any tool demo.',
+        'Debate: "DevOps Center vs GitHub Actions for an admin-heavy team" — both answers can be valid.'
+      ]
+    },
+    {
+      t: 'Shift Left: Catch Problems Early (Quality Gates Made Easy)',
+      mins: 75, level: 'Beginner', tags: ['shift-left', 'quality-gates', 'safety'],
+      obj: [
+        'Explain shift-left with a non-technical analogy',
+        'List the common quality gates from laptop to production',
+        'Spot five anti-patterns that make Salesforce releases risky'
+      ],
+      analogy: { icon: '🧯', text: 'It is cheaper to notice a gas leak during a kitchen inspection than during dinner service with 200 guests. Shift-left means finding Salesforce mistakes on your laptop or in a Pull Request — not when customers are already using production.' },
+      diagramTitle: 'Picture — Cheaper on the left',
+      diagram: `
+flowchart LR
+  L["💻 Laptop<br/>save + local checks"] --> PR["🔍 Pull Request<br/>review + CI"]
+  PR --> INT["🔗 Integration / QA"]
+  INT --> UAT["🎭 UAT"]
+  UAT --> PROD["🌍 Production"]
+  L -. "cheapest fix" .- X1["$"]
+  PROD -. "most expensive fix" .- X2["$$$$$"]`,
+      diagramCaption: 'Every gate answers: "Is it safe to move right?"',
+      images: [
+        {
+          title: 'Shift-left cost poster',
+          text: 'Use this when someone says "we will test it in production carefully". Show the cost curve instead.',
+          src: 'assets/images/sf-shift-left.jpg',
+          alt: 'Shift left cost curve from laptop to production',
+          caption: 'Minutes in a PR vs customer impact in production.'
+        }
+      ],
+      diagrams: [
+        {
+          title: 'Simple quality gates checklist',
+          caption: 'You will automate these later with Code Analyzer, Apex tests, validate deploy, and approvals.',
+          src: `
+flowchart TB
+  G1["1️⃣ Build in sandbox / scratch"] --> G2["2️⃣ Peer review (PR / work item)"]
+  G2 --> G3["3️⃣ Automated scans + Apex tests"]
+  G3 --> G4["4️⃣ Validate deploy (dry-run)"]
+  G4 --> G5["5️⃣ UAT / business accept"]
+  G5 --> G6["6️⃣ Production deploy + smoke check"]`
+        }
+      ],
+      concepts: [
+        ['Shift-left', 'Move testing and review earlier — closer to the person making the change.'],
+        ['Quality gate', 'A checkpoint that can pass/fail (tests, scanner, approval). Failed gates stop the train.'],
+        ['Validate / check-only deploy', 'Salesforce tries the deploy and runs tests but does not save — perfect PR safety net.'],
+        ['Smoke test', 'After prod deploy, click 3–5 critical paths (create Project, open Acme app) to confirm the lights are on.'],
+        ['Anti-patterns to avoid', 'Edit prod directly · Friday 5pm mega-deploys · no tests · fat Profiles in Git · different process for Flows vs Apex · no rollback plan.']
+      ],
+      walkthrough: [
+        {
+          title: 'Example: bad Flow found late vs early',
+          text: 'A Flow sends emails to real customers from a sandbox that still points at production. Caught in UAT = embarrassing. Caught by a post-refresh checklist / PR review of Named Credentials = cheap.',
+          tip: 'Write "quality gates" as a team poster: what must be true before each environment.'
+        }
+      ],
+      pitfall: 'Adding ten gates that always fail flaky tests. Start with 3 reliable gates, then tighten.',
+      quiz: [
+        ['Shift-left means…', ['Deploy only at night', 'Find and fix issues earlier in the lifecycle', 'Skip UAT', 'Give admins production edit access'], 1, 'Earlier feedback is cheaper and safer.'],
+        ['A validate (check-only) deploy is useful because…', ['It deletes production data', 'It proves the package and tests without saving changes', 'It skips Apex tests', 'It only works for change sets'], 1, 'Dry-run safety before the real deploy.']
+      ],
+      lab: {
+        title: 'Design 5 quality gates for Acme',
+        goal: 'Turn shift-left into a practical checklist for the Project Portfolio app.',
+        steps: [
+          'List 5 gates from laptop → production (use the diagram above as a starter).',
+          'For each gate: who runs it (role), pass/fail rule, and roughly how long it should take.',
+          'Mark which gates you can automate later with CLI / GitHub Actions / Azure DevOps.',
+          'Pick your top 3 anti-patterns from the concepts list that your company (or Acme) suffers today.',
+          'Write a 5-line "Definition of Done" for a Project__c field change.'
+        ],
+        verify: 'A one-page gates poster + Definition of Done.',
+        challenge: 'Estimate cost of the last production incident vs catching it in a PR.'
+      },
+      teach: [
+        'Have groups race to sort sticky notes into "left" (cheap) vs "right" (expensive) failure modes.',
+        'Preview: Module 4 turns these gates into Code Analyzer + tests; Modules 5–6 automate them.'
       ]
     },
     {
@@ -500,11 +737,28 @@ flowchart TB
   API --> SRC["📁 Source format<br/>force-app/main/default/..."]
   API --> MDF["📦 MDAPI format<br/>package.xml + one big file per object"]
   DATA --> DAPI["Data API / Bulk API<br/>sf data import / export"]`,
+      images: [
+        {
+          title: 'Bring the dependencies ("friends")',
+          text: 'Salesforce Help: deploy interdependent components together. Shipping only the custom object can leave an empty shell — fields, layout, permission set, tests and Flow must travel with it.',
+          src: 'assets/images/sf-dependencies.jpg',
+          alt: 'Dependency poster showing Project object surrounded by fields layout permission set tests flow',
+          caption: 'Source: Change Sets best practices — deploy all dependent components.'
+        },
+        {
+          title: 'Permission Sets vs Profiles (official guidance)',
+          text: 'Salesforce recommends permission sets for most access (objects, fields, Apex, tabs) because fat Profiles are easy to overwrite in Git/CLI deploys. Keep Profiles thin (defaults, login IP/hours, layout assignment).',
+          src: 'assets/images/sf-permsets-vs-profiles.jpg',
+          alt: 'Permission Sets vs Profiles comparison for Salesforce DevOps',
+          caption: 'Tip: add profiles/ to .forceignore if you do not intend to version them.'
+        }
+      ],
       concepts: [
         ['Source format (DX)', 'Large files are decomposed. For example, <code>Account.object</code> becomes a folder with one file per field (<code>fields/Rating__c.field-meta.xml</code>). This makes Git diffs and merges much easier.'],
         ['Metadata API format', 'The classic format with <code>package.xml</code> and one XML file per object. It is used by ANT and change sets and is still the deployment payload under the hood.'],
+        ['Dependency closure', 'If A references B, deploy A and B together (or ensure B already exists in the target). Missing friends = failed or incomplete deploy.'],
         ['Unsupported metadata', 'Some settings cannot be deployed (check the Metadata Coverage Report). Keep a <b>manual steps runbook</b> for them.'],
-        ['Profiles vs Permission Sets', 'Profiles deploy only the parts relevant to the components in the package, which causes surprises. Modern practice: minimal profiles, with access granted through permission sets and permission set groups.']
+        ['Profiles vs Permission Sets', 'Prefer <b>permission sets</b> for object/field/Apex/tab access. Profiles: defaults, login hours/IP, layout assignment. Fat Profiles in Git cause merge and overwrite pain.']
       ],
       code: [{ title: 'Source format folder layout', src: `
 force-app/main/default/
@@ -562,6 +816,8 @@ flowchart LR
   end`,
       concepts: [
         ['Change set limits', 'No version history, no deletions (destructive changes), they only work between connected orgs, components are picked manually, rollback is hard, and they cannot be automated.'],
+        ['Validate before deploy', 'Salesforce Help: validate an inbound change set first to see success/failure messages — especially before a scheduled release window. (Org is locked for setup changes while validating/deploying.)'],
+        ['Clone to fix an uploaded set', 'After upload you cannot edit a change set. Clone it, add missing dependencies, upload again.'],
         ['Org-based development', 'The org is the source of truth. It is fine for small admin teams, but it breaks down with parallel work.'],
         ['Source-driven development', 'Git is the source of truth. Every change is reviewed in a PR, validated automatically and deployed by a pipeline.'],
         ['Migration path', 'Change sets → Salesforce CLI with a manifest → Git with manual deploys → CI validation on PR → full CI/CD. Each step adds value on its own.']
@@ -580,12 +836,12 @@ flowchart LR
           'In the target org: validate first, then deploy. Time the whole process.',
           'Now try to <b>delete</b> the Budget__c field through a change set and note why it fails.'
         ],
-        verify: 'You recorded the number of clicks and minutes. Keep these numbers, because you will compare them with a CLI deploy on Day 19.',
+        verify: 'You recorded the number of clicks and minutes. Keep these numbers, because you will compare them with a CLI deploy on Day 23.',
         challenge: 'List 5 metadata changes from your real projects that would have been painful with change sets.'
       },
       teach: [
         'Do not bash change sets. They are fine for small orgs. The goal is to show when you outgrow them.',
-        'Time the class doing the lab, and write the average on the board for comparison on Day 19.'
+        'Time the class doing the lab, and write the average on the board for comparison on Day 23.'
       ]
     },
     {
@@ -633,9 +889,72 @@ flowchart TB
         challenge: 'Propose how you would collect these metrics automatically from Git and the CI tool.'
       },
       teach: [
-        'Module 1 wrap-up: run a 10-minute recap quiz in Kahoot or Mentimeter.',
         'Ask each learner to share their baseline. Keep it anonymous if people are sensitive about it.',
-        'Preview Module 2: "Tomorrow we put everything into Git."'
+        'Preview the next day: Safe Deploy golden rules from Salesforce Help, then Module 2 Git.'
+      ]
+    },
+    {
+      t: 'Safe Deploy Golden Rules (from Salesforce Docs)',
+      mins: 75, level: 'Beginner', tags: ['deploy', 'dependencies', 'best-practices', 'lifecycle-center'],
+      obj: [
+        'Apply a practical pre-deploy checklist for Acme changes',
+        'Explain why permission sets beat fat Profiles in source control',
+        'Describe Lifecycle Center (formerly DevOps Center) in one plain sentence'
+      ],
+      analogy: { icon: '🛫', text: 'Airline crews use a short checklist before every take-off — not because they forgot how to fly, but because checklists prevent expensive misses. Salesforce deploys need the same: dependencies packed, access included, dry-run passed, rollback known.' },
+      diagramTitle: 'Picture — Pre-flight for a Salesforce deploy',
+      diagram: `
+flowchart LR
+  C1["① Friends packed<br/>dependencies"] --> C2["② Access included<br/>perm set not fat Profile"]
+  C2 --> C3["③ Validate / dry-run"]
+  C3 --> C4["④ Tests green"]
+  C4 --> C5["⑤ Deploy + smoke"]
+  C5 --> C6["⑥ Rollback plan ready"]`,
+      diagramCaption: 'Sources: Salesforce Help (change sets / Metadata API), Well-Architected DevOps patterns, Lifecycle Center docs.',
+      images: [
+        {
+          title: 'Dependency checklist visual',
+          text: 'Before you promote Project__c, ask: fields? layout? Project_User? Apex tests? Flow?',
+          src: 'assets/images/sf-dependencies.jpg',
+          alt: 'Bring the dependencies poster',
+          caption: 'Incomplete packages are the #1 beginner deploy failure.'
+        },
+        {
+          title: 'Access in Git the safe way',
+          src: 'assets/images/sf-permsets-vs-profiles.jpg',
+          alt: 'Permission sets vs profiles',
+          caption: 'Salesforce KB: prefer permission sets to reduce profile overwrite risk.'
+        }
+      ],
+      concepts: [
+        ['Golden rule 1 — Dependencies', 'Deploy the full set of referenced components (or confirm they already exist in the target).'],
+        ['Golden rule 2 — Permission sets', 'Grant object/field/Apex/tab access with permission sets. Keep Profiles thin; consider ignoring Profiles in .forceignore.'],
+        ['Golden rule 3 — Validate first', 'Run validate / check-only (change set Validate or <code>sf project deploy start --dry-run</code>) before the real prod deploy.'],
+        ['Golden rule 4 — .forceignore early', 'Lifecycle Center / DX guidance: configure .forceignore before the first commit so junk never enters Git.'],
+        ['Golden rule 5 — Plan the pipeline', 'Lifecycle Center: plan stages carefully — you cannot freely redesign a pipeline after promotions have started.'],
+        ['Lifecycle Center (name note)', 'From Oct 2026 Salesforce documents increasingly call DevOps Center <b>Lifecycle Center</b>. Same idea: work items + Git promotions + click-friendly pipeline. Module 7 goes deep.'],
+        ['Unlocked packages (preview)', 'Versioned modules of metadata. Learn source-driven first; add unlocked packages when teams need clearer boundaries (Module 4/8).']
+      ],
+      quiz: [
+        ['Deploying only a custom object without its fields often results in…', ['Automatic field copy', 'An empty/incomplete object in the target', 'Free Apex tests', 'Data migration'], 1, 'Help: add the object and every field you need — dependencies matter.'],
+        ['Salesforce recommends managing most user access in Git via…', ['Fat Profiles only', 'Permission sets (and thin Profiles)', 'Excel trackers', 'Manual prod edits'], 1, 'Permission sets are safer and more granular for retrieve/deploy.']
+      ],
+      lab: {
+        title: 'Acme pre-deploy checklist',
+        goal: 'Write a reusable checklist your team will use before every Project Portfolio promotion.',
+        steps: [
+          'Open <code>acme-salesforce/</code> and list every metadata type involved in "add a field to Project__c".',
+          'Mark dependencies for that field (layout? permission set? FlexiPage? Apex?).',
+          'Write a 8-line pre-deploy checklist including validate, tests, smoke, and rollback.',
+          'Add one line: when to use Lifecycle Center / Copado vs raw CLI for this change.',
+          'Save it as <code>docs/pre-deploy-checklist.md</code> inside acme-salesforce (or a personal notes doc).'
+        ],
+        verify: 'Checklist covers dependencies, access, validate, tests, smoke, rollback.',
+        challenge: 'Compare your checklist to Salesforce Well-Architected "CI/CD pipeline" stages and note gaps.'
+      },
+      teach: [
+        'Module 1 wrap-up: 10-minute recap quiz covering roles, three models, shift-left, and these golden rules.',
+        'Preview Module 2: "Tomorrow the checklist starts living in Git."'
       ]
     }
   ]

@@ -1,8 +1,8 @@
 COURSE.modules.push({
-  title: 'Copado & Salesforce DevOps Center',
+  title: 'Copado & Lifecycle Center (DevOps Center)',
   icon: '🧭',
   color: '#00a1e0',
-  summary: 'Click-based, Salesforce-native DevOps: Copado user stories, promotions and quality gates; DevOps Center work items and pipelines; choosing the right tool.',
+  summary: 'Click-based Salesforce DevOps: Copado stories & promotions; Lifecycle Center (formerly DevOps Center) work items & pipelines; choosing the right tool.',
   days: [
     {
       t: 'Copado Architecture: Credentials, Environments & Pipelines',
@@ -23,7 +23,7 @@ flowchart LR
       concepts: [
         ['Where Copado runs', 'Copado is installed as a managed package in a Salesforce org (often production or a dedicated Copado org), with a backend that runs the Git and deploy jobs.'],
         ['Core records', '<b>Credential</b> (an authenticated org), <b>Environment</b>, <b>Git Repository</b>, <b>Pipeline</b> with Pipeline Connections (source → destination + branch), <b>Project</b>, <b>Release</b> and <b>User Story</b>.'],
-        ['Branch model', 'Environment branches (dev, qa, uat, main) plus a feature branch per user story. This is the "environment branches" strategy from Day 13.'],
+        ['Branch model', 'Environment branches (dev, qa, uat, main) plus a feature branch per user story. This is the "environment branches" strategy from Day 17.'],
         ['Concept mapping', 'User story ≈ feature branch + PR · Promotion ≈ merge + deploy job · Quality gate ≈ required status check · Back-promotion ≈ back-merge.']
       ],
       quiz: [
@@ -62,7 +62,7 @@ flowchart LR
         ['Validation', 'Run "Validate" on a user story or promotion (a check-only deploy) before promoting.'],
         ['Back-promotion', 'Pushes stories that are already in a higher environment down to other environments, which reduces drift and conflicts.']
       ],
-      pitfall: 'Committing whole Profiles from the Commit Changes page. Use Copado\'s permission handling features or commit permission sets instead, just as on Day 6.',
+      pitfall: 'Committing whole Profiles from the Commit Changes page. Use Copado\'s permission handling features or commit permission sets instead, just as on Day 9.',
       quiz: [
         ['What does a promotion contain?', ['One org credential', 'One or more user stories moving source → destination', 'A Git repo', 'A Copado license'], 1, 'Promotions batch stories for a hop.'],
         ['Why back-promote?', ['To delete stories', 'To keep lower environments in sync and avoid conflicts', 'To skip testing', 'Required by Salesforce'], 1, 'In-sync environments mean fewer surprise conflicts later.']
@@ -122,42 +122,48 @@ flowchart LR
       teach: ['Ask learners: "Which of these gates did you build yourself in GitHub Actions and ADO?" (All of them.)']
     },
     {
-      t: 'Salesforce DevOps Center: Work Items, Pipelines & Promotion',
-      mins: 90, level: 'Intermediate', tags: ['devops-center', 'work-items', 'admins'],
-      obj: ['Install and configure DevOps Center', 'Track changes with work items', 'Promote through pipeline stages, with bundling'],
-      analogy: { icon: '🎛️', text: 'DevOps Center is Salesforce\'s own simple control panel for DevOps. Admins who never use a command line can click "track my changes" and "promote", while Git quietly keeps the history in the background, like a dashcam recording every journey.' },
+      t: 'Lifecycle Center (DevOps Center): Work Items, Pipelines & Promotion',
+      mins: 90, level: 'Intermediate', tags: ['lifecycle-center', 'devops-center', 'work-items', 'admins'],
+      obj: [
+        'Explain Lifecycle Center naming and how it differs from change sets',
+        'Track changes with work items and promote through stages',
+        'List setup gotchas: Git provider limits, pipeline planning, permission sets'
+      ],
+      analogy: { icon: '🎛️', text: 'Lifecycle Center (you may still see "DevOps Center" in older docs) is Salesforce\'s own release control panel. Admins click "track" and "promote" while Git keeps history — like a dashcam on every journey.' },
       diagram: `
 flowchart LR
   WI["📝 Work Item WI-000003"] --> DEV["🧪 Dev sandbox<br/>pull changes"]
-  DEV -- "commit" --> GH["🐙 GitHub / Bitbucket<br/>feature branch"]
+  DEV -- "commit" --> GH["🐙 GitHub / Bitbucket Cloud<br/>feature branch"]
   GH -- "review & merge PR" --> INT["🔗 Integration stage"]
-  INT -- "promote" --> UAT["🎭 UAT stage<br/>(bundling)"]
+  INT -- "promote" --> UAT["🎭 UAT stage"]
   UAT -- "promote" --> PROD["🌍 Production"]`,
       concepts: [
-        ['What it is', 'A free Salesforce app (enabled in Setup and installed as a package) that provides work items, pipelines and source-tracked change capture, using GitHub or Bitbucket as the repo.'],
-        ['Work item lifecycle', 'New → In Progress (with a dev environment assigned) → Ready to Promote → Promoted. Changes are captured with source tracking from the developer sandbox.'],
-        ['Bundling', 'From a chosen stage onward, work items are versioned together as a bundle. This suits release trains.'],
-        ['Coexistence with pro-code', 'Developers can work with the CLI on the same branches. DevOps Center sees those commits, and you can add GitHub Actions checks on its PRs.']
+        ['Name change', 'Salesforce Help (from Oct 2026): DevOps Center is transitioning to <b>Lifecycle Center</b>. Expect both names in UI/docs for a while.'],
+        ['What it is', 'Native (and/or package-era) Git-backed promotions with work items and pipelines — a click-friendly alternative to change sets.'],
+        ['Permission sets', 'Lifecycle Center Admin, User, Deployment Manager (and Testing Manager where available). Limit who can promote to production.'],
+        ['Git providers', 'GitHub cloud (incl. Enterprise Cloud) and Bitbucket Cloud. Self-hosted GitHub / GitLab / Azure Repos are commonly called out as gaps — confirm current Help before promising them.'],
+        ['Plan pipelines first', 'Help warns: plan stages carefully; you cannot freely reshape a pipeline after promotions have started.'],
+        ['.forceignore + DX repo', 'Use a Salesforce DX repo (<code>sfdx-project.json</code>). Configure .forceignore before the first commit.'],
+        ['Coexistence with pro-code', 'CLI users can work the same branches; add GitHub Actions checks on PRs for extra gates.']
       ],
       quiz: [
-        ['Which Git providers does DevOps Center support?', ['Only Azure Repos', 'GitHub and Bitbucket', 'None, it has no Git', 'Only GitLab'], 1, 'GitHub was first, and Bitbucket support followed.'],
-        ['What does bundling do?', ['Deletes work items', 'Versions work items together from a stage onward', 'Creates scratch orgs', 'Encrypts metadata'], 1, 'Bundles move together as a versioned set.']
+        ['Lifecycle Center keeps which system as source of truth?', ['Only the production org', 'Git / version control', 'Excel', 'Change sets'], 1, 'Changes are committed to source control; orgs are stages.'],
+        ['A common setup warning from Salesforce Help is…', ['Never use UAT', 'Plan pipeline stages before promoting — hard to change later', 'Profiles are required in every commit', 'Git is optional'], 1, 'Pipeline design is sticky once promotions begin.']
       ],
       lab: {
-        title: 'Admin-friendly DevOps',
-        goal: 'Deliver a change through DevOps Center the way an admin would.',
+        title: 'Admin-friendly promotions',
+        goal: 'Deliver a change through Lifecycle Center / DevOps Center the way an admin would (or document the instructor demo).',
         steps: [
-          'In production (acme-prod): Setup → DevOps Center → Enable, then install the DevOps Center package and assign permission sets.',
-          'Create a DevOps Center project connected to a new GitHub repo.',
-          'Create a pipeline: Integration → UAT → Production (using available sandboxes, or Developer orgs as stand-ins where allowed).',
-          'Create a work item, make a change in the dev environment by clicks (a list view or layout tweak), pull the changes and commit.',
-          'Promote the change through each stage.',
-          'Add a GitHub Actions static-check workflow to the DevOps Center repo and watch it run on the DevOps Center PR.'
+          'In the hub/prod org: open Lifecycle Center (or Setup → DevOps Center), assign Admin/User/Deployment Manager permission sets as needed.',
+          'Connect GitHub (or Bitbucket Cloud) and create/select a DX repository.',
+          'Build a pipeline (e.g., Integration → UAT → Production). Write down why you chose those stages before activating.',
+          'Create a work item, make a click change in Dev (list view / layout), commit, and promote stage by stage.',
+          'Optional: add a GitHub Actions smoke workflow on the repo and watch it on the PR.'
         ],
-        verify: 'The work item shows Promoted to Production, and GitHub shows the PR with your Actions check.',
-        challenge: 'Make a CLI commit to a DevOps Center feature branch and see how DevOps Center reflects it.'
+        verify: 'Work item reaches the final stage and Git shows the related commits/PR.',
+        challenge: 'Make a CLI commit on the same feature branch and confirm Lifecycle Center still reflects it.'
       },
-      teach: ['Great for mixed classrooms: admins drive, developers observe, then they swap.']
+      teach: ['Show the official Help rename note so learners are not confused by mixed branding.', 'Great for mixed classrooms: admins drive, developers observe, then swap.']
     },
     {
       t: 'Choosing Your Toolchain: Native, Commercial or Custom',
