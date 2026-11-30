@@ -178,12 +178,75 @@ COURSE.cheatsheet = {
   ]
 };
 
+COURSE.resources = {
+  title: 'Learning Resources Hub',
+  intro: 'Official links from the Salesforce + Azure DevOps Learning Tracker Excel, grouped the way beginners study. Prefer these over random blogs.',
+  groups: [
+    {
+      title: 'Free accounts & tools',
+      items: [
+        ['Salesforce Developer Edition', 'https://developer.salesforce.com/signup', 'Practice org (Weeks 1-8 of the tracker)'],
+        ['Azure DevOps', 'https://dev.azure.com/', 'Boards, Repos, Pipelines'],
+        ['Salesforce CLI download', 'https://developer.salesforce.com/tools/salesforcecli', 'sf command line'],
+        ['Salesforce Extensions for VS Code', 'https://developer.salesforce.com/tools/vscode', 'Editor + org tools'],
+        ['Git', 'https://git-scm.com/', 'Install Git'],
+        ['sfdx-git-delta (SGD)', 'https://github.com/scolladon/sfdx-git-delta', 'Delta deployments']
+      ]
+    },
+    {
+      title: 'Salesforce learning (Trailhead & docs)',
+      items: [
+        ['Trailhead home', 'https://trailhead.salesforce.com/', 'Free hands-on trails'],
+        ['Platform Basics', 'https://trailhead.salesforce.com/modules/starting_force_com', 'Org / app basics'],
+        ['Data Modeling', 'https://trailhead.salesforce.com/content/learn/modules/data_modeling', 'Objects & fields'],
+        ['Apex Basics & Database', 'https://trailhead.salesforce.com/content/learn/modules/apex_database', 'Apex intro'],
+        ['Apex Testing', 'https://trailhead.salesforce.com/content/learn/modules/apex_testing', '75% coverage mindset'],
+        ['Data Security', 'https://trailhead.salesforce.com/content/learn/modules/data_security', 'Profiles & permission sets'],
+        ['Change Set Development', 'https://trailhead.salesforce.com/content/learn/modules/change-set-development', 'Outbound/inbound'],
+        ['App Lifecycle & Development Models', 'https://trailhead.salesforce.com/content/learn/modules/application-lifecycle-and-development-models', 'Release path'],
+        ['Salesforce DX Developer Guide', 'https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_intro.htm', 'CLI, scratch, CI'],
+        ['CLI Command Reference', 'https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/cli_reference_unified.htm', 'Every sf command'],
+        ['Metadata API Guide', 'https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_intro.htm', 'What metadata is'],
+        ['JWT auth for CI', 'https://developer.salesforce.com/docs/platform/sfdx-dev/guide/sfdx-dev-auth-jwt-flow.html', 'Headless login']
+      ]
+    },
+    {
+      title: 'Microsoft Learn (Azure DevOps)',
+      items: [
+        ['What is Azure DevOps?', 'https://learn.microsoft.com/en-us/azure/devops/user-guide/what-is-azure-devops', 'Big picture'],
+        ['Azure Boards', 'https://learn.microsoft.com/en-us/azure/devops/boards/get-started/what-is-azure-boards', 'Epics / stories'],
+        ['Create a Git repo', 'https://learn.microsoft.com/en-us/azure/devops/repos/git/create-new-repo', 'Repos'],
+        ['Pull requests', 'https://learn.microsoft.com/en-us/azure/devops/repos/git/about-pull-requests', 'Code review'],
+        ['Branch policies', 'https://learn.microsoft.com/en-us/azure/devops/repos/git/branch-policies?view=azure-devops', 'Require reviewers'],
+        ['Create your first pipeline', 'https://learn.microsoft.com/en-us/azure/devops/pipelines/create-first-pipeline', 'Hello World YAML'],
+        ['Key pipeline concepts', 'https://learn.microsoft.com/en-us/azure/devops/pipelines/get-started/key-pipelines-concepts', 'Stages/jobs/steps'],
+        ['YAML schema', 'https://learn.microsoft.com/en-us/azure/devops/pipelines/yaml-schema/', 'Reference'],
+        ['Variable groups', 'https://learn.microsoft.com/en-us/azure/devops/pipelines/library/variable-groups', 'Shared settings'],
+        ['Secure files', 'https://learn.microsoft.com/en-us/azure/devops/pipelines/library/secure-files', 'server.key store'],
+        ['Environments & approvals', 'https://learn.microsoft.com/en-us/azure/devops/pipelines/process/environments', 'Manual gates'],
+        ['Key Vault in pipelines', 'https://learn.microsoft.com/en-us/azure/devops/pipelines/release/azure-key-vault', 'Enterprise secrets'],
+        ['Pro Git book (free)', 'https://git-scm.com/book/en/v2', 'Deep Git learning']
+      ]
+    },
+    {
+      title: 'How the 40-day Excel tracker maps to this course',
+      items: [
+        ['Weeks 1-2 Salesforce basics', '#day-1', 'Module 1: Salesforce intro, objects, Apex/Flow, metadata, sandboxes, change sets'],
+        ['Weeks 3-4 Azure DevOps basics', '#day-14', 'Module 2 Git + Module 6 Boards/Repos/YAML intro'],
+        ['Weeks 5-6 Salesforce DevOps tools', '#project', 'Acme sample + Module 3 CLI + Module 4 quality'],
+        ['Week 7 Connect ADO + Salesforce', '#cheatsheet', 'JWT + secure files + validate/deploy pipelines'],
+        ['Week 8 Real-world habits', '#resources', 'Branching, delta (SGD), Key Vault, rollback, end-to-end']
+      ]
+    }
+  ]
+};
+
 COURSE.setup = {
-  intro: 'Tick each item as you go. Use a <b>personal Developer Edition org</b> and free accounts, so you can break things safely. Students should finish this before Day 1. The shared hands-on app lives in <code>acme-salesforce/</code> (Project Portfolio).',
+  intro: 'Tick each item as you go. Use a <b>personal Developer Edition org</b> and free accounts, so you can break things safely. Students should finish this before Day 1. The shared hands-on app lives in <code>acme-salesforce/</code> (Project Portfolio). Optional: follow the companion Excel <code>Salesforce_AzureDevOps_Learning_Tracker_with_Links.xlsx</code> day-by-day — its links are mirrored under <a href="#resources">Resources</a>.',
   items: [
     ['Salesforce Developer Edition org (x2)', 'Sign up at <a href="https://developer.salesforce.com/signup" target="_blank">developer.salesforce.com/signup</a>. One org will act as "Dev", the other as "Prod". Also enable <b>Dev Hub</b> in one of them (Setup → Dev Hub).'],
     ['Git', 'Install from <a href="https://git-scm.com" target="_blank">git-scm.com</a>, then configure your identity.', 'git config --global user.name "Your Name"\ngit config --global user.email "you@example.com"\ngit config --global init.defaultBranch main'],
-    ['Node.js LTS + Salesforce CLI', 'Install Node.js LTS from <a href="https://nodejs.org" target="_blank">nodejs.org</a>, then install the CLI.', 'npm install --global @salesforce/cli\nsf --version\nsf plugins install code-analyzer      # used from Day 29\nsf plugins install sfdx-git-delta     # used from Day 32'],
+    ['Node.js LTS + Salesforce CLI', 'Install Node.js LTS from <a href="https://nodejs.org" target="_blank">nodejs.org</a>, then install the CLI.', 'npm install --global @salesforce/cli\nsf --version\nsf plugins install code-analyzer      # used from Day 30\nsf plugins install sfdx-git-delta     # used from Day 33'],
     ['VS Code + Salesforce Extension Pack', 'Install VS Code and the "Salesforce Extension Pack (Expanded)" extension.'],
     ['Acme sample project', 'Open the course folder <code>acme-salesforce/</code>. This is the Project Portfolio app used in CLI, GitHub, Azure DevOps and Copado labs. Read its README, then deploy when your orgs are ready.', 'cd acme-salesforce\nsf org login web --alias acme-dev --set-default\nsf project deploy start --source-dir force-app --target-org acme-dev --test-level RunLocalTests --wait 30\nsf org assign permset --name Project_User --target-org acme-dev'],
     ['GitHub account', 'Free account at <a href="https://github.com" target="_blank">github.com</a>. GitHub Actions minutes are free for public repos. Later, push <code>acme-salesforce</code> as its own repo (or keep it inside this course repo while learning).'],

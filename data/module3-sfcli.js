@@ -204,7 +204,7 @@ sf project deploy start --manifest manifest/package.xml \\
         verify: 'The field is gone from acme-prod (check the Object Manager and Deleted Fields).',
         challenge: 'Try the same with pre-destructive and explain the error you get.'
       },
-      teach: ['Write the Day 10 vs Day 23 times on the board. The comparison is a strong motivator.']
+      teach: ['Write the Day 10 vs Day 24 times on the board. The comparison is a strong motivator.']
     },
     {
       t: 'Scratch Orgs & Dev Hub',
@@ -280,10 +280,18 @@ sequenceDiagram
   SF-->>P: Access token
   P->>SF: sf project deploy ... (uses token)`,
       concepts: [
-        ['Pieces you need', 'A private key (<code>server.key</code>, which stays secret), a certificate (<code>server.crt</code>, uploaded to the app), the consumer key (client ID) and an integration username.'],
-        ['Connected App vs External Client App', 'External Client Apps are the newer, packageable model. Connected Apps still work widely. In both cases, enable OAuth, upload the cert and use the scopes <code>api</code>, <code>refresh_token</code> and <code>web</code>.'],
+        ['Web login (Auth URL) vs JWT', '<b>Web login</b> (<code>sf org login web</code>): a human opens a browser — perfect for laptops. <b>JWT</b> (<code>sf org login jwt</code>): a robot signs a token with <code>server.key</code> — required for CI because pipelines cannot click "Allow". (Tracker Week 7.)'],
+        ['Pieces you need for JWT', 'A private key (<code>server.key</code>, which stays secret), a certificate (<code>server.crt</code>, uploaded to the app), the consumer key (client ID) and an integration username.'],
+        ['Connected App vs External Client App', 'External Client Apps are the newer model. Connected Apps still work widely — and are still required when the app must create scratch orgs from a Dev Hub. Enable OAuth, upload the cert, scopes <code>api</code>, <code>refresh_token</code>, <code>web</code>.'],
         ['Pre-authorise', 'Set "Admin approved users are pre-authorized" and assign a profile or permission set to the integration user.'],
-        ['Least privilege', 'Use a dedicated integration user per environment with only the permissions it needs to deploy.']
+        ['My Domain / instance URL', 'Prefer My Domain URLs ending in <code>my.salesforce.com</code> (or sandbox My Domain). Set <code>sfdcLoginUrl</code> in <code>sfdx-project.json</code> or pass <code>--instance-url</code>.'],
+        ['Least privilege', 'Use a dedicated integration user per environment with only the permissions it needs to deploy.'],
+        ['When JWT will not work', 'High-assurance / stepped-up auth that forces interactive verification blocks headless JWT — plan an exception process.']
+      ],
+      links: [
+        ['Authorize an Org Using the JWT Flow (DX Guide)', 'https://developer.salesforce.com/docs/platform/sfdx-dev/guide/sfdx-dev-auth-jwt-flow.html'],
+        ['Help: OAuth JWT bearer flow', 'https://help.salesforce.com/s/articleView?id=sf.remoteaccess_oauth_jwt_flow.htm&type=5'],
+        ['Authorize an org: web login', 'https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_auth_web_flow.htm']
       ],
       code: [{ title: 'Create the key & log in', src: `
 openssl genrsa -out server.key 2048
@@ -300,7 +308,7 @@ sf org login jwt --client-id <CONSUMER_KEY> --jwt-key-file server.key \\
       ],
       lab: {
         title: 'Headless login to acme-prod',
-        goal: 'Authenticate with JWT, exactly as CI will from Day 36 onward.',
+        goal: 'Authenticate with JWT, exactly as CI will from Day 37 onward.',
         steps: [
           'Generate server.key and server.crt with OpenSSL (outside your repo folder).',
           'Create the app: Setup → App Manager → New Connected App (or External Client App). Enable OAuth with callback <code>http://localhost:1717/OauthRedirect</code>, select "Use digital signatures", upload server.crt and add the scopes.',

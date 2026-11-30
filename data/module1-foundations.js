@@ -836,12 +836,12 @@ flowchart LR
           'In the target org: validate first, then deploy. Time the whole process.',
           'Now try to <b>delete</b> the Budget__c field through a change set and note why it fails.'
         ],
-        verify: 'You recorded the number of clicks and minutes. Keep these numbers, because you will compare them with a CLI deploy on Day 23.',
+        verify: 'You recorded the number of clicks and minutes. Keep these numbers, because you will compare them with a CLI deploy on Day 24.',
         challenge: 'List 5 metadata changes from your real projects that would have been painful with change sets.'
       },
       teach: [
         'Do not bash change sets. They are fine for small orgs. The goal is to show when you outgrow them.',
-        'Time the class doing the lab, and write the average on the board for comparison on Day 23.'
+        'Time the class doing the lab, and write the average on the board for comparison on Day 24.'
       ]
     },
     {
@@ -953,8 +953,84 @@ flowchart LR
         challenge: 'Compare your checklist to Salesforce Well-Architected "CI/CD pipeline" stages and note gaps.'
       },
       teach: [
-        'Module 1 wrap-up: 10-minute recap quiz covering roles, three models, shift-left, and these golden rules.',
-        'Preview Module 2: "Tomorrow the checklist starts living in Git."'
+        'Recap quiz covering roles, three models, shift-left, and these golden rules.',
+        'Preview next: Apex & Flow basics every DevOps learner needs, then Module 2 Git.'
+      ]
+    },
+    {
+      t: 'Apex & Flow Basics Every DevOps Learner Needs',
+      mins: 90, level: 'Beginner', tags: ['apex', 'flow', 'automation', 'non-it'],
+      obj: [
+        'Explain when teams use Flow vs Apex in plain English',
+        'Run a simple Apex debug statement and name what a class and trigger are',
+        'Describe why both Flows and Apex need tests/reviews before production'
+      ],
+      analogy: { icon: '⚙️', text: 'Flow is like setting rules on a smart thermostat with clicks: "When temperature hits X, turn on heat." Apex is like writing a tiny program when the thermostat rules are not enough. DevOps does not require you to be a coder — but you must know both rules and programs travel as metadata through Git and pipelines.' },
+      diagramTitle: 'Picture — Two ways to automate (both are deployable)',
+      diagram: `
+flowchart TB
+  EVENT["📨 Something happens<br/>Project created / updated"] --> CHOICE{"Simple rule<br/>or complex logic?"}
+  CHOICE -->|Most admin cases| FLOW["🖱️ Flow<br/>clicks · record-triggered"]
+  CHOICE -->|Complex / bulk / integrations| APEX["💻 Apex<br/>class · trigger · tests"]
+  FLOW --> META["📐 Metadata in Git"]
+  APEX --> META
+  META --> PIPE["🚀 Pipeline / promotion"]`,
+      diagramCaption: 'Aligned with the Learning Tracker: Apex intro + Flow intro before heavy DevOps tooling.',
+      images: [
+        {
+          title: 'Flow vs Apex for DevOps people',
+          text: 'Both become XML/metadata. Both can break production. Both deserve PR review. Apex also needs automated tests (75% coverage gate for production).',
+          src: 'assets/images/sf-apex-flow-devops.jpg',
+          alt: 'Flow vs Apex poster for DevOps learners',
+          caption: 'Trailhead: Apex Basics & Database · Salesforce Help: Flow'
+        }
+      ],
+      links: [
+        ['Trailhead: Apex Basics & Database', 'https://trailhead.salesforce.com/content/learn/modules/apex_database'],
+        ['Apex Developer Guide', 'https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_dev_guide.htm'],
+        ['Salesforce Help: Flow', 'https://help.salesforce.com/s/articleView?id=sf.flow.htm&type=5'],
+        ['Trailhead: Apex Testing (75% rule)', 'https://trailhead.salesforce.com/content/learn/modules/apex_testing']
+      ],
+      concepts: [
+        ['Flow (declarative)', 'Click-built automation. Record-triggered Flows run when records are created/updated. Great for field updates, simple branching, and many admin use cases.'],
+        ['Apex class', 'A named container of Apex code (methods). Business logic lives here — e.g., <code>ProjectService</code> in the Acme sample.'],
+        ['Apex trigger', 'Code that fires on insert/update/delete of a record. Keep triggers thin; call a class (as Acme\'s <code>ProjectTrigger</code> does).'],
+        ['Developer Console / VS Code', 'Places to run <code>System.debug(\'Hello\');</code>, view logs, and edit Apex. VS Code + Salesforce Extension Pack is the modern path.'],
+        ['Why DevOps cares', 'Flow and Apex are both metadata. Change Sets / CLI / Copado / Lifecycle Center all move them. Apex needs tests for production deploys.'],
+        ['75% coverage (preview)', 'Production deploys require at least 75% Apex test coverage overall (and per-class rules when using RunSpecifiedTests). Coverage ≠ quality — still assert real outcomes.']
+      ],
+      walkthrough: [
+        {
+          title: 'Try Apex Hello (5 minutes)',
+          text: 'In a Developer Org: open Developer Console → Debug → Open Execute Anonymous Window → run <code>System.debug(\'Hello DevOps\');</code> → check the log.',
+          tip: 'Later you will write real tests with <code>sf apex run test</code> in Module 3/4.'
+        },
+        {
+          title: 'Try a tiny Flow idea',
+          text: 'On Project__c (Acme sample or your Training Item object): design a record-triggered Flow that sets Status to Open when blank — or rely on the sample Flow that creates a Kickoff milestone.',
+          tip: 'After building by clicks, retrieve the Flow into Git so it is not trapped in the org.'
+        }
+      ],
+      quiz: [
+        ['Which statement is true for DevOps?', ['Flows cannot be deployed', 'Flows and Apex are both metadata that pipelines can deploy', 'Only Apex needs Git', 'Flows skip UAT'], 1, 'Declarative and code both ship as metadata.'],
+        ['Production Apex deploys generally require…', ['No tests', 'At least 75% test coverage (plus passing tests)', 'A change set only', 'Key Vault'], 1, 'Coverage is a platform gate — still write meaningful asserts.']
+      ],
+      lab: {
+        title: 'Connect automation to Acme',
+        goal: 'See Apex and Flow as deployable pieces of the Project Portfolio.',
+        steps: [
+          'Open <code>acme-salesforce</code> classes <code>ProjectService</code> and <code>ProjectTrigger</code> — write one sentence each: what they do.',
+          'Open the sample Flow <code>Project_Status_Defaults</code> — write what happens after a Project is created.',
+          'In your Dev org (or Trailhead Playground), run Execute Anonymous: <code>System.debug(\'Hello DevOps\');</code> and save a screenshot of the log line.',
+          'Optional: build a Practice Flow on a custom object, retrieve it, and note the <code>.flow-meta.xml</code> file.',
+          'Add to your cheat sheet: Flow = clicks automation · Apex = code automation · both need review.'
+        ],
+        verify: 'Notes for ProjectService, ProjectTrigger, sample Flow, plus a Hello debug log.',
+        challenge: 'List 3 automations at your company and mark each Flow, Apex, or unknown.'
+      },
+      teach: [
+        'Module 1 wrap-up: admins and developers should both leave able to explain Flow vs Apex.',
+        'Preview Module 2: "Tomorrow these files start living in Git."'
       ]
     }
   ]

@@ -129,6 +129,8 @@
             <div class="concept"><h4>🧯 Shift-left</h4><p>Catch Flow/Apex mistakes in a PR, not after customers feel them.</p></div>
             <div class="concept"><h4>📦 Acme app</h4><p>Practice on one sample Project Portfolio instead of reinventing metadata.</p></div>
           </div>
+          <p style="margin-top:12px">Companion Excel tracker topics (Apex/Flow, Hello YAML, Key Vault, JWT vs web login) are now woven into Module 1 &amp; 6.
+            Official links live under <a href="#resources"><b>Resources</b></a>.</p>
         </div>
         <div class="callout info">👩‍🏫 Turn on <b>Trainer mode</b> (top right) to see timings, talking points and discussion prompts for teaching each session.</div>
       </div>
@@ -164,6 +166,30 @@
         <div><b>${esc(it[0])}</b><br>${it[1]}${it[2] ? codeBlock({ src: it[2] }) : ''}</div></div>`).join('')}
       </div>`;
     wireChecks(); wireCopy(main); renderNav(0);
+  }
+
+  function resources() {
+    const r = COURSE.resources;
+    if (!r) return home();
+    main.innerHTML = `
+      <div class="eyebrow">From the Learning Tracker Excel + official docs</div>
+      <h1>${esc(r.title)}</h1>
+      <div class="card"><p>${r.intro}</p>
+        <a class="btn" href="#cheatsheet">🧾 Cheatsheet</a>
+        <a class="btn secondary" style="margin-left:8px" href="#setup">🧰 Setup</a>
+      </div>
+      ${r.groups.map(gr => `
+        <div class="card">
+          <h2>${esc(gr.title)}</h2>
+          <ul>${gr.items.map(([name, href, note]) => {
+            const isHash = String(href).startsWith('#');
+            const a = isHash
+              ? `<a href="${esc(href)}">${esc(name)}</a>`
+              : `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(name)}</a>`;
+            return `<li>${a}${note ? ` — <span style="color:var(--muted)">${esc(note)}</span>` : ''}</li>`;
+          }).join('')}</ul>
+        </div>`).join('')}`;
+    renderNav(0);
   }
 
   function cheatsheet() {
@@ -312,6 +338,12 @@
         ${d.pitfall ? `<div class="callout warn">⚠️ <b>Real-world pitfall:</b> ${d.pitfall}</div>` : ''}
       </div>
 
+      ${(d.links || []).length ? `<div class="card"><h2>🔗 Learn more (official links)</h2>
+        <ul>${d.links.map(([label, href]) =>
+          `<li><a href="${esc(href)}" target="_blank" rel="noopener">${esc(label)}</a></li>`).join('')}</ul>
+        <div class="diagram-caption">Curated from Trailhead, Salesforce Help/DX docs, and Microsoft Learn (also listed in the Learning Tracker Excel).</div>
+      </div>` : ''}
+
       ${d.quiz ? `<div class="card"><h2>❓ Quick check <span class="score" id="score"></span></h2>
         ${d.quiz.map((q, qi) => `<div class="quiz-q" data-qi="${qi}"><p>${qi + 1}. ${q[0]}</p>
           ${q[1].map((o, oi) => `<button class="opt" data-oi="${oi}">${o}</button>`).join('')}
@@ -380,6 +412,7 @@
     else if (h === 'setup') setup();
     else if (h === 'project') projectGuide();
     else if (h === 'cheatsheet') cheatsheet();
+    else if (h === 'resources') resources();
     else home();
   }
   window.addEventListener('hashchange', route);

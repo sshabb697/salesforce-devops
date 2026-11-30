@@ -23,7 +23,7 @@ flowchart LR
       concepts: [
         ['Where Copado runs', 'Copado is installed as a managed package in a Salesforce org (often production or a dedicated Copado org), with a backend that runs the Git and deploy jobs.'],
         ['Core records', '<b>Credential</b> (an authenticated org), <b>Environment</b>, <b>Git Repository</b>, <b>Pipeline</b> with Pipeline Connections (source → destination + branch), <b>Project</b>, <b>Release</b> and <b>User Story</b>.'],
-        ['Branch model', 'Environment branches (dev, qa, uat, main) plus a feature branch per user story. This is the "environment branches" strategy from Day 17.'],
+        ['Branch model', 'Environment branches (dev, qa, uat, main) plus a feature branch per user story. This is the "environment branches" strategy from Day 18.'],
         ['Concept mapping', 'User story ≈ feature branch + PR · Promotion ≈ merge + deploy job · Quality gate ≈ required status check · Back-promotion ≈ back-merge.']
       ],
       quiz: [

@@ -115,25 +115,65 @@ flowchart LR
         verify: 'Direct pushes fail, and PRs show the policy checklist.',
         challenge: 'Create a branch security rule that only allows the release team to create <code>release/*</code> branches.'
       },
-      teach: ['Build validation is added on Day 49 once the pipeline exists.']
+      teach: ['Build validation is added on Day 50 once the pipeline exists.']
     },
     {
       t: 'Your First Azure YAML Pipeline',
-      mins: 90, level: 'Intermediate', tags: ['azure-pipelines', 'yaml', 'agents'],
-      obj: ['Understand stages, jobs, steps, triggers and agents', 'Install the sf CLI on a Microsoft-hosted agent', 'Run org-free checks in ADO'],
+      mins: 90, level: 'Beginner', tags: ['azure-pipelines', 'yaml', 'agents', 'hello-world'],
+      obj: [
+        'Build a Hello World YAML pipeline (trigger, pool, steps)',
+        'Explain stages → jobs → steps like reading a story',
+        'Run org-free Salesforce checks on a Microsoft-hosted agent'
+      ],
       analogy: { icon: '🚂', text: 'An Azure pipeline is a train journey. Stages are the stations (Build, QA, UAT, Prod), jobs are the carriages, and steps are what happens inside each carriage. The agent is the locomotive: Microsoft lends you one, or you bring your own.' },
       diagram: `
 flowchart LR
   TR["⚡ trigger: develop, main"] --> S1["🚉 Stage: Build"]
   S1 --> J1["🚃 Job: StaticChecks<br/>vmImage ubuntu-latest"]
   J1 --> ST1["NodeTool@0"] --> ST2["npm ci / lint / jest"] --> ST3["Code Analyzer"]`,
+      diagramCaption: 'Tracker Week 4: first YAML → structure → then Salesforce steps.',
+      walkthrough: [
+        {
+          title: 'Hello World first (5 lines)',
+          text: 'Before Salesforce, prove the agent runs. This matches Microsoft Learn "Create your first pipeline".',
+          code: { title: 'azure-pipelines/hello.yml', src: `
+trigger:
+- main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+- script: echo Hello from Azure Pipelines
+  displayName: Say hello` }
+        },
+        {
+          title: 'How to read any YAML pipeline',
+          text: 'Top → bottom: <b>when</b> it runs (trigger) → <b>where</b> (pool) → <b>stations</b> (stages) → <b>carriages</b> (jobs) → <b>actions</b> (steps/tasks). Circle unknown tasks and look them up in the YAML schema docs.',
+          tip: 'Open a real team pipeline and annotate each line — Excel tracker Day 21 habit.'
+        }
+      ],
       concepts: [
         ['Hierarchy', 'Pipeline → stages → jobs → steps (tasks or scripts).'],
+        ['trigger / pr', 'Which branches (and paths) start a run. PR validation often uses a separate pipeline or <code>pr:</code> trigger.'],
         ['Variables syntax', '<code>$(var)</code> is a macro (runtime), <code>\${{ var }}</code> is a template expression (compile time) and <code>$[ var ]</code> is a runtime expression.'],
         ['Tasks', 'Built-in tasks such as <code>NodeTool@0</code>, <code>PublishTestResults@2</code>, <code>DownloadSecureFile@1</code>, plus <code>script:</code> or <code>bash:</code> steps.'],
         ['Agents', 'Microsoft-hosted agents give you a fresh VM each run. Self-hosted agents are useful for network access to private systems or for pre-installed tools.']
       ],
-      code: [{ title: 'azure-pipelines/ci.yml', src: `
+      links: [
+        ['Microsoft Learn: Create your first pipeline', 'https://learn.microsoft.com/en-us/azure/devops/pipelines/create-first-pipeline'],
+        ['Key pipeline concepts', 'https://learn.microsoft.com/en-us/azure/devops/pipelines/get-started/key-pipelines-concepts'],
+        ['YAML schema reference', 'https://learn.microsoft.com/en-us/azure/devops/pipelines/yaml-schema/'],
+        ['Stages, dependencies, conditions', 'https://learn.microsoft.com/en-us/azure/devops/pipelines/process/stages']
+      ],
+      code: [
+        { title: 'azure-pipelines/hello.yml', src: `
+trigger: [ main ]
+pool: { vmImage: ubuntu-latest }
+steps:
+- script: echo Hello from Azure Pipelines
+  displayName: Say hello` },
+        { title: 'azure-pipelines/ci.yml (Salesforce checks)', src: `
 trigger:
   branches:
     include: [ develop, main ]
@@ -165,25 +205,26 @@ stages:
       displayName: Code Analyzer
     - publish: $(Build.ArtifactStagingDirectory)
       artifact: reports
-      condition: always()` }],
+      condition: always()` }
+      ],
       quiz: [
         ['Which variable syntax is evaluated at compile (template) time?', ['$(var)', '${{ var }}', '$[ var ]', '%var%'], 1, 'Template expressions are processed before the run starts.'],
         ['What is a stage?', ['A single command', 'A logical phase containing one or more jobs', 'An agent', 'A repo'], 1, 'Stages group jobs and often map to environments.']
       ],
       lab: {
-        title: 'Green build in Azure',
-        goal: 'Run org-free checks in Azure Pipelines.',
+        title: 'Hello → green Salesforce checks',
+        goal: 'Start with Hello World, then run org-free checks in Azure Pipelines.',
         steps: [
-          'Add <code>azure-pipelines/ci.yml</code> to the repo.',
-          'Pipelines → New pipeline → Azure Repos Git → Existing YAML file → select it.',
-          'Run it and read each step\'s log.',
-          'Download the <code>reports</code> artifact and open the HTML report.',
-          'Compare the run duration with GitHub Actions for the same checks.'
+          'Create <code>azure-pipelines/hello.yml</code>, run it, and confirm the echo appears in logs.',
+          'Add <code>azure-pipelines/ci.yml</code> for Acme static checks.',
+          'Pipelines → New pipeline → Azure Repos Git → Existing YAML file.',
+          'Run it and read each step\'s log line by line (write 1 sentence per step).',
+          'Download the <code>reports</code> artifact if present.'
         ],
-        verify: 'The pipeline is green and the reports artifact is downloadable.',
+        verify: 'Hello pipeline and CI pipeline both run; you have notes explaining each CI step.',
         challenge: 'Add <code>Cache@2</code> for the npm cache.'
       },
-      teach: ['Put GitHub Actions YAML and ADO YAML side by side and let learners map the equivalent concepts.']
+      teach: ['Do not skip Hello World — confidence comes from a green echo before Salesforce CLI complexity.']
     },
     {
       t: 'Secure Files, Variable Groups & JWT in Azure Pipelines',
@@ -201,13 +242,42 @@ flowchart LR
   end
   VG2 & SF2 --> JOB["🤖 Prod job"]
   JOB --> SFORG["☁️ acme-prod"]`,
+      images: [
+        {
+          title: 'Three places secrets live',
+          text: 'Excel tracker Week 8 Day 39: Variable Groups for settings, Secure Files for <code>server.key</code>, Key Vault when the company needs central rotation and audit.',
+          src: 'assets/images/ado-secrets-keyvault.jpg',
+          alt: 'Variable groups, Secure Files, and Azure Key Vault feeding a pipeline',
+          caption: 'Microsoft Learn: Use Azure Key Vault secrets in Azure Pipelines'
+        }
+      ],
       concepts: [
-        ['Secure Files', 'Encrypted files that you download into a job with <code>DownloadSecureFile@1</code>. The file is deleted after the job.'],
+        ['Secure Files', 'Encrypted files that you download into a job with <code>DownloadSecureFile@1</code>. The file is deleted after the job. Ideal for JWT <code>server.key</code>.'],
         ['Variable groups', 'Shared variables. Mark secrets with the lock icon. Secret variables are not automatically mapped into scripts as env vars, so map them explicitly.'],
         ['Pipeline permissions', 'Each secure file and variable group must be authorised for each pipeline. This is a deliberate gate.'],
-        ['Key Vault', 'Enterprises often link variable groups to Azure Key Vault for central secret rotation.']
+        ['Azure Key Vault', 'Central cloud vault for secrets/certs. Pipelines fetch secrets via <code>AzureKeyVault@2</code> (service connection + Get/List permissions) or by linking a variable group to Key Vault.'],
+        ['Key Vault auth patterns', 'Managed identity or service principal with least privilege. Prefer authorizing each pipeline — avoid "grant access to all pipelines".'],
+        ['What NOT to do', 'Never echo secrets into logs or publish them as artifacts. Microsoft demos that print secrets are for learning only.']
       ],
-      code: [{ title: 'templates/steps/sf-auth.yml', src: `
+      links: [
+        ['Secure files', 'https://learn.microsoft.com/en-us/azure/devops/pipelines/library/secure-files'],
+        ['Variable groups', 'https://learn.microsoft.com/en-us/azure/devops/pipelines/library/variable-groups'],
+        ['Key Vault in pipelines', 'https://learn.microsoft.com/en-us/azure/devops/pipelines/release/azure-key-vault'],
+        ['Key Vault overview', 'https://learn.microsoft.com/en-us/azure/key-vault/general/overview']
+      ],
+      code: [
+        { title: 'Fetch secrets with AzureKeyVault@2 (enterprise pattern)', src: `
+# Requires an Azure Resource Manager service connection + Key Vault Get/List
+steps:
+- task: AzureKeyVault@2
+  displayName: Load secrets from Key Vault
+  inputs:
+    azureSubscription: 'ado-to-azure'
+    KeyVaultName: 'acme-sf-kv'
+    SecretsFilter: 'SF-CLIENT-ID,SF-USERNAME'
+    RunAsPreJob: true
+# Secrets become macro variables: $(SF-CLIENT-ID) - do not echo them` },
+        { title: 'templates/steps/sf-auth.yml', src: `
 parameters:
 - name: keyFile
   type: string
@@ -236,7 +306,7 @@ steps:
         title: 'Authenticate from Azure Pipelines',
         goal: 'Log in to acme-dev (UAT) and acme-prod from ADO.',
         steps: [
-          'Pipelines → Library → Secure files: upload <code>server-uat.key</code> and <code>server-prod.key</code> (copies of your Day 25 keys).',
+          'Pipelines → Library → Secure files: upload <code>server-uat.key</code> and <code>server-prod.key</code> (copies of your Day 26 keys).',
           'Create variable groups <code>sf-uat</code> and <code>sf-prod</code> with SF_CLIENT_ID, SF_USERNAME and SF_INSTANCE_URL.',
           'Create <code>templates/steps/sf-auth.yml</code>.',
           ['Create a test pipeline that uses the group and template.', `variables:
@@ -344,7 +414,7 @@ jobs:
         verify: 'The PR shows the required check and blocks completion on failure.',
         challenge: 'Post a PR comment listing the delta components using the ADO REST API with <code>$(System.AccessToken)</code>.'
       },
-      teach: ['Compare it with Day 37 line by line. The concepts are identical and only the syntax differs.']
+      teach: ['Compare it with Day 38 line by line. The concepts are identical and only the syntax differs.']
     },
     {
       t: 'Multi-Stage CD with Environments, Approvals & Checks',
