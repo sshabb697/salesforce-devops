@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1100" height="720" viewBox="0 0 1100 720" role="img" aria-labelledby="title desc">
   <title id="title">What is Salesforce?</title>
   <desc id="desc">Salesforce as a customer hub with Sales, Service, Marketing, Commerce, Analytics and Apps surrounding it.</desc>
@@ -59,5 +60,5 @@
   <line x1="800" y1="550" x2="680" y2="430" stroke="#e8c48a" stroke-width="3"/>
 
   <rect x="300" y="640" width="500" height="48" rx="10" fill="#e7f1fb" stroke="#9ec2e8"/>
-  <text x="550" y="670" text-anchor="middle" class="p">One shared picture of the customer  used by sales, support, marketing and ops</text>
+  <text x="550" y="670" text-anchor="middle" class="p">One shared picture of the customer - used by sales, support, marketing and ops</text>
 </svg>

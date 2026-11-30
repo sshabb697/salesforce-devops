@@ -199,11 +199,8 @@
     if (!g) return home();
     const media = (img) => {
       if (!img) return '';
-      const isSvg = /\.svg(\?|$)/i.test(img.src);
-      const el = isSvg
-        ? `<object class="lesson-img" type="image/svg+xml" data="${esc(img.src)}" aria-label="${esc(img.alt || '')}"></object>`
-        : `<img class="lesson-img" src="${esc(img.src)}" alt="${esc(img.alt || '')}" loading="lazy"/>`;
-      return `${el}${img.caption ? `<div class="diagram-caption">${img.caption}</div>` : ''}`;
+      return `<img class="lesson-img" src="${esc(img.src)}" alt="${esc(img.alt || '')}" loading="lazy"/>${
+        img.caption ? `<div class="diagram-caption">${img.caption}</div>` : ''}`;
     };
     main.innerHTML = `
       <div class="eyebrow">Shared sample app · used in every DevOps module</div>
@@ -283,18 +280,12 @@
         <div class="diagram"><pre class="mermaid">${esc(d.diagram.trim())}</pre></div>
         ${d.diagramCaption ? `<div class="diagram-caption">${d.diagramCaption}</div>` : ''}</div>` : ''}
 
-      ${(d.images || []).map(img => {
-        const isSvg = /\.svg(\?|$)/i.test(img.src);
-        const media = isSvg
-          ? `<object class="lesson-img" type="image/svg+xml" data="${esc(img.src)}" aria-label="${esc(img.alt || img.title || 'Lesson illustration')}"></object>`
-          : `<img class="lesson-img" src="${esc(img.src)}" alt="${esc(img.alt || img.title || 'Lesson illustration')}"/>`;
-        return `<div class="card"><h2>🖼️ ${esc(img.title || 'Visual guide')}</h2>
+      ${(d.images || []).map(img => `<div class="card"><h2>🖼️ ${esc(img.title || 'Visual guide')}</h2>
         ${img.text ? `<p>${img.text}</p>` : ''}
-        ${media}
+        <img class="lesson-img" src="${esc(img.src)}" alt="${esc(img.alt || img.title || 'Lesson illustration')}" loading="lazy"/>
         ${img.caption ? `<div class="diagram-caption">${img.caption}</div>` : ''}
         ${img.credit ? `<div class="img-credit">${img.credit}</div>` : ''}
-      </div>`;
-      }).join('')}
+      </div>`).join('')}
 
       ${(d.diagrams || []).map(dg => `<div class="card"><h2>🖼️ ${esc(dg.title || 'Visual')}</h2>
         ${dg.image ? `<img class="lesson-img" src="${esc(dg.image)}" alt="${esc(dg.title || 'Diagram')}" loading="lazy"/>` : ''}

@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1100" height="520" viewBox="0 0 1100 520" role="img" aria-labelledby="title desc">
   <title id="title">Acme data model</title>
   <desc id="desc">Account links to Project which owns Milestones</desc>
@@ -33,11 +34,11 @@
   <rect x="410" y="128" width="300" height="20" fill="#2e844a"/>
   <text x="430" y="132" class="h">2. Project__c</text>
   <text x="430" y="190" class="p">A piece of work</text>
-  <text x="430" y="230" class="m">Name · Status · Budget</text>
-  <text x="430" y="255" class="m">Health · Project Code</text>
+  <text x="430" y="230" class="m">Name / Status / Budget</text>
+  <text x="430" y="255" class="m">Health / Project Code</text>
   <text x="430" y="280" class="m">Start / End Date</text>
   <text x="430" y="320" class="p">Example: Website Refresh</text>
-  <text x="430" y="360" class="m">Lookup ’ Account</text>
+  <text x="430" y="360" class="m">Lookup to Account</text>
 
   <line x1="710" y1="260" x2="790" y2="260" stroke="#0b5cab" stroke-width="4" marker-end="url(#arr)"/>
 
@@ -46,10 +47,10 @@
   <rect x="800" y="148" width="260" height="20" fill="#c47a00"/>
   <text x="820" y="152" class="h">3. Milestone__c</text>
   <text x="820" y="210" class="p">A step inside a project</text>
-  <text x="820" y="250" class="m">Name · Due Date</text>
+  <text x="820" y="250" class="m">Name / Due Date</text>
   <text x="820" y="275" class="m">Completed checkbox</text>
   <text x="820" y="320" class="p">Example: Kickoff</text>
-  <text x="820" y="360" class="m">Master-Detail ’ Project</text>
+  <text x="820" y="360" class="m">Master-Detail to Project</text>
 
   <text x="40" y="460" class="m">DevOps tip: objects and fields are METADATA (blueprint). Project records you type in are DATA.</text>
   <text x="40" y="490" class="m">Pipelines deploy the blueprint. CSV / data tools move the records.</text>
