@@ -6,9 +6,21 @@
   const save = () => localStorage.setItem(STORE_KEY, JSON.stringify(state));
 
   const days = [];
+  const class1 = COURSE.class1Style || {};
   COURSE.modules.forEach((m, mi) => {
     m.index = mi + 1;
-    m.days.forEach(d => { d.module = m; d.n = days.length + 1; d.key = 'd' + d.n; days.push(d); });
+    m.days.forEach(d => {
+      d.module = m;
+      d.n = days.length + 1;
+      d.key = 'd' + d.n;
+      // Class 1 overlays: Roman Hindi + recap on every day (day-local values win)
+      const overlay = class1[d.t];
+      if (overlay) {
+        if (d.analogy && overlay.hinglish && !d.analogy.hinglish) d.analogy.hinglish = overlay.hinglish;
+        if (overlay.recap && !d.recap) d.recap = overlay.recap;
+      }
+      days.push(d);
+    });
   });
 
   const $ = (s, el = document) => el.querySelector(s);
@@ -89,7 +101,7 @@
         <div class="eyebrow" style="color:#cfe6ff">For professionals with ~5 years of Salesforce experience</div>
         <h1>Salesforce DevOps Mastery in ${days.length} Days</h1>
         <p>Start with what Salesforce is (even if you are non-IT), then go from change sets to fully automated, governed release pipelines.
-        Every day has a plain-English analogy (plus Roman Hindi where it helps), Class-1-style visuals, a quiz and a lab. You will build real pipelines with <b>Salesforce CLI</b>, <b>GitHub Actions</b>,
+        Every day across <b>all 8 modules</b> has a plain-English analogy, Roman Hindi helper, Class-1-style recap/interview Qs, visuals, a quiz and a lab. You will build real pipelines with <b>Salesforce CLI</b>, <b>GitHub Actions</b>,
         <b>Azure DevOps</b>, <b>Copado</b> and <b>DevOps Center</b>.</p>
         <a class="btn" href="#day-${next.n}">${state.done.d1 ? '▶ Continue: Day ' + next.n : '▶ Start Day 1'}</a>
         <a class="btn" style="margin-left:8px" href="#setup">🧰 Setup checklist</a>
