@@ -89,7 +89,7 @@
         <div class="eyebrow" style="color:#cfe6ff">For professionals with ~5 years of Salesforce experience</div>
         <h1>Salesforce DevOps Mastery in ${days.length} Days</h1>
         <p>Start with what Salesforce is (even if you are non-IT), then go from change sets to fully automated, governed release pipelines.
-        Every day has a plain-English analogy, visuals, a quiz and a lab. You will build real pipelines with <b>Salesforce CLI</b>, <b>GitHub Actions</b>,
+        Every day has a plain-English analogy (plus Roman Hindi where it helps), Class-1-style visuals, a quiz and a lab. You will build real pipelines with <b>Salesforce CLI</b>, <b>GitHub Actions</b>,
         <b>Azure DevOps</b>, <b>Copado</b> and <b>DevOps Center</b>.</p>
         <a class="btn" href="#day-${next.n}">${state.done.d1 ? '▶ Continue: Day ' + next.n : '▶ Start Day 1'}</a>
         <a class="btn" style="margin-left:8px" href="#setup">🧰 Setup checklist</a>
@@ -109,7 +109,7 @@
         <h2>🧭 How each day works</h2>
         <div class="grid">
           <div class="concept"><h4>🎯 Objectives</h4><p>What you will be able to do by the end of the session.</p></div>
-          <div class="concept"><h4>💡 Explain it simply</h4><p>An everyday analogy so non-technical learners get the idea first.</p></div>
+          <div class="concept"><h4>💡 Explain it simply</h4><p>Everyday analogies (Swiggy delivery, kitchens, order bills) + optional Roman Hindi — Class 1 style.</p></div>
           <div class="concept"><h4>🖼️ Visual diagram</h4><p>A picture of the flow, so students can see it before they type it.</p></div>
           <div class="concept"><h4>🧠 Key concepts + code</h4><p>The real detail for experienced professionals, with copy-paste snippets.</p></div>
           <div class="concept"><h4>❓ Quick quiz</h4><p>Instant feedback with explanations.</p></div>
@@ -300,7 +300,10 @@
       <div class="card"><h2>🎯 Learning objectives</h2><ul>${d.obj.map(o => `<li>${o}</li>`).join('')}</ul></div>
 
       <div class="card analogy"><div class="big">${d.analogy.icon}</div>
-        <div><div class="eyebrow">💡 Explain it simply (for non-technical learners)</div><p>${d.analogy.text}</p></div></div>
+        <div><div class="eyebrow">💡 Explain it simply (for non-technical learners)</div>
+          <p>${d.analogy.text}</p>
+          ${d.analogy.hinglish ? `<p class="hinglish"><span class="hinglish-label">Roman Hindi</span> ${d.analogy.hinglish}</p>` : ''}
+        </div></div>
 
       ${d.diagram ? `<div class="card"><h2>🖼️ Visual: ${esc(d.diagramTitle || 'How it fits together')}</h2>
         <div class="diagram"><pre class="mermaid">${esc(d.diagram.trim())}</pre></div>
@@ -354,6 +357,14 @@
         ${d.lab.steps.map((s, i) => step(s, d, i)).join('')}
         <div class="callout ok">✅ <b>Verify:</b> ${d.lab.verify}</div>
         ${d.lab.challenge ? `<div class="callout info">🏆 <b>Stretch challenge:</b> ${d.lab.challenge}</div>` : ''}
+      </div>` : ''}
+
+      ${d.recap ? `<div class="card recap"><h2>📌 Quick recap — Yaad rakho</h2>
+        <div class="concepts">${(d.recap.remember || []).map(([h, p]) =>
+          `<div class="concept"><h4>${h}</h4><p>${p}</p></div>`).join('')}</div>
+        ${(d.recap.interview || []).length ? `<div class="callout info" style="margin-top:14px"><b>Homework / Interview Qs</b><ol style="margin:8px 0 0;padding-left:20px">${
+          d.recap.interview.map(q => `<li>${q}</li>`).join('')}</ol></div>` : ''}
+        ${d.recap.next ? `<div class="diagram-caption" style="margin-top:10px">Next → ${d.recap.next}</div>` : ''}
       </div>` : ''}
 
       ${d.teach ? `<div class="card trainer trainer-only"><h2>👩‍🏫 Trainer notes</h2>

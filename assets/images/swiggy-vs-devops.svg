@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="720" viewBox="0 0 1100 720" role="img" aria-labelledby="title desc">
+  <title id="title">Swiggy Order vs Salesforce Deployment</title>
+  <desc id="desc">Side-by-side comparison: food delivery steps map to Salesforce DevOps steps.</desc>
+  <defs>
+    <style>
+      .title { font: 700 26px Segoe UI, Arial, sans-serif; fill: #1b2436; }
+      .sub { font: 600 14px Segoe UI, Arial, sans-serif; fill: #5d6b82; }
+      .h { font: 700 15px Segoe UI, Arial, sans-serif; fill: #fff; }
+      .p { font: 13px Segoe UI, Arial, sans-serif; fill: #1b2436; }
+      .s { font: 12px Segoe UI, Arial, sans-serif; fill: #5d6b82; }
+      .colh { font: 700 16px Segoe UI, Arial, sans-serif; fill: #fff; }
+    </style>
+  </defs>
+  <rect width="1100" height="720" fill="#f5f7fb"/>
+  <text x="40" y="40" class="title">Food delivery = code delivery</text>
+  <text x="40" y="66" class="sub">Same journey. Different packet. Remember this picture for the whole course.</text>
+
+  <rect x="40" y="90" width="480" height="48" rx="10" fill="#e4572e"/>
+  <text x="280" y="120" text-anchor="middle" class="colh">SWIGGY / ZOMATO</text>
+  <rect x="580" y="90" width="480" height="48" rx="10" fill="#0b5cab"/>
+  <text x="820" y="120" text-anchor="middle" class="colh">SALESFORCE DEVOPS</text>
+
+  <!-- rows -->
+  <g>
+    <rect x="40" y="150" width="480" height="70" rx="10" fill="#fff" stroke="#e4572e" stroke-width="2"/>
+    <rect x="40" y="150" width="10" height="70" rx="2" fill="#e4572e"/>
+    <text x="70" y="180" class="p">Customer places order</text>
+    <text x="70" y="202" class="s">Requirement</text>
+    <rect x="580" y="150" width="480" height="70" rx="10" fill="#fff" stroke="#0b5cab" stroke-width="2"/>
+    <rect x="580" y="150" width="10" height="70" rx="2" fill="#0b5cab"/>
+    <text x="610" y="180" class="p">Business gives requirement</text>
+    <text x="610" y="202" class="s">User story / ticket</text>
+  </g>
+  <g>
+    <rect x="40" y="232" width="480" height="70" rx="10" fill="#fff" stroke="#e4572e" stroke-width="2"/>
+    <rect x="40" y="232" width="10" height="70" rx="2" fill="#e4572e"/>
+    <text x="70" y="262" class="p">Restaurant cooks food</text>
+    <text x="70" y="284" class="s">Development</text>
+    <rect x="580" y="232" width="480" height="70" rx="10" fill="#fff" stroke="#0b5cab" stroke-width="2"/>
+    <rect x="580" y="232" width="10" height="70" rx="2" fill="#0b5cab"/>
+    <text x="610" y="262" class="p">Developer builds in Sandbox</text>
+    <text x="610" y="284" class="s">Clicks + Apex + Flow + LWC</text>
+  </g>
+  <g>
+    <rect x="40" y="314" width="480" height="70" rx="10" fill="#fff" stroke="#e4572e" stroke-width="2"/>
+    <rect x="40" y="314" width="10" height="70" rx="2" fill="#e4572e"/>
+    <text x="70" y="344" class="p">Packet + bill (item list)</text>
+    <text x="70" y="366" class="s">Packaging</text>
+    <rect x="580" y="314" width="480" height="70" rx="10" fill="#fff" stroke="#0b5cab" stroke-width="2"/>
+    <rect x="580" y="314" width="10" height="70" rx="2" fill="#0b5cab"/>
+    <text x="610" y="344" class="p">package.xml (component list)</text>
+    <text x="610" y="366" class="s">Manifest of what to deploy</text>
+  </g>
+  <g>
+    <rect x="40" y="396" width="480" height="70" rx="10" fill="#fff" stroke="#e4572e" stroke-width="2"/>
+    <rect x="40" y="396" width="10" height="70" rx="2" fill="#e4572e"/>
+    <text x="70" y="426" class="p">Delivery partner picks packet</text>
+    <text x="70" y="448" class="s">Pickup</text>
+    <rect x="580" y="396" width="480" height="70" rx="10" fill="#fff" stroke="#0b5cab" stroke-width="2"/>
+    <rect x="580" y="396" width="10" height="70" rx="2" fill="#0b5cab"/>
+    <text x="610" y="426" class="p">CLI / Git / Copado picks package</text>
+    <text x="610" y="448" class="s">DevOps tools move the change</text>
+  </g>
+  <g>
+    <rect x="40" y="478" width="480" height="70" rx="10" fill="#fff" stroke="#e4572e" stroke-width="2"/>
+    <rect x="40" y="478" width="10" height="70" rx="2" fill="#e4572e"/>
+    <text x="70" y="508" class="p">Checkpoints on the route</text>
+    <text x="70" y="530" class="s">Testing</text>
+    <rect x="580" y="478" width="480" height="70" rx="10" fill="#fff" stroke="#0b5cab" stroke-width="2"/>
+    <rect x="580" y="478" width="10" height="70" rx="2" fill="#0b5cab"/>
+    <text x="610" y="508" class="p">QA then UAT validation</text>
+    <text x="610" y="530" class="s">Never skip a stop</text>
+  </g>
+  <g>
+    <rect x="40" y="560" width="480" height="70" rx="10" fill="#fff" stroke="#e4572e" stroke-width="2"/>
+    <rect x="40" y="560" width="10" height="70" rx="2" fill="#e4572e"/>
+    <text x="70" y="590" class="p">Delivered to customer home</text>
+    <text x="70" y="612" class="s">Go-Live + support</text>
+    <rect x="580" y="560" width="480" height="70" rx="10" fill="#fff" stroke="#0b5cab" stroke-width="2"/>
+    <rect x="580" y="560" width="10" height="70" rx="2" fill="#0b5cab"/>
+    <text x="610" y="590" class="p">Deployed to Production</text>
+    <text x="610" y="612" class="s">Users work + feedback</text>
+  </g>
+
+  <text x="550" y="680" text-anchor="middle" class="s">Yaad rakho: DevOps engineer = delivery partner. Sequence: Dev -&gt; QA -&gt; UAT -&gt; Prod.</text>
+</svg>

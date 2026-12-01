@@ -1,6 +1,6 @@
 # Salesforce DevOps Mastery — Interactive Course
 
-Interactive course for Salesforce professionals and non-IT learners. Module 1 starts with what Salesforce is, use cases, and building blocks; then you move into DevOps. Each day has objectives, a plain-English analogy, diagrams/images, concepts + code, a quiz, a lab, and trainer notes.
+Interactive course for Salesforce professionals and non-IT learners. Module 1 starts with what Salesforce is, use cases, and building blocks; then a Class-1-style **Swiggy food-delivery metaphor** (package.xml = order bill, sandboxes = kitchens); then deeper DevOps. Each day has objectives, a plain-English analogy (often with Roman Hindi), diagrams/images, concepts + code, a quiz, a lab, optional quick recap / interview Qs, and trainer notes.
 
 Progress, quiz answers, lab checkboxes and notes are saved in each student's browser (localStorage).
 
@@ -82,7 +82,7 @@ Mermaid diagrams need internet once; images under `assets/images/` work offline.
 
 | Week | Focus | Module |
 |------|------|--------|
-| 1–2 | Salesforce basics, roles, org vs source vs packages, shift-left, environments, metadata, change sets, DORA | 🏗️ Foundations |
+| 1–2 | Salesforce basics, Swiggy metaphor, roles, org vs source vs packages, shift-left, environments, metadata, change sets, DORA | 🏗️ Foundations |
 | 2–3 | Commits, branches, PRs, conflicts, branching ↔ orgs | 🌿 Git |
 | 3–4 | Retrieve/deploy, destructive changes, scratch orgs, JWT, data, tests | ⌨️ Salesforce CLI |
 | 5 | Test strategy, Code Analyzer, LWC Jest, hooks, delta, unlocked packages | 🛡️ Quality |
@@ -95,4 +95,4 @@ Hands-on sample: [`acme-salesforce/`](acme-salesforce/) · Visual project guide 
 
 ## Editing content
 
-All lesson content lives in `data/*.js`, one file per module. Each day is a plain object (`t`, `obj`, `analogy`, `diagram`, `concepts`, `code`, `quiz`, `lab`, `teach`). Diagrams use [Mermaid](https://mermaid.js.org). Inside code template literals, write GitHub/Azure expressions as `\${{ ... }}`.
+All lesson content lives in `data/*.js`, one file per module. Each day is a plain object (`t`, `obj`, `analogy` with optional `hinglish`, `diagram`, `concepts`, `code`, `quiz`, `lab`, optional `recap`, `teach`). Diagrams use [Mermaid](https://mermaid.js.org). Inside code template literals, write GitHub/Azure expressions as `\${{ ... }}`.

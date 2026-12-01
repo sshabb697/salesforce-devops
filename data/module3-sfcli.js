@@ -53,14 +53,28 @@ sf org open --target-org acme-dev` }],
       t: 'Retrieving Metadata: Components, Manifests & Source Tracking',
       mins: 90, level: 'Intermediate', tags: ['retrieve', 'package.xml', 'source-tracking'],
       obj: ['Retrieve specific components, folders or manifests', 'Generate a package.xml from an org', 'Understand source tracking'],
-      analogy: { icon: '🛒', text: 'Retrieving is grocery shopping from your org. You can grab one item ("just the Account Rating field"), use a shopping list (package.xml), or, with source tracking, have the shop remember what changed since your last visit and bag only that.' },
+      analogy: {
+        icon: '🧾',
+        text: 'Retrieving is grocery shopping from your org — and package.xml is the order bill from Class 1. You can grab one item ("just the Account Rating field"), use a shopping list / bill (package.xml), or, with source tracking, have the shop remember what changed since your last visit and bag only that. Only billed items go in the packet.',
+        hinglish: 'package.xml = order bill. Sirf listed components retrieve/deploy hote hain — extra dishes accident se nahi aate.'
+      },
       diagram: `
 flowchart LR
   ORG["☁️ acme-dev"] -- "--metadata CustomObject:Project__c" --> LOCAL["📁 force-app"]
   ORG -- "--manifest manifest/package.xml" --> LOCAL
   ORG -- "source tracking<br/>(only changes)" --> LOCAL
   ORG -- "manifest generate --from-org" --> PKG["📝 package.xml"]`,
+      images: [
+        {
+          title: 'Reminder — package.xml is the order bill',
+          text: 'Same Class 1 poster: only listed components are retrieved or deployed. Write the bill carefully before you call the rider (CLI).',
+          src: 'assets/images/package-xml-bill.svg',
+          alt: 'package.xml compared to a food order bill',
+          caption: 'Ye list batati hai kaunse components deploy/retrieve honge.'
+        }
+      ],
       concepts: [
+        ['package.xml = order bill', 'The manifest lists exactly which components travel. No accidental extra dishes.'],
         ['Retrieve by metadata', '<code>--metadata ApexClass:AccountService</code>. Wildcards work: <code>--metadata "CustomField:Project__c.*"</code>.'],
         ['Retrieve by manifest', 'Repeatable and reviewable, and ideal for onboarding an existing org into Git.'],
         ['Source tracking', 'Available in scratch orgs and in sandboxes with tracking enabled. <code>sf project retrieve preview</code> shows changes before you retrieve them.'],
@@ -80,7 +94,7 @@ sf project retrieve start            # retrieve tracked changes` }],
       ],
       lab: {
         title: 'Bring Project__c into Git',
-        goal: 'Retrieve the metadata you built on Day 9 and commit it.',
+        goal: 'Retrieve the metadata you built on Day 10 and commit it.',
         steps: [
           'Retrieve <code>CustomObject:Project__c</code> and <code>PermissionSet:Project_User</code>.',
           'Inspect the decomposed folder structure in VS Code.',
@@ -96,7 +110,23 @@ sf project retrieve start            # retrieve tracked changes` }],
         verify: 'The PR shows Project__c files in source format.',
         challenge: 'Enable source tracking on a Developer sandbox (Setup → Dev Hub → Enable Source Tracking in Developer and Developer Pro Sandboxes) and try <code>retrieve preview</code>.'
       },
-      teach: ['Remind learners that the <code>version</code> in package.xml should match the API version.']
+      recap: {
+        remember: [
+          ['package.xml = order bill', 'Only listed members are retrieved/deployed.'],
+          ['--manifest vs --metadata', 'Bill file vs naming one dish at the counter.'],
+          ['Version matters', 'Match API version in the bill to your project.']
+        ],
+        interview: [
+          'What is package.xml?',
+          'When would you use --manifest instead of --metadata?',
+          'Why can a wildcard retrieve of Profiles hurt your repo?'
+        ],
+        next: 'Validate and deploy — pre-flight checklist before takeoff'
+      },
+      teach: [
+        'Remind learners that the <code>version</code> in package.xml should match the API version.',
+        'Re-show the Class 1 order-bill poster for 60 seconds before the first retrieve command.'
+      ]
     },
     {
       t: 'Deploying: Test Levels, Validation & Quick Deploy',
@@ -165,7 +195,7 @@ private class ProjectServiceTest {
     {
       t: 'Manifest Deployments & Destructive Changes',
       mins: 90, level: 'Intermediate', tags: ['destructive-changes', 'package.xml', 'delete'],
-      obj: ['Delete metadata with destructiveChanges (pre and post)', 'Build release manifests', 'Compare a CLI deploy against the Day 10 change set'],
+      obj: ['Delete metadata with destructiveChanges (pre and post)', 'Build release manifests', 'Compare a CLI deploy against the Day 11 change set'],
       analogy: { icon: '🗑️', text: 'A normal deploy says "add or update these things". Destructive changes are a removal list: "take these things out". Pre-destructive removes things before the new things arrive, like clearing a shelf before restocking. Post-destructive removes them after, like taking away old signs once new ones are up.' },
       diagram: `
 flowchart LR
@@ -199,12 +229,12 @@ sf project deploy start --manifest manifest/package.xml \\
           'Remove the reference from Apex.',
           'Create <code>destructiveChangesPost.xml</code> that lists the field.',
           'Validate, then deploy to acme-prod with the post-destructive manifest.',
-          'Time the whole flow and compare it with your Day 10 change set timing.'
+          'Time the whole flow and compare it with your Day 11 change set timing.'
         ],
         verify: 'The field is gone from acme-prod (check the Object Manager and Deleted Fields).',
         challenge: 'Try the same with pre-destructive and explain the error you get.'
       },
-      teach: ['Write the Day 10 vs Day 24 times on the board. The comparison is a strong motivator.']
+      teach: ['Write the Day 11 vs Day 25 times on the board. The comparison is a strong motivator.']
     },
     {
       t: 'Scratch Orgs & Dev Hub',
@@ -308,7 +338,7 @@ sf org login jwt --client-id <CONSUMER_KEY> --jwt-key-file server.key \\
       ],
       lab: {
         title: 'Headless login to acme-prod',
-        goal: 'Authenticate with JWT, exactly as CI will from Day 37 onward.',
+        goal: 'Authenticate with JWT, exactly as CI will from Day 38 onward.',
         steps: [
           'Generate server.key and server.crt with OpenSSL (outside your repo folder).',
           'Create the app: Setup → App Manager → New Connected App (or External Client App). Enable OAuth with callback <code>http://localhost:1717/OauthRedirect</code>, select "Use digital signatures", upload server.crt and add the scopes.',

@@ -166,13 +166,24 @@ COURSE.cheatsheet = {
       ]
     },
     {
+      title: 'Class 1 memory hooks (Swiggy style)',
+      items: [
+        ['Food delivery = code delivery', 'Cook (Dev) → pack (package.xml) → pickup (Git/CLI) → QA → UAT → customer home (Prod).'],
+        ['package.xml = order bill', 'Only listed components travel. Extra dishes do not appear by accident.'],
+        ['Sandbox = kitchen', 'Practice / main kitchen / taste test / final check — never cook in Production first.'],
+        ['DevOps engineer = delivery partner', 'Moves the sealed packet through every stop in order.'],
+        ['Git = order history', 'Who changed what, when — and how to remake the exact packet.']
+      ]
+    },
+    {
       title: 'Learning order that works',
       items: [
         ['1. Salesforce basics', 'Org, object, field, record, metadata vs data.'],
-        ['2. Git + PRs', 'History, review, small changes.'],
-        ['3. Salesforce CLI', 'Retrieve, deploy, validate, scratch orgs.'],
-        ['4. Quality gates', 'Tests, Code Analyzer, shift-left.'],
-        ['5. Automate & promote', 'GitHub Actions / Azure DevOps, then Copado or Lifecycle Center.']
+        ['2. Swiggy metaphor', 'Lock the delivery mental model before tools.'],
+        ['3. Git + PRs', 'History, review, small changes.'],
+        ['4. Salesforce CLI', 'Retrieve, deploy, validate, scratch orgs.'],
+        ['5. Quality gates', 'Tests, Code Analyzer, shift-left.'],
+        ['6. Automate & promote', 'GitHub Actions / Azure DevOps, then Copado or Lifecycle Center.']
       ]
     }
   ]
@@ -246,7 +257,7 @@ COURSE.setup = {
   items: [
     ['Salesforce Developer Edition org (x2)', 'Sign up at <a href="https://developer.salesforce.com/signup" target="_blank">developer.salesforce.com/signup</a>. One org will act as "Dev", the other as "Prod". Also enable <b>Dev Hub</b> in one of them (Setup → Dev Hub).'],
     ['Git', 'Install from <a href="https://git-scm.com" target="_blank">git-scm.com</a>, then configure your identity.', 'git config --global user.name "Your Name"\ngit config --global user.email "you@example.com"\ngit config --global init.defaultBranch main'],
-    ['Node.js LTS + Salesforce CLI', 'Install Node.js LTS from <a href="https://nodejs.org" target="_blank">nodejs.org</a>, then install the CLI.', 'npm install --global @salesforce/cli\nsf --version\nsf plugins install code-analyzer      # used from Day 30\nsf plugins install sfdx-git-delta     # used from Day 33'],
+    ['Node.js LTS + Salesforce CLI', 'Install Node.js LTS from <a href="https://nodejs.org" target="_blank">nodejs.org</a>, then install the CLI.', 'npm install --global @salesforce/cli\nsf --version\nsf plugins install code-analyzer      # used from Day 31\nsf plugins install sfdx-git-delta     # used from Day 34'],
     ['VS Code + Salesforce Extension Pack', 'Install VS Code and the "Salesforce Extension Pack (Expanded)" extension.'],
     ['Acme sample project', 'Open the course folder <code>acme-salesforce/</code>. This is the Project Portfolio app used in CLI, GitHub, Azure DevOps and Copado labs. Read its README, then deploy when your orgs are ready.', 'cd acme-salesforce\nsf org login web --alias acme-dev --set-default\nsf project deploy start --source-dir force-app --target-org acme-dev --test-level RunLocalTests --wait 30\nsf org assign permset --name Project_User --target-org acme-dev'],
     ['GitHub account', 'Free account at <a href="https://github.com" target="_blank">github.com</a>. GitHub Actions minutes are free for public repos. Later, push <code>acme-salesforce</code> as its own repo (or keep it inside this course repo while learning).'],

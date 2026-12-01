@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="640" viewBox="0 0 1100 640" role="img" aria-labelledby="title desc">
+  <title id="title">Salesforce Environments as Kitchens</title>
+  <desc id="desc">Sandbox types explained as kitchen sizes from practice to customer home.</desc>
+  <defs>
+    <style>
+      .title { font: 700 26px Segoe UI, Arial, sans-serif; fill: #1b2436; }
+      .sub { font: 600 14px Segoe UI, Arial, sans-serif; fill: #5d6b82; }
+      .h { font: 700 15px Segoe UI, Arial, sans-serif; fill: #1b2436; }
+      .p { font: 13px Segoe UI, Arial, sans-serif; fill: #5d6b82; }
+      .tag { font: 700 12px Segoe UI, Arial, sans-serif; fill: #fff; }
+    </style>
+  </defs>
+  <rect width="1100" height="640" fill="#f5f7fb"/>
+  <text x="40" y="40" class="title">Environments = kitchens on the delivery route</text>
+  <text x="40" y="66" class="sub">Sandbox = Production ki copy jahan safely kaam karte hain. Production me kabhi direct change nahi!</text>
+
+  <g>
+    <rect x="40" y="100" width="320" height="150" rx="14" fill="#fff" stroke="#0b5cab" stroke-width="2"/>
+    <rect x="40" y="100" width="120" height="28" rx="8" fill="#0b5cab"/>
+    <text x="100" y="119" text-anchor="middle" class="tag">Practice kitchen</text>
+    <text x="60" y="155" class="h">Developer Edition</text>
+    <text x="60" y="180" class="p">Free org for learning</text>
+    <text x="60" y="205" class="p">Safe place to break things</text>
+  </g>
+  <g>
+    <rect x="390" y="100" width="320" height="150" rx="14" fill="#fff" stroke="#0b5cab" stroke-width="2"/>
+    <rect x="390" y="100" width="100" height="28" rx="8" fill="#0b5cab"/>
+    <text x="440" y="119" text-anchor="middle" class="tag">Main kitchen</text>
+    <text x="410" y="155" class="h">Developer Sandbox</text>
+    <text x="410" y="180" class="p">Day-to-day build work</text>
+    <text x="410" y="205" class="p">200 MB · refresh 1 day</text>
+  </g>
+  <g>
+    <rect x="740" y="100" width="320" height="150" rx="14" fill="#fff" stroke="#0b5cab" stroke-width="2"/>
+    <rect x="740" y="100" width="110" height="28" rx="8" fill="#0b5cab"/>
+    <text x="795" y="119" text-anchor="middle" class="tag">Bigger kitchen</text>
+    <text x="760" y="155" class="h">Developer Pro</text>
+    <text x="760" y="180" class="p">More storage for builds</text>
+    <text x="760" y="205" class="p">1 GB · refresh 1 day</text>
+  </g>
+  <g>
+    <rect x="40" y="280" width="320" height="150" rx="14" fill="#fff" stroke="#2e844a" stroke-width="2"/>
+    <rect x="40" y="280" width="90" height="28" rx="8" fill="#2e844a"/>
+    <text x="85" y="299" text-anchor="middle" class="tag">Taste test</text>
+    <text x="60" y="335" class="h">Partial Copy</text>
+    <text x="60" y="360" class="p">Sample prod-like data</text>
+    <text x="60" y="385" class="p">Refresh every 5 days</text>
+  </g>
+  <g>
+    <rect x="390" y="280" width="320" height="150" rx="14" fill="#fff" stroke="#2e844a" stroke-width="2"/>
+    <rect x="390" y="280" width="130" height="28" rx="8" fill="#2e844a"/>
+    <text x="455" y="299" text-anchor="middle" class="tag">Final quality check</text>
+    <text x="410" y="335" class="h">Full Sandbox</text>
+    <text x="410" y="360" class="p">Full Production copy</text>
+    <text x="410" y="385" class="p">UAT / performance · 29 days</text>
+  </g>
+  <g>
+    <rect x="740" y="280" width="320" height="150" rx="14" fill="#fff" stroke="#e4572e" stroke-width="2"/>
+    <rect x="740" y="280" width="120" height="28" rx="8" fill="#e4572e"/>
+    <text x="800" y="299" text-anchor="middle" class="tag">Customer home</text>
+    <text x="760" y="335" class="h">Production</text>
+    <text x="760" y="360" class="p">Live org for end users</text>
+    <text x="760" y="385" class="p">Never cook here first</text>
+  </g>
+
+  <rect x="40" y="460" width="1020" height="140" rx="14" fill="#fff7ed" stroke="#e4572e" stroke-width="2"/>
+  <text x="70" y="505" class="h">Golden rule (Class 1 style)</text>
+  <text x="70" y="535" class="p">English: Never change Production directly. Build in a kitchen, pack the bill, check twice, then deliver.</text>
+  <text x="70" y="565" class="p">Roman Hindi: Production me seedha change mat karo. Pehle kitchen me banao, bill pack karo, 2 checks, phir deliver.</text>
+</svg>

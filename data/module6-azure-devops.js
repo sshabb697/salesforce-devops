@@ -115,7 +115,7 @@ flowchart LR
         verify: 'Direct pushes fail, and PRs show the policy checklist.',
         challenge: 'Create a branch security rule that only allows the release team to create <code>release/*</code> branches.'
       },
-      teach: ['Build validation is added on Day 50 once the pipeline exists.']
+      teach: ['Build validation is added on Day 51 once the pipeline exists.']
     },
     {
       t: 'Your First Azure YAML Pipeline',
@@ -150,7 +150,7 @@ steps:
         {
           title: 'How to read any YAML pipeline',
           text: 'Top → bottom: <b>when</b> it runs (trigger) → <b>where</b> (pool) → <b>stations</b> (stages) → <b>carriages</b> (jobs) → <b>actions</b> (steps/tasks). Circle unknown tasks and look them up in the YAML schema docs.',
-          tip: 'Open a real team pipeline and annotate each line — Excel tracker Day 21 habit.'
+          tip: 'Open a real team pipeline and annotate each line — Excel tracker Day 22 habit.'
         }
       ],
       concepts: [
@@ -245,7 +245,7 @@ flowchart LR
       images: [
         {
           title: 'Three places secrets live',
-          text: 'Excel tracker Week 8 Day 39: Variable Groups for settings, Secure Files for <code>server.key</code>, Key Vault when the company needs central rotation and audit.',
+          text: 'Excel tracker Week 8 Day 40: Variable Groups for settings, Secure Files for <code>server.key</code>, Key Vault when the company needs central rotation and audit.',
           src: 'assets/images/ado-secrets-keyvault.jpg',
           alt: 'Variable groups, Secure Files, and Azure Key Vault feeding a pipeline',
           caption: 'Microsoft Learn: Use Azure Key Vault secrets in Azure Pipelines'
@@ -306,7 +306,7 @@ steps:
         title: 'Authenticate from Azure Pipelines',
         goal: 'Log in to acme-dev (UAT) and acme-prod from ADO.',
         steps: [
-          'Pipelines → Library → Secure files: upload <code>server-uat.key</code> and <code>server-prod.key</code> (copies of your Day 26 keys).',
+          'Pipelines → Library → Secure files: upload <code>server-uat.key</code> and <code>server-prod.key</code> (copies of your Day 27 keys).',
           'Create variable groups <code>sf-uat</code> and <code>sf-prod</code> with SF_CLIENT_ID, SF_USERNAME and SF_INSTANCE_URL.',
           'Create <code>templates/steps/sf-auth.yml</code>.',
           ['Create a test pipeline that uses the group and template.', `variables:
@@ -414,7 +414,7 @@ jobs:
         verify: 'The PR shows the required check and blocks completion on failure.',
         challenge: 'Post a PR comment listing the delta components using the ADO REST API with <code>$(System.AccessToken)</code>.'
       },
-      teach: ['Compare it with Day 38 line by line. The concepts are identical and only the syntax differs.']
+      teach: ['Compare it with Day 39 line by line. The concepts are identical and only the syntax differs.']
     },
     {
       t: 'Multi-Stage CD with Environments, Approvals & Checks',

@@ -178,9 +178,9 @@ flowchart LR
           'Add a post-deploy smoke step to both your GHA and ADO production jobs.',
           'Install Nebula Logger in a dev org (optional), log an error from ProjectService, and view it.',
           'Export your pipeline run history (GitHub API or ADO Analytics) and calculate deployment frequency and lead time for the course period.',
-          'Update the Day 11 DORA scorecard with real data.'
+          'Update the Day 12 DORA scorecard with real data.'
         ],
-        verify: 'Smoke tests run after each prod deploy, and your scorecard shows improvement versus Day 11.',
+        verify: 'Smoke tests run after each prod deploy, and your scorecard shows improvement versus Day 12.',
         challenge: 'Build a small dashboard (Power BI, Looker Studio or a CRM Analytics/Salesforce report) for DORA metrics.'
       },
       teach: ['Ask learners to present their before-and-after DORA numbers. It makes the progress visible.']
@@ -213,7 +213,7 @@ flowchart LR
         steps: [
           'Ask your AI assistant to generate an Apex test class for ProjectService with bulk and negative tests.',
           'Run Code Analyzer and the tests. Record what the AI got wrong.',
-          'Ask it to convert your GitHub Actions PR validation workflow into Azure Pipelines YAML, then compare the result with your Day 50 version.',
+          'Ask it to convert your GitHub Actions PR validation workflow into Azure Pipelines YAML, then compare the result with your Day 51 version.',
           'Ask it to summarise a failed deploy log from your CI history.',
           'Write team guidelines in <code>docs/ai-usage.md</code>, covering what is allowed, what is forbidden and the review rules.'
         ],
@@ -248,7 +248,7 @@ flowchart TB
       ],
       quiz: [
         ['Which artifact proves to auditors what reached prod?', ['Slack message', 'Release tag + pipeline run + approval record', 'Developer\'s memory', 'Sandbox'], 1, 'An immutable, linked trail of evidence.'],
-        ['What should the capstone measure at the end?', ['Lines of YAML', 'DORA metrics vs Day 11 baseline', 'Number of branches', 'Number of tools used'], 1, 'Outcomes, not activity.']
+        ['What should the capstone measure at the end?', ['Lines of YAML', 'DORA metrics vs Day 12 baseline', 'Number of branches', 'Number of tools used'], 1, 'Outcomes, not activity.']
       ],
       lab: {
         title: 'Capstone sprint',
@@ -274,7 +274,7 @@ flowchart TB
       analogy: { icon: '🎤', text: 'A chef\'s final exam is serving the meal to real guests and explaining it in their language. Today you show your pipeline to people who care about results ("we release weekly with fewer bugs"), not just ingredients ("we use sgd").' },
       diagram: `
 flowchart LR
-  D1["📊 Day 4 pain points<br/>+ Day 11 DORA baseline"] --> D60["📈 Day 68 results"]
+  D1["📊 Day 4 pain points<br/>+ Day 12 DORA baseline"] --> D60["📈 Day 69 results"]
   D60 --> DEMO["🎤 5-min demo<br/>story → prod live"]
   DEMO --> CAREER["🚀 Next steps<br/>certs, portfolio, roll-out plan"]`,
       concepts: [
