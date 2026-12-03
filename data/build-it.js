@@ -33,6 +33,51 @@ ${values.map(v => `            <value>
         <readable>true</readable>
     </fieldPermissions>`;
 
+  const emailField = `<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Manager_Email__c</fullName>
+    <label>Manager Email</label>
+    <required>false</required>
+    <type>Email</type>
+</CustomField>`;
+  const githubWorkflow = `name: Salesforce
+on:
+  pull_request:
+    branches: [main]
+    paths: ['force-app/**']
+  push:
+    branches: [main]
+    paths: ['force-app/**']
+permissions:
+  contents: read
+concurrency:
+  group: salesforce-prod
+jobs:
+  prod:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Install Salesforce CLI
+        run: npm install --global @salesforce/cli
+      - name: Log in to Prod
+        env:
+          KEY: \${{ secrets.SF_JWT_KEY_B64 }}
+          CLIENT_ID: \${{ secrets.SF_CLIENT_ID }}
+          USERNAME: \${{ secrets.SF_USERNAME }}
+        run: |
+          trap 'rm -f "$RUNNER_TEMP/server.key"' EXIT
+          echo "$KEY" | base64 --decode > "$RUNNER_TEMP/server.key"
+          sf org login jwt --client-id "$CLIENT_ID" --jwt-key-file "$RUNNER_TEMP/server.key" --username "$USERNAME" --instance-url https://login.salesforce.com --alias acme-prod
+      - name: Check only (pull request)
+        if: github.event_name == 'pull_request'
+        run: sf project deploy start --source-dir force-app --target-org acme-prod --dry-run --wait 30
+      - name: Deploy (after merge)
+        if: github.event_name == 'push'
+        run: sf project deploy start --source-dir force-app --target-org acme-prod --wait 30`;
+
   COURSE.buildIt = {
     title: 'Build It 6 Ways',
     intro: 'Build one small app and move it from <b>Dev</b> (where you build) to <b>Prod</b> (where people use it). Each tool adds one new field, so you can see exactly what it did.',
@@ -115,7 +160,43 @@ ${values.map(v => `            <value>
         ],
         compare: 'You still typed every command and had to remember the order. In Step 4, a robot will do that for you.'
       },
-      { id: 'github', icon: '🐙', tool: 'GitHub Actions', adds: 'Manager Email', learn: 'A robot runs the commands', ready: false, when: 'Days 40–41' },
+      {
+        id: 'github', icon: '🐙', tool: 'GitHub Actions', adds: 'Manager Email', learn: 'A robot runs the commands',
+        days: ['pr-validation-pipeline-with-delta-test', 'deploy-on-merge-environments-approval-gates'], ready: true, time: '60 min',
+        goal: 'Add Manager Email. GitHub checks it when you ask to merge, and sends it to Prod after you merge.',
+        before: [
+          'Step 3 is done.',
+          'Day 27 is done for <b>acme-prod</b>. You have <code>server.key</code>, the Consumer Key and your Prod username.',
+          'You have a GitHub account and can push with Git (Day 17).'
+        ],
+        tasks: [
+          ['Make an empty GitHub repo', 'On GitHub, click <b>+ → New repository</b>. Name: <code>student-project</code>. Choose <b>Private</b>. Do not add a README. Click <b>Create repository</b>.'],
+          ['Push your project', 'Run this in your <code>student-project</code> folder. Put your GitHub name in place of YOUR-NAME.', 'git switch main\ngit remote add origin https://github.com/YOUR-NAME/student-project.git\ngit push -u origin main'],
+          ['Copy your key as one line of text', 'Run this in PowerShell, in the folder that has <code>server.key</code>. It copies the text for you. Never put this file or text in Git or a chat.', '[Convert]::ToBase64String([IO.File]::ReadAllBytes((Resolve-Path server.key))) | Set-Clipboard'],
+          ['Save three secrets in GitHub', 'In your repo: <b>Settings → Secrets and variables → Actions → New repository secret</b>. Add <code>SF_JWT_KEY_B64</code> (paste the key text), <code>SF_CLIENT_ID</code> (your Consumer Key) and <code>SF_USERNAME</code> (your Prod username).'],
+          ['Start a branch', 'Go back to the terminal in your <code>student-project</code> folder.', 'git switch -c feature/manager-email'],
+          ['Write the robot’s instructions', 'Make a new file: <code>.github/workflows/salesforce.yml</code>. Paste this in and save. Spaces matter, so do not change them.', githubWorkflow],
+          ['Create the Manager Email field', 'In the <code>fields</code> folder, make <code>Manager_Email__c.field-meta.xml</code>. Paste this in and save.', emailField],
+          ['Show it on the page', 'In the layout file, paste this right after the <code>Risk_Level__c</code> block.', layoutItem('Manager_Email__c')],
+          ['Let people use it', 'In the permission set file, paste this right after the last <code>&lt;/fieldPermissions&gt;</code>.', fieldAccess('Manager_Email__c')],
+          ['Try it in Dev', 'Open Dev and check that Manager Email is on Website Refresh.', 'sf project deploy start --source-dir force-app --target-org acme-dev --wait 30'],
+          ['Push your branch', '', 'git add .\ngit commit -m "Add Manager Email and GitHub workflow"\ngit push -u origin feature/manager-email'],
+          ['Open a pull request', 'On GitHub, click <b>Compare & pull request → Create pull request</b>. This asks to merge your branch into main.'],
+          ['Watch the check', 'Open the <b>Actions</b> tab and click the run. <b>Check only</b> should pass and <b>Deploy</b> should be skipped. Look in Prod: the field is not there yet.'],
+          ['Merge', 'When the check is green, click <b>Merge pull request → Confirm merge</b>. Open <b>Actions</b> again. This time <b>Deploy</b> runs and <b>Check only</b> is skipped.'],
+          ['Update your computer', '', 'git switch main\ngit pull']
+        ],
+        see: 'Manager Email is on Website Refresh in Prod. You did not run a Prod deploy yourself.',
+        errors: [
+          ['No run appears', 'Check the file is at <code>.github/workflows/salesforce.yml</code> and that you changed something inside <code>force-app</code>.'],
+          ['user hasn’t approved this consumer', 'In Prod, open your Day 27 app and give your user access to it.'],
+          ['invalid_client_id or invalid_grant', 'Check the Consumer Key and username. Make sure the app is in Prod, and that its certificate matches <code>server.key</code>.'],
+          ['Error reading the key', 'Copy the key text again and replace the <code>SF_JWT_KEY_B64</code> secret.'],
+          ['Invalid workflow file', 'A space is missing or extra. Paste the whole file again.'],
+          ['The Salesforce check fails', 'Read the last red step. Fix the file, commit and push. The check runs again by itself.']
+        ],
+        compare: 'In Step 3 you typed each command. What did GitHub do for you? What did you still do yourself?'
+      },
       { id: 'azure', icon: '🔷', tool: 'Azure DevOps', adds: 'Department', learn: 'Same job, different robot', ready: false, when: 'Days 52–53' },
       { id: 'copado', icon: '🧭', tool: 'Copado', adds: 'Priority', learn: 'Same job, using clicks', ready: false, when: 'Day 60' }
     ]
