@@ -40,6 +40,46 @@ ${values.map(v => `            <value>
     <required>false</required>
     <type>Email</type>
 </CustomField>`;
+  const departmentField = `<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Department__c</fullName>
+    <label>Department</label>
+    <length>80</length>
+    <required>false</required>
+    <type>Text</type>
+</CustomField>`;
+  const azurePipeline = `trigger:
+  branches:
+    include: [main]
+  paths:
+    include: [force-app]
+pool:
+  vmImage: ubuntu-latest
+variables:
+  - group: sf-prod
+steps:
+  - task: UseNode@1
+    inputs:
+      version: 24.x
+  - script: npm install --global @salesforce/cli
+    displayName: Install Salesforce CLI
+  - task: DownloadSecureFile@1
+    name: jwtKey
+    displayName: Get the key
+    inputs:
+      secureFile: server-prod.key
+  - script: sf org login jwt --client-id "$CLIENT_ID" --jwt-key-file "$KEY_FILE" --username "$SF_USER" --instance-url https://login.salesforce.com --alias acme-prod
+    displayName: Log in to Prod
+    env:
+      CLIENT_ID: $(SF_CLIENT_ID)
+      SF_USER: $(SF_USERNAME)
+      KEY_FILE: $(jwtKey.secureFilePath)
+  - script: sf project deploy start --source-dir force-app --target-org acme-prod --dry-run --wait 30
+    displayName: Check only
+    condition: and(succeeded(), ne(variables['Build.Reason'], 'IndividualCI'))
+  - script: sf project deploy start --source-dir force-app --target-org acme-prod --wait 30
+    displayName: Deploy
+    condition: and(succeeded(), eq(variables['Build.Reason'], 'IndividualCI'), eq(variables['Build.SourceBranch'], 'refs/heads/main'))`;
   const githubWorkflow = `name: Salesforce
 on:
   pull_request:
@@ -197,7 +237,50 @@ jobs:
         ],
         compare: 'In Step 3 you typed each command. What did GitHub do for you? What did you still do yourself?'
       },
-      { id: 'azure', icon: '🔷', tool: 'Azure DevOps', adds: 'Department', learn: 'Same job, different robot', ready: false, when: 'Days 52–53' },
+      {
+        id: 'azure', icon: '🔷', tool: 'Azure DevOps', adds: 'Department', learn: 'Same job, different robot',
+        days: ['pr-validation-pipeline-in-ado-delta', 'multi-stage-cd-with-environments-approvals'], ready: true, time: '70 min',
+        goal: 'Add Department. Azure checks it when you ask to merge, and sends it to Prod after you merge.',
+        before: [
+          'Step 4 is done. You still have <code>server.key</code>, the Consumer Key and your Prod username.',
+          'You have an Azure DevOps organization that can run pipelines (Day 47). A new one may wait 2–3 business days for its free grant, so ask early.'
+        ],
+        tasks: [
+          ['Turn off the GitHub robot', 'On GitHub: <b>Actions → Salesforce → ••• → Disable workflow</b>. Now only Azure can deploy to Prod.'],
+          ['Make an Azure project', 'At <code>dev.azure.com</code>, open your organization. Click <b>New project</b>. Name: <code>student-project</code>. Choose <b>Private</b>. Click <b>Create</b>.'],
+          ['Push your project to Azure', 'Run this in your <code>student-project</code> folder. Put your organization name in place of YOUR-ORG. Sign in if a window opens.', 'git switch main\ngit pull\ngit remote add azure https://dev.azure.com/YOUR-ORG/student-project/_git/student-project\ngit push azure main'],
+          ['Make a copy of your key with a clear name', 'In the folder that has <code>server.key</code>, run this in PowerShell. Keep this folder outside your project.', 'Copy-Item server.key server-prod.key'],
+          ['Save the key in Azure', 'In Azure: <b>Pipelines → Library → Secure files → + Secure file</b>. Upload <code>server-prod.key</code>.'],
+          ['Save your login details in Azure', '<b>Pipelines → Library → + Variable group</b>. Name: <code>sf-prod</code>. Add <code>SF_CLIENT_ID</code> (your Consumer Key) and <code>SF_USERNAME</code> (your Prod username). Click the lock next to each value, then <b>Save</b>.'],
+          ['Write the robot’s instructions', 'In your <code>student-project</code> folder, make a file called <code>azure-pipelines.yml</code>. Paste this in and save. Spaces matter, so do not change them.', azurePipeline],
+          ['Push the instructions', '', 'git add .\ngit commit -m "Add Azure pipeline"\ngit push azure main'],
+          ['Create the pipeline', '<b>Pipelines → New pipeline</b> (or <b>Create Pipeline</b>) <b>→ Azure Repos Git → student-project</b>. If Azure asks, choose <b>Existing Azure Pipelines YAML file</b>, branch <b>main</b>, path <code>/azure-pipelines.yml</code>. Click <b>Run</b>.'],
+          ['Allow the first run', 'Open the run. If it waits for permission, click <b>View → Permit</b> for the variable group and the key. This run only checks. <b>Deploy</b> should be skipped.'],
+          ['Make the check required', '<b>Repos → Branches</b>. Next to main: <b>⋮ → Branch policies → Build Validation → +</b>. Choose your pipeline. Keep <b>Automatic</b> and <b>Required</b>. Click <b>Save</b>.'],
+          ['Start a branch', '', 'git switch -c feature/department'],
+          ['Create the Department field', 'In the <code>fields</code> folder, make <code>Department__c.field-meta.xml</code>. Paste this in and save.', departmentField],
+          ['Show it on the page', 'In the layout file, paste this right after the <code>Manager_Email__c</code> block.', layoutItem('Department__c')],
+          ['Let people use it', 'In the permission set file, paste this right after the last <code>&lt;/fieldPermissions&gt;</code>.', fieldAccess('Department__c')],
+          ['Try it in Dev', 'Open Dev and check that Department is on Website Refresh.', 'sf project deploy start --source-dir force-app --target-org acme-dev --wait 30'],
+          ['Push your branch to Azure', '', 'git add .\ngit commit -m "Add Department field"\ngit push -u azure feature/department'],
+          ['Open a pull request', '<b>Repos → Pull requests → New pull request</b>. From <code>feature/department</code> into <code>main</code>. Click <b>Create</b>.'],
+          ['Watch the check', 'Open the build from the pull request. <b>Check only</b> should pass and <b>Deploy</b> should be skipped. Look in Prod: the field is not there yet.'],
+          ['Merge', 'When the check is green, click <b>Complete → Complete merge</b>. Open <b>Pipelines</b>. This time <b>Deploy</b> runs and <b>Check only</b> is skipped.'],
+          ['Update your computer and GitHub', 'The GitHub robot is off, so this only saves a copy of your files there.', 'git switch main\ngit pull azure main\ngit push origin main']
+        ],
+        see: 'Department is on Website Refresh in Prod, and Azure sent it there.',
+        errors: [
+          ['No hosted parallelism has been purchased or granted', 'Your organization is waiting for its free grant. Ask for it, or watch your teacher’s demo.'],
+          ['The run waits and nothing happens', 'Open the run and look for a <b>Permit</b> button.'],
+          ['Variable group or secure file could not be found', 'The names must be exactly <code>sf-prod</code> and <code>server-prod.key</code>.'],
+          ['Login fails', 'Check the Consumer Key, username and key. They are the same ones that worked in Step 4.'],
+          ['The pull request has no check', 'Look at Build Validation on main again. Azure Repos starts pull request checks from that policy, not from the file.'],
+          ['Push to main is rejected', 'Main is now protected. Push a branch and open a pull request.'],
+          ['Deploy did not start after merging', 'Check that your change is inside <code>force-app</code>.'],
+          ['Remote azure already exists', 'Run <code>git remote set-url azure</code> followed by the correct address.']
+        ],
+        compare: 'GitHub and Azure ran the same Salesforce commands. Which steps looked the same? In Step 4 you could merge before the check passed. What stopped you this time?'
+      },
       { id: 'copado', icon: '🧭', tool: 'Copado', adds: 'Priority', learn: 'Same job, using clicks', ready: false, when: 'Day 60' }
     ]
   };
