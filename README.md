@@ -84,7 +84,7 @@ Mermaid diagrams need internet once; images under `assets/images/` work offline.
 |------|------|--------|
 | 1–2 | Salesforce basics, Swiggy metaphor, roles, org vs source vs packages, shift-left, environments, metadata, change sets, DORA | 🏗️ Foundations |
 | 2–3 | Commits, branches, PRs, conflicts, branching ↔ orgs | 🌿 Git |
-| 3–4 | Retrieve/deploy, destructive changes, scratch orgs, JWT, data, tests | ⌨️ Salesforce CLI |
+| 3–4 | VS Code setup (photo walkthrough), retrieve/deploy, destructive changes, scratch orgs, JWT, data, tests, Initiative Tracker worked example | ⌨️ Salesforce CLI |
 | 5 | Test strategy, Code Analyzer, LWC Jest, hooks, delta, unlocked packages | 🛡️ Quality |
 | 6–7 | PR validation, environments, deploy, reusable workflows | 🐙 GitHub Actions |
 | 8–10 | Boards, policies, YAML, secure files, multi-stage CD | 🔷 Azure DevOps |

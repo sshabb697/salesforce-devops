@@ -5,49 +5,181 @@ COURSE.modules.push({
   summary: 'Projects, authentication, retrieve/deploy, manifests, destructive changes, scratch orgs, JWT, data and tests from the command line.',
   days: [
     {
-      t: 'Salesforce CLI & DX Projects',
-      mins: 90, level: 'Beginner', tags: ['sf-cli', 'sfdx-project', 'auth'],
-      obj: ['Install and update the sf CLI', 'Create a DX project and understand sfdx-project.json', 'Authorize orgs with web login and manage aliases'],
-      analogy: { icon: '🎮', text: 'Setup menus in Salesforce are like using a TV with its buttons. The CLI is the universal remote: one device and short commands that can control every org you own. You can even program it to run sequences automatically.' },
+      t: 'VS Code Setup, Salesforce CLI & DX Projects',
+      mins: 120, level: 'Beginner', tags: ['vscode', 'sf-cli', 'sfdx-project', 'auth', 'setup'],
+      obj: [
+        'Install VS Code + Salesforce Extension Pack and the sf CLI (v2 only)',
+        'Create/open a DX project and explain sfdx-project.json + force-app structure',
+        'Authorize orgs from VS Code/terminal with aliases and set a default org'
+      ],
+      analogy: {
+        icon: '🎮',
+        text: 'Setup menus in Salesforce are like using a TV with its buttons. VS Code is your workbench, and the CLI is the universal remote: one editor + short commands that can control every org you own, generate files, and deploy them repeatably.',
+        hinglish: 'VS Code = workbench. CLI = universal remote. sf v2 only — purana sfdx mat seekho. Project folder kholo, org authorize karo, phir deploy.'
+      },
+      diagramTitle: 'Your workbench: VS Code + sf CLI + DX project + orgs',
       diagram: `
 flowchart LR
-  CLI["⌨️ sf CLI"] -- "org login web" --> DEV["🧪 Dev org<br/>alias: acme-dev"]
+  VS["🧰 VS Code<br/>Extension Pack"] --> CLI["⌨️ sf CLI v2"]
+  CLI -- "org login web" --> DEV["🧪 Dev org<br/>alias: acme-dev"]
   CLI -- "org login web" --> PROD["🌍 Prod / Dev Hub<br/>alias: acme-prod"]
   CLI --> PRJ["📁 DX Project<br/>sfdx-project.json<br/>force-app/"]
   PRJ <-- "retrieve / deploy" --> DEV`,
+      images: [
+        {
+          title: 'Start with the DX mindset (photo)',
+          text: 'Git repo is the source of truth — not the org. Every deployment should be repeatable and scriptable.',
+          src: 'assets/images/vscode-foundations-dx.jpg',
+          alt: 'Salesforce DX foundations comparing org-driven and source-driven development',
+          caption: 'Old way: Change Sets · manual · org is truth. DX way: sf project deploy · Git is truth · CI/CD-ready.',
+          credit: 'Classroom screenshot supplied by the instructor.'
+        },
+        {
+          title: 'Extension Pack: what to install in VS Code (photo)',
+          text: 'Open Extensions (<code>Ctrl+Shift+X</code>) → search <b>Salesforce Extension Pack</b> → Install. Core gives Apex IntelliSense, SOQL Builder, Org Auth and Deploy/Retrieve.',
+          src: 'assets/images/vscode-extension-pack.jpg',
+          alt: 'VS Code Setup for Salesforce Extension Pack table',
+          caption: 'Also install JDK 21+ (adoptium.net), set salesforcedx-vscode-apex.java.home if needed, then restart VS Code (1.90+).',
+          credit: 'Classroom screenshot supplied by the instructor.'
+        },
+        {
+          title: 'Project structure after generate (photo)',
+          text: 'Memorise <code>force-app/main/default/</code>: <code>classes/</code>, <code>lwc/</code>, <code>objects/</code>, <code>flows/</code>, <code>triggers/</code>, <code>staticresources/</code>. Local state (<code>.sf/</code>, <code>.sfdx/</code>) goes in <code>.gitignore</code>.',
+          src: 'assets/images/vscode-project-structure.jpg',
+          alt: 'DX project structure tree with force-app main default folders',
+          caption: 'sf project generate --name MyProject creates this shape.',
+          credit: 'Classroom screenshot supplied by the instructor.'
+        },
+        {
+          title: 'Explore the project in VS Code Explorer (photo)',
+          text: 'Open the <b>folder</b>, not a single file. You should see <code>config/</code>, <code>manifest/</code>, <code>.forceignore</code>, <code>package.json</code> and <code>sfdx-project.json</code>.',
+          src: 'assets/images/vscode-explore-project.jpg',
+          alt: 'VS Code Explorer showing DX project files and scratch definition',
+          caption: 'config/project-scratch-def.json = scratch-org recipe (features + settings).',
+          credit: 'Classroom screenshot supplied by the instructor.'
+        },
+        {
+          title: 'Authorize an org and see success (photo)',
+          text: 'Use Command Palette → <b>SFDX: Authorize an Org</b> or the terminal command below. Check the OUTPUT panel and the org alias in the VS Code status bar.',
+          src: 'assets/images/vscode-authorize-org.jpg',
+          alt: 'VS Code project Explorer with successful Salesforce org authorization output',
+          caption: 'Never screenshot/share access tokens — aliases are safe, tokens are secrets.',
+          credit: 'Classroom screenshot supplied by the instructor.'
+        }
+      ],
+      walkthrough: [
+        {
+          title: '1 · Install everything (terminal first)',
+          text: 'Install Node.js LTS (20+ recommended), then the CLI. Prove it worked before opening VS Code.',
+          image: 'assets/images/vscode-install-cli.jpg',
+          code: `# Windows PowerShell or macOS Terminal
+node -v
+npm -v
+npm install --global @salesforce/cli
+sf --version
+sf update stable`,
+          tip: 'If <code>sf</code> is not recognised on Windows, close/reopen the terminal so PATH refreshes.'
+        },
+        {
+          title: '2 · Translate old sfdx commands (do not learn the left column)',
+          text: 'If you find an old blog/script, convert it: <code>sfdx force:source:deploy</code> → <code>sf project deploy start</code>; <code>sfdx force:auth:web:login</code> → <code>sf org login web</code>.',
+          image: 'assets/images/vscode-cli-v2-migration.jpg',
+          tip: 'Built-in helper on current CLI: <code>sf dev convert script --script your-old-script.sh</code> (check <code>sf dev convert script --help</code> on your version).'
+        },
+        {
+          title: '3 · Install the VS Code Extension Pack',
+          text: 'VS Code → Extensions (<code>Ctrl+Shift+X</code> / <code>Cmd+Shift+X</code>) → <b>Salesforce Extension Pack</b> → Install. Install <b>JDK 21+</b> for Apex language support, set <code>salesforcedx-vscode-apex.java.home</code> only if VS Code asks, then restart.',
+          warn: 'Do <b>not</b> turn on “Deploy on Save” for shared sandboxes or production. It is only safe against your personal scratch/dev org.'
+        },
+        {
+          title: '4 · Create or open a DX project',
+          text: 'For a brand-new practice project use generate. For this course, opening <code>acme-salesforce/</code> is faster and already contains objects/Apex/LWC/Flow.',
+          code: `# New empty project
+sf project generate --name MyProject
+cd MyProject
+code .
+
+# This course (recommended)
+cd path/to/salesforce-devops/acme-salesforce
+code .`
+        },
+        {
+          title: '5 · Authorize orgs (aliases are your friend)',
+          text: 'Via Command Palette: <code>Ctrl+Shift+P</code> → <b>SFDX: Authorize an Org</b> → Project Default / Sandbox / Production. Via terminal:',
+          code: `sf org login web --alias acme-dev --set-default
+sf org login web --alias acme-prod --set-default-dev-hub
+sf org list
+sf org display --target-org acme-dev
+sf org open --target-org acme-dev`,
+          tip: 'Sandbox login uses the sandbox My Domain / test.salesforce.com flow in the browser — still start from the same <code>sf org login web</code> command and choose the right org in the browser.'
+        },
+        {
+          title: '6 · Set a default org (so you stop typing --target-org)',
+          text: 'Local (project) config affects only this folder; global affects every project.',
+          image: 'assets/images/vscode-config-target-org.jpg',
+          code: `sf config set target-org=acme-dev
+sf config set target-org=acme-dev --global
+sf config list`
+        },
+        {
+          title: '7 · Deploy & retrieve from VS Code (three safe ways)',
+          text: '<b>Right-click</b> a file/folder in Explorer → <b>SFDX: Deploy This Source to Org</b> (or Retrieve). Or use the terminal — the terminal is what CI will use, so learn it: <code>sf project deploy start --source-dir force-app</code>.',
+          warn: 'Right-click deploy is great for your Dev/scratch org. For QA/UAT/Prod, use preview → validate → deploy with tests (next days).'
+        }
+      ],
       concepts: [
-        ['sf vs sfdx', '<code>sf</code> (v2) is the current CLI. The old <code>sfdx force:*</code> commands are deprecated, so learn <code>sf</code> syntax.'],
+        ['sf v2 only', '<code>sf</code> is the current CLI. Old <code>sfdx force:*</code> commands are deprecated — translate them, do not memorise them.'],
+        ['Extension Pack', 'Salesforce Core (Apex IntelliSense, SOQL Builder, Org Auth, Deploy/Retrieve), Apex Replay Debugger, plus current Agentforce tooling in newer packs.'],
         ['sfdx-project.json', 'Defines package directories, the default path, <code>sourceApiVersion</code> and the namespace.'],
-        ['Aliases & defaults', 'Use <code>--alias</code> and <code>--set-default</code>, or <code>sf config set target-org=acme-dev</code>.'],
+        ['force-app structure', '<code>classes/</code> (Apex), <code>triggers/</code>, <code>lwc/</code>, <code>objects/</code>, <code>flows/</code>, <code>staticresources/</code> — this is where deployable files live.'],
+        ['Aliases & defaults', 'Use <code>--alias</code> and <code>--set-default</code>, or <code>sf config set target-org=acme-dev</code>. Aliases prevent “deployed to the wrong org”.'],
         ['Auth storage', 'Tokens are stored encrypted in your home directory. Never commit them. <code>sf org display --verbose</code> reveals the token, so treat it as a secret.']
       ],
-      code: [{ title: 'Getting started', src: `
-sf update
+      code: [{ title: 'Getting started (copy/paste)', src: `
+# 1) Verify installs
+node -v && npm -v
+sf --version
+
+# 2) Create a project (or open acme-salesforce/ instead)
 sf project generate --name acme-salesforce --template standard
 cd acme-salesforce
+code .
+
+# 3) Authorize orgs
 sf org login web --alias acme-dev --set-default
 sf org login web --alias acme-prod --set-default-dev-hub
 sf org list
-sf org open --target-org acme-dev` }],
+sf org open --target-org acme-dev
+
+# 4) First deploy (Dev/scratch only)
+sf project deploy start --source-dir force-app --target-org acme-dev --test-level RunLocalTests --wait 30` }],
+      pitfall: 'Turning on Deploy on Save against a shared sandbox/production, or deploying with the wrong default org. Always read the alias in the terminal/status bar before you press Enter.',
       quiz: [
         ['Which file defines package directories in a DX project?', ['package.xml', 'sfdx-project.json', '.forceignore', 'project-scratch-def.json'], 1, 'sfdx-project.json is the project config. package.xml is a manifest.'],
-        ['Modern equivalent of `sfdx force:source:deploy`?', ['sf deploy', 'sf project deploy start', 'sf org deploy', 'sf push'], 1, 'Commands are now grouped under topics such as project, org and data.']
+        ['Modern equivalent of `sfdx force:source:deploy`?', ['sf deploy', 'sf project deploy start', 'sf org deploy', 'sf push'], 1, 'Commands are now grouped under topics such as project, org and data.'],
+        ['Safest place to use Deploy on Save?', ['Production', 'Shared UAT sandbox', 'Your personal scratch/dev org', 'Any org'], 2, 'Deploy on Save can surprise teammates — personal orgs only.']
       ],
       lab: {
-        title: 'Set up your DX project',
-        goal: 'Use the course sample app in <code>acme-salesforce/</code> (or generate a fresh DX project) and connect both orgs.',
+        title: 'Set up VS Code + CLI and connect your orgs',
+        goal: 'Finish with VS Code open on a DX project, Extension Pack installed, and <code>sf org list</code> showing acme-dev + acme-prod connected.',
         steps: [
-          '<b>Recommended:</b> open the course folder <code>acme-salesforce/</code> — it already has Project__c, Apex, LWC, Flow, permission set, scripts and CI starters. Alternative: run <code>sf project generate --name acme-salesforce --template standard</code>.',
-          'Open <code>sfdx-project.json</code> and confirm <code>sourceApiVersion</code> (sample uses 62.0; update if your org is newer).',
-          'Log in to your Dev org as <code>acme-dev</code> and your second org as <code>acme-prod</code> (set Dev Hub on prod).',
-          'Run <code>sf org list</code> and take a screenshot.',
-          'Deploy the sample: <code>sf project deploy start --source-dir force-app --target-org acme-dev --test-level RunLocalTests --wait 30</code>, then <code>sf org assign permset --name Project_User</code>.',
-          'Commit on a feature branch (if this folder is its own Git repo) and open a PR — or note the path for Module 2/5 remotes.'
+          'Install/verify Node LTS + Salesforce CLI: <code>sf --version</code> shows sf/2.x. Run <code>sf update stable</code>.',
+          'In VS Code: install <b>Salesforce Extension Pack</b> (Ctrl+Shift+X), install JDK 21+ if prompted for Apex, restart VS Code.',
+          '<b>Recommended:</b> open the course folder <code>acme-salesforce/</code>. Alternative practice: <code>sf project generate --name MyProject</code> and open that folder.',
+          'Open <code>sfdx-project.json</code> and find <code>sourceApiVersion</code> (Acme sample uses 62.0; your generated project may use newer).',
+          'Authorize: <code>sf org login web --alias acme-dev --set-default</code> and a second org as <code>acme-prod</code> (set Dev Hub there if you will create scratch orgs).',
+          'Run <code>sf org list</code> and take a screenshot (hide tokens/usernames you do not want to share).',
+          'Deploy Acme to Dev only: <code>sf project deploy start --source-dir force-app --target-org acme-dev --test-level RunLocalTests --wait 30</code>, then <code>sf org assign permset --name Project_User --target-org acme-dev</code>.',
+          'Open the app: <code>sf org open --path /lightning/app/c__Acme_Projects --target-org acme-dev</code>.'
         ],
-        verify: '<code>sf org list</code> shows both aliases as Connected, and App Launcher shows <b>Acme Projects</b> in acme-dev.',
-        challenge: 'Explore <code>sf commands --json</code> and <code>sf search</code> to discover commands.'
+        verify: '<code>sf org list</code> shows both aliases as Connected, VS Code status bar shows acme-dev, and App Launcher shows <b>Acme Projects</b>.',
+        challenge: 'Try Command Palette → SFDX: Authorize an Org, SFDX: Open Default Org, and right-click Deploy/Retrieve on one file in your Dev org.'
       },
-      teach: ['Check that everyone completed setup before class. CLI install issues on corporate laptops eat time.']
+      teach: [
+        'Check setup before class — corporate laptop CLI/JDK issues eat time.',
+        'Project the Extension Pack + project-structure photos; learners copy the folder shape on paper.',
+        'Say aliases out loud before every deploy: “Target is acme-dev, not prod.”'
+      ]
     },
     {
       t: 'Retrieving Metadata: Components, Manifests & Source Tracking',
@@ -338,7 +470,7 @@ sf org login jwt --client-id <CONSUMER_KEY> --jwt-key-file server.key \\
       ],
       lab: {
         title: 'Headless login to acme-prod',
-        goal: 'Authenticate with JWT, exactly as CI will from Day 38 onward.',
+        goal: 'Authenticate with JWT, exactly as CI will from Day 39 onward.',
         steps: [
           'Generate server.key and server.crt with OpenSSL (outside your repo folder).',
           'Create the app: Setup → App Manager → New Connected App (or External Client App). Enable OAuth with callback <code>http://localhost:1717/OauthRedirect</code>, select "Use digital signatures", upload server.crt and add the scopes.',
@@ -440,6 +572,435 @@ echo "Validation status: $STATUS"
         challenge: 'Print the Apex class with the lowest coverage using jq.'
       },
       teach: ['Module 3 assessment: learners deploy a new feature end to end using only the CLI, timed.']
+    },
+    {
+      t: 'Worked Example: Create & Deploy Initiative Tracker (Object → Trigger → LWC → Records)',
+      mins: 150, level: 'Intermediate', tags: ['worked-example', 'initiative', 'custom-object', 'trigger', 'lwc', 'static-resource', 'records', 'deploy', 'vscode'],
+      obj: [
+        'Generate a DX project and authorize a Dev org from VS Code',
+        'Create Initiative__c + fields, Apex class/trigger/test, LWC and a static-resource file with sf generate commands',
+        'Preview → validate → deploy to a Salesforce org, then create records and verify them'
+      ],
+      analogy: {
+        icon: '🛵',
+        text: 'This is the full Swiggy journey with your own hands: build the kitchen project, cook a new dish (Initiative__c), write the recipe rules (Apex + trigger), plate it (LWC), pack the bill (preview/manifest), check it (validate), deliver it (deploy), then serve real customers (records).',
+        hinglish: 'Aaj sirf theory nahi — project banao, object/trigger/LWC banao, validate karo, org me deploy karo, phir records daal ke proof dekho.'
+      },
+      diagramTitle: 'Initiative Tracker — end-to-end build & deploy map',
+      diagram: `
+flowchart LR
+  GEN["1 Generate project<br/>initiative-tracker"] --> AUTH["2 Authorize<br/>acme-dev"]
+  AUTH --> OBJ["3 Object + fields<br/>Initiative__c"]
+  OBJ --> APEX["4 Apex + Trigger<br/>+ test"]
+  APEX --> LWC["5 LWC + static file<br/>initiativeCard"]
+  LWC --> PREV["6 Preview<br/>what will deploy?"]
+  PREV --> VAL["7 Validate<br/>tests, no save"]
+  VAL --> DEP["8 Deploy start<br/>or quick deploy"]
+  DEP --> REC["9 Records + Files<br/>UI / CLI / CSV"]
+  REC --> VER["10 Verify<br/>SOQL + org UI"]`,
+      diagramCaption: 'Do not skip Preview/Validate. They are QA checkpoints before the customer home (your target org).',
+      images: [
+        {
+          title: 'Photo — sf schema generate options',
+          text: 'Run <code>sf schema generate --help</code> first. You will use <code>sobject</code>, <code>field</code> and <code>tab</code> today.',
+          src: 'assets/images/vscode-schema-generate.jpg',
+          alt: 'Terminal showing sf schema generate sobject field tab commands',
+          caption: 'Generate metadata files locally first — deploy later.',
+          credit: 'Classroom screenshot supplied by the instructor.'
+        },
+        {
+          title: 'Photo — generating Initiative__c (interactive prompts)',
+          text: 'Label <b>Initiative</b> → API name <b>Initiative__c</b> → Name field <b>Project Name</b> (Text). Accept features (Sharing/Bulk/Streaming, History, Activities, Search, Feeds, Reports) and pick a sharing model.',
+          src: 'assets/images/vscode-generate-object.jpg',
+          alt: 'Interactive sf schema generate sobject prompts for Initiative',
+          caption: 'Read every prompt. API names ending in __c are forever-ish — choose carefully.',
+          credit: 'Classroom screenshot supplied by the instructor.'
+        },
+        {
+          title: 'Photo — object file created + next field command',
+          text: 'Success looks like: <code>Created force-app/main/default/objects/Initiative__c/Initiative__c.object-meta.xml</code>. The CLI even suggests the field command to run next.',
+          src: 'assets/images/vscode-object-created.jpg',
+          alt: 'Terminal showing Initiative object-meta.xml created',
+          caption: 'After first deploy to a source-tracking org, retrieve the object again so org defaults are captured.',
+          credit: 'Classroom screenshot supplied by the instructor.'
+        },
+        {
+          title: 'Photo — inspect the object XML in VS Code Explorer',
+          text: 'Left: <code>lwc/</code>, <code>objects/Initiative__c</code>, <code>triggers/</code>. Right: the generated <code>CustomObject</code> XML. Clicks become files — files become deploys.',
+          src: 'assets/images/vscode-object-xml-explorer.jpg',
+          alt: 'VS Code Explorer and Initiative object XML with LWC and triggers folders',
+          caption: 'If Explorer does not show a new file, re-run the generate command from the project root.',
+          credit: 'Classroom screenshot supplied by the instructor.'
+        },
+        {
+          title: 'Photo — preview lists exactly what will deploy (11 files)',
+          text: '<code>sf project deploy preview</code> is the order bill check: Type / Full Name / Path. Read it before validate/deploy.',
+          src: 'assets/images/vscode-deploy-preview.jpg',
+          alt: 'Deploy preview table listing Apex classes LWC custom object fields and triggers',
+          caption: 'No conflicts found + Will Deploy [n] files = you understand the packet.',
+          credit: 'Classroom screenshot supplied by the instructor.'
+        },
+        {
+          title: 'Photo — failed validation is a lesson, not a disaster',
+          text: 'Read the Component Failures table: <b>Type · Name · Problem · Line:Column</b>. Here a trigger failed — fix that line, then validate again.',
+          src: 'assets/images/vscode-deploy-error-trigger.jpg',
+          alt: 'Failed validation showing ApexTrigger component failure',
+          caption: 'Fail in validate (nothing saved) is cheaper than fail in production.',
+          credit: 'Classroom screenshot supplied by the instructor.'
+        },
+        {
+          title: 'Photo — deploy command family (sf project deploy --help)',
+          text: 'Discover commands instead of guessing: <code>preview</code>, <code>validate</code>, <code>start</code>, <code>quick</code>, <code>report</code>, <code>resume</code>, <code>cancel</code>.',
+          src: 'assets/images/vscode-deploy-help.jpg',
+          alt: 'Terminal help for sf project deploy commands',
+          caption: 'Any sf command + --help is your built-in teacher.',
+          credit: 'Classroom screenshot supplied by the instructor.'
+        }
+      ],
+      walkthrough: [
+        {
+          title: 'Step 1 · Generate a fresh project, open VS Code, authorize',
+          text: 'Use a <b>new folder</b> for this worked example so you do not overwrite Acme. Then authorize your personal Dev/scratch org as <code>acme-dev</code>.',
+          code: `sf project generate --name initiative-tracker --template standard
+cd initiative-tracker
+code .
+sf org login web --alias acme-dev --set-default
+sf org list
+sf config set target-org=acme-dev`,
+          tip: 'Command Palette alternative: SFDX: Create Project with Manifest / SFDX: Authorize an Org.'
+        },
+        {
+          title: 'Step 2 · Create the custom object Initiative__c',
+          text: 'Interactive generator — answer like the photo: directory <code>force-app/main/default/objects</code>, plural <b>Initiatives</b>, API <b>Initiative__c</b>, Name label <b>Project Name</b>, type <b>Text</b>.',
+          code: `sf schema generate sobject --label "Initiative"`,
+          warn: 'Object/field API names are hard to rename later. Use Initiative__c exactly so the code snippets below work.'
+        },
+        {
+          title: 'Step 3 · Add fields + a tab',
+          text: 'Add <b>Start Date</b> (Date), <b>Status</b> (Picklist: Planned, In Progress, Done) and <b>Initiative Code</b> (Text, External ID, Unique — needed for CSV upsert). Then generate a tab so users can find the object.',
+          code: `sf schema generate field --label "Start Date" --object force-app/main/default/objects/Initiative__c
+sf schema generate field --label "Status" --object force-app/main/default/objects/Initiative__c
+sf schema generate field --label "Initiative Code" --object force-app/main/default/objects/Initiative__c
+sf schema generate tab --object Initiative__c --directory force-app/main/default/tabs --icon 1`,
+          tip: 'Picklist values: Planned · In Progress · Done. External ID on Initiative Code lets CSV loads update instead of duplicate.'
+        },
+        {
+          title: 'Step 4 · Generate the Apex service class + test',
+          text: 'Generate two classes, then replace their bodies with the <b>InitiativeService / InitiativeServiceTest</b> code in Key concepts below. The photo shows the same generate pattern for <code>AccountService</code>.',
+          image: 'assets/images/vscode-generate-apex-class.jpg',
+          code: `sf apex generate class --name InitiativeService --output-dir force-app/main/default/classes
+sf apex generate class --name InitiativeServiceTest --output-dir force-app/main/default/classes`
+        },
+        {
+          title: 'Step 5 · Generate the trigger (replace any SOBJECT placeholder)',
+          text: 'Generate a before insert/update trigger on <code>Initiative__c</code>, then replace its body with the <b>InitiativeTrigger</b> snippet below (it just calls the service).',
+          code: `sf apex generate trigger --name InitiativeTrigger --sobject Initiative__c --event "before insert,before update" --output-dir force-app/main/default/triggers`,
+          warn: 'Screenshot lesson: “Invalid type: Schema.SOBJECT” means a template placeholder was left in code. Replace SOBJECT with the real object/API name and validate again.'
+        },
+        {
+          title: 'Step 6 · Generate the LWC + a deployable file (static resource)',
+          text: 'LWC: <code>initiativeCard</code>. File example: create <code>staticresources/initiativeHelp.txt</code> + <code>initiativeHelp.resource-meta.xml</code> (snippets below). Static resources <b>deploy as metadata</b>; Salesforce <b>Files</b> on a record are data (Step 10).',
+          code: `sf lightning generate component --name initiativeCard --type lwc --output-dir force-app/main/default/lwc`,
+          tip: 'After deploy, add initiativeCard to the Initiative Record Page in Lightning App Builder (Setup → Lightning App Builder) — page edits are also metadata you can retrieve.'
+        },
+        {
+          title: 'Step 7 · Add access: Initiative_User permission set',
+          text: 'Create <code>force-app/main/default/permissionsets/Initiative_User.permissionset-meta.xml</code> from the snippet below and deploy it with the rest. Then assign it after deploy.',
+          code: `sf org assign permset --name Initiative_User --target-org acme-dev`
+        },
+        {
+          title: 'Step 8 · Preview — read the bill before you call the rider',
+          text: 'Preview costs nothing and catches conflicts/ignored files.',
+          image: 'assets/images/vscode-deploy-preview.jpg',
+          code: `sf project deploy preview --target-org acme-dev`
+        },
+        {
+          title: 'Step 9 · Validate (check-only), read failures like a pro',
+          text: 'Validation runs tests without saving. In the gallery above: validate in-progress, a real trigger failure (Type / Name / Problem / Line), and the final success line (“Successfully validated… Run sf project deploy quick --job-id …”).',
+          image: 'assets/images/vscode-deploy-validate.jpg',
+          code: `sf project deploy validate --source-dir force-app --target-org acme-dev --test-level RunSpecifiedTests --tests InitiativeServiceTest --wait 30`
+        },
+        {
+          title: 'Step 10 · Deploy for real + assign access + open the org',
+          text: 'Either deploy directly, or quick-deploy the validation you just passed. Success photo shows Status: Succeeded + Deployed Source table.',
+          image: 'assets/images/vscode-deploy-succeeded.jpg',
+          code: `# Option A: deploy now
+sf project deploy start --source-dir force-app --target-org acme-dev --test-level RunLocalTests --wait 30
+
+# Option B: quick deploy a successful validation
+sf project deploy quick --job-id 0Af... --target-org acme-dev
+
+sf org assign permset --name Initiative_User --target-org acme-dev
+sf org open --target-org acme-dev`
+        },
+        {
+          title: 'Step 11 · Deploy only some components (when you do not want everything)',
+          text: 'Name the dishes instead of sending the whole kitchen. Type names must be exact — <code>CustomObject</code>, not the screenshot typo <code>CustomObejct</code>.',
+          image: 'assets/images/vscode-deploy-typo.jpg',
+          code: `# By metadata type:name
+sf project deploy start --target-org acme-dev --metadata CustomObject:Initiative__c --metadata ApexClass:InitiativeService --metadata ApexTrigger:InitiativeTrigger
+
+# By folder/file
+sf project deploy start --target-org acme-dev --source-dir force-app/main/default/objects/Initiative__c --source-dir force-app/main/default/triggers
+
+# By manifest (package.xml snippet below)
+sf project deploy start --target-org acme-dev --manifest manifest/package.xml --test-level RunLocalTests --wait 30`
+        },
+        {
+          title: 'Step 12 · Fix conflicts without panicking',
+          text: '“There are changes in the org that conflict…” means the org kitchen changed the same recipe. Safest: retrieve first, merge, redeploy. Use <code>--ignore-conflicts</code> only when you are 100% sure your local files should overwrite the org.',
+          image: 'assets/images/vscode-deploy-conflicts.jpg',
+          code: `sf project retrieve start --source-dir force-app --target-org acme-dev
+# review diff in VS Code / Git, then deploy again`
+        },
+        {
+          title: 'Step 13 · Create records: UI, one CLI record, and CSV bulk',
+          text: '<b>UI:</b> App Launcher → Initiatives → New. <b>CLI one record:</b> command below. <b>Bulk:</b> create <code>data/initiatives.csv</code> (snippet below) and upsert by <code>Initiative_Code__c</code> so re-runs update. <b>Salesforce File:</b> open a record → Files related list → Upload (ContentDocument is data, not metadata).',
+          code: `sf data create record --sobject Initiative__c --values "Name='Website Refresh' Initiative_Code__c='INIT-001' Status__c='In Progress' Start_Date__c=2026-01-15" --target-org acme-dev
+
+sf data upsert bulk --sobject Initiative__c --file data/initiatives.csv --external-id Initiative_Code__c --wait 10 --target-org acme-dev
+
+sf data query --query "SELECT Id, Name, Status__c, Start_Date__c, Initiative_Code__c FROM Initiative__c ORDER BY Name" --target-org acme-dev`
+        },
+        {
+          title: 'Step 14 · Verify in the org + save your work',
+          text: 'Check Setup → Object Manager → Initiative, Lightning Record Page with initiativeCard, Deployment Status, and your SOQL results. Then commit the files (Module 2 skill).',
+          image: 'assets/images/vscode-deploy-validated.jpg',
+          code: `git status
+git add force-app manifest data
+git commit -m "feat: Initiative Tracker object, trigger, LWC and seed data"`,
+          tip: 'Take a before/after screenshot set: preview table → validated Job ID → Succeeded table → record in org. That is your interview portfolio evidence.'
+        }
+      ],
+      concepts: [
+        ['Metadata files vs records vs Files', '<b>Metadata</b> (object/Apex/LWC/static resource) deploys with <code>sf project deploy</code>. <b>Records</b> (rows) are created with UI, <code>sf data create record</code> or bulk CSV. <b>Salesforce Files</b> attached to records are data too — they do not travel in package.xml.'],
+        ['Generate, then edit', 'Generators create safe file names + <code>*-meta.xml</code> partners. You edit the logic. Never rename files by hand without updating meta files.'],
+        ['Preview → Validate → Deploy', 'Preview = read the bill. Validate = pre-flight with tests, nothing saved. Deploy/Quick = take-off. Skipping validate on shared orgs is how release nights burn.'],
+        ['Tests are part of the deploy', 'Apex triggers/classes need tests. <code>RunSpecifiedTests</code> runs named tests; <code>RunLocalTests</code> is the safer default for org deploys in this course.'],
+        ['Conflicts & typos are normal lessons', 'Exact metadata type spelling matters (<code>CustomObject</code>). Conflicts mean retrieve/merge first — do not blindly ignore.'],
+        ['Access is a separate deployable', 'Object deployed ≠ users can see it. Tab + permission set + App Builder page complete the story.']
+      ],
+      code: [
+        { title: 'InitiativeService.cls (defaults + validation)', src: `
+public with sharing class InitiativeService {
+    public static void applyDefaults(List<Initiative__c> records) {
+        if (records == null) {
+            return;
+        }
+        for (Initiative__c record : records) {
+            if (String.isBlank(record.Status__c)) {
+                record.Status__c = 'Planned';
+            }
+        }
+    }
+
+    public static void validate(List<Initiative__c> records) {
+        if (records == null) {
+            return;
+        }
+        for (Initiative__c record : records) {
+            if (record.Status__c == 'Done' && record.Start_Date__c == null) {
+                record.Start_Date__c.addError('Start Date is required before marking an Initiative Done.');
+            }
+        }
+    }
+}` },
+        { title: 'InitiativeTrigger.trigger (thin trigger, logic in service)', src: `
+trigger InitiativeTrigger on Initiative__c (before insert, before update) {
+    if (Trigger.isBefore) {
+        InitiativeService.applyDefaults(Trigger.new);
+        InitiativeService.validate(Trigger.new);
+    }
+}` },
+        { title: 'InitiativeServiceTest.cls', src: `
+@IsTest
+private class InitiativeServiceTest {
+    @IsTest
+    static void defaultsStatusOnInsert() {
+        Initiative__c record = new Initiative__c(
+            Name = 'Website Refresh',
+            Initiative_Code__c = 'INIT-001',
+            Start_Date__c = Date.today()
+        );
+        insert record;
+        record = [SELECT Status__c FROM Initiative__c WHERE Id = :record.Id];
+        System.assertEquals('Planned', record.Status__c);
+    }
+
+    @IsTest
+    static void doneNeedsStartDate() {
+        try {
+            insert new Initiative__c(
+                Name = 'Bad Done',
+                Initiative_Code__c = 'INIT-BAD',
+                Status__c = 'Done'
+            );
+            System.assert(false, 'Expected DmlException');
+        } catch (DmlException ex) {
+            System.assert(ex.getMessage().contains('Start Date is required'));
+        }
+    }
+}` },
+        { title: 'initiativeCard LWC (js + html + js-meta.xml)', src: `
+// initiativeCard.js
+import { LightningElement, api } from 'lwc';
+
+export default class InitiativeCard extends LightningElement {
+    @api initiativeName = 'Initiative';
+    @api status = 'Planned';
+    @api startDate;
+
+    get summary() {
+        return this.initiativeName + ' - ' + this.status;
+    }
+}
+
+<!-- initiativeCard.html -->
+<template>
+    <lightning-card title="Initiative" icon-name="standard:task">
+        <div class="slds-p-around_medium">
+            <p class="slds-text-heading_small">{summary}</p>
+            <p>Status: {status}</p>
+            <p>Start Date: {startDate}</p>
+        </div>
+    </lightning-card>
+</template>
+
+<!-- initiativeCard.js-meta.xml -->
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Initiative Card</masterLabel>
+    <targets>
+        <target>lightning__RecordPage</target>
+        <target>lightning__AppPage</target>
+        <target>lightning__HomePage</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__RecordPage,lightning__AppPage,lightning__HomePage">
+            <property name="initiativeName" type="String" default="Initiative" label="Initiative Name"/>
+            <property name="status" type="String" default="Planned" label="Status"/>
+            <property name="startDate" type="Date" label="Start Date"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>` },
+        { title: 'Static resource file + Initiative_User permission set', src: `
+<!-- force-app/main/default/staticresources/initiativeHelp.resource-meta.xml -->
+<!-- Put plain text in initiativeHelp.txt next to it. -->
+<?xml version="1.0" encoding="UTF-8"?>
+<StaticResource xmlns="http://soap.sforce.com/2006/04/metadata">
+    <cacheControl>Private</cacheControl>
+    <contentType>text/plain</contentType>
+    <description>Help text for Initiative Tracker (course worked example).</description>
+</StaticResource>
+
+<!-- force-app/main/default/permissionsets/Initiative_User.permissionset-meta.xml -->
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Initiative User</label>
+    <hasActivationRequired>false</hasActivationRequired>
+    <objectPermissions>
+        <allowCreate>true</allowCreate>
+        <allowDelete>true</allowDelete>
+        <allowEdit>true</allowEdit>
+        <allowRead>true</allowRead>
+        <modifyAllRecords>false</modifyAllRecords>
+        <object>Initiative__c</object>
+        <viewAllRecords>false</viewAllRecords>
+    </objectPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Initiative__c.Initiative_Code__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Initiative__c.Start_Date__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Initiative__c.Status__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <tabSettings>
+        <tab>Initiative__c</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
+</PermissionSet>` },
+        { title: 'manifest/package.xml + data/initiatives.csv', src: `
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types><members>Initiative__c</members><name>CustomObject</name></types>
+    <types>
+        <members>Initiative__c.Start_Date__c</members>
+        <members>Initiative__c.Status__c</members>
+        <members>Initiative__c.Initiative_Code__c</members>
+        <name>CustomField</name>
+    </types>
+    <types><members>InitiativeService</members><members>InitiativeServiceTest</members><name>ApexClass</name></types>
+    <types><members>InitiativeTrigger</members><name>ApexTrigger</name></types>
+    <types><members>initiativeCard</members><name>LightningComponentBundle</name></types>
+    <types><members>initiativeHelp</members><name>StaticResource</name></types>
+    <types><members>Initiative__c</members><name>CustomTab</name></types>
+    <types><members>Initiative_User</members><name>PermissionSet</name></types>
+    <version>62.0</version>
+</Package>
+
+Name,Initiative_Code__c,Status__c,Start_Date__c
+Website Refresh,INIT-001,In Progress,2026-01-15
+Mobile App Launch,INIT-002,Planned,2026-03-01
+Data Cleanse,INIT-003,Done,2026-02-01` },
+        { title: 'Deploy help — discover commands (photo: vscode-deploy-help.jpg)', src: `
+sf project deploy --help
+sf project deploy preview --target-org acme-dev
+sf project deploy validate --source-dir force-app --target-org acme-dev --test-level RunLocalTests --wait 30
+sf project deploy start --source-dir force-app --target-org acme-dev --test-level RunLocalTests --wait 30
+sf project deploy report --job-id 0Af...
+sf project deploy quick --job-id 0Af... --target-org acme-dev` }
+      ],
+      pitfall: 'Deploying everything with --ignore-conflicts, Deploy on Save to a shared org, or marking Status = Done with no Start Date and then blaming the trigger. The trigger is doing exactly what the service told it to do.',
+      quiz: [
+        ['What does sf project deploy preview tell you?', ['That tests passed in production', 'Which files will deploy, conflicts and ignored files — without deploying', 'Your org limits', 'Which records exist'], 1, 'Preview is the bill check before validate/deploy.'],
+        ['A Salesforce File attached to a record will travel in package.xml if you list it. True or false?', ['True', 'False — Files/records are data, not metadata'], 1, 'Metadata deploys shape; records and Files are content loaded separately.'],
+        ['Validation fails with “Invalid type: Schema.SOBJECT”. Best first fix?', ['Use --ignore-conflicts', 'Replace the SOBJECT placeholder with the real object/API name and re-validate', 'Delete the trigger', 'Deploy to production anyway'], 1, 'Generated templates can contain placeholders. Fix code, then validate again.']
+      ],
+      lab: {
+        title: 'Ship Initiative Tracker to your Dev org (portfolio lab)',
+        goal: 'Produce screenshot evidence: preview → validated Job ID → Succeeded deploy → Initiative records visible in the org.',
+        steps: [
+          'Generate <code>initiative-tracker</code>, open it in VS Code, authorize <code>acme-dev</code> and set it as target-org.',
+          'Generate <code>Initiative__c</code> + Start Date / Status / Initiative Code fields + tab. Inspect the object XML in Explorer.',
+          ['Generate InitiativeService + test, replace with the course snippets, then generate InitiativeTrigger.', 'sf apex generate class --name InitiativeService --output-dir force-app/main/default/classes\nsf apex generate trigger --name InitiativeTrigger --sobject Initiative__c --event "before insert,before update" --output-dir force-app/main/default/triggers'],
+          'Generate <code>initiativeCard</code> LWC and replace js/html/meta with the course snippets. Add <code>initiativeHelp</code> static resource + <code>Initiative_User</code> permission set.',
+          ['Preview, then validate with the named test.', 'sf project deploy preview --target-org acme-dev\nsf project deploy validate --source-dir force-app --target-org acme-dev --test-level RunSpecifiedTests --tests InitiativeServiceTest --wait 30'],
+          'Fix any failure from the Component Failures table (Type/Name/Line), re-validate, then deploy or quick deploy. Assign <code>Initiative_User</code>.',
+          'Add initiativeCard to the Initiative Record Page in Lightning App Builder.',
+          ['Create records three ways: UI New, one sf data create record, and CSV bulk upsert. Upload a Salesforce File to one record from its Files related list.', 'sf data upsert bulk --sobject Initiative__c --file data/initiatives.csv --external-id Initiative_Code__c --wait 10 --target-org acme-dev'],
+          ['Verify with SOQL and commit.', 'sf data query --query "SELECT Name, Status__c, Initiative_Code__c FROM Initiative__c ORDER BY Name" --target-org acme-dev']
+        ],
+        verify: 'Org shows Initiatives tab + 3 CSV records (+ your UI/CLI records), trigger defaults Status to Planned, Done without Start Date is blocked, and your screenshots show Preview/Validated/Succeeded.',
+        challenge: 'Add End_Date__c + a service rule “End Date cannot be before Start Date”, a failing-then-passing test, and redeploy only the object field + ApexClass + trigger with --metadata.'
+      },
+      recap: {
+        remember: [
+          ['Generate → edit → preview → validate → deploy', 'Same order every time.'],
+          ['Object/Trigger/LWC = metadata', 'Records/Files = data loaded after.'],
+          ['Read the failure table', 'Type, Name, Problem, Line — fix, do not ignore.']
+        ],
+        interview: [
+          'Walk me through deploying a custom object + trigger + LWC to Salesforce with sf CLI.',
+          'Preview vs validate vs deploy — what is the difference?',
+          'How do you load records after metadata is deployed?'
+        ],
+        next: 'Module 4 — test strategy and quality gates (Day 31)'
+      },
+      teach: [
+        'Run this as a live coding demo first (slowly), then learners repeat in pairs — one “driver”, one “preview reader”.',
+        'Stop at the trigger-failure photo and ask the class to diagnose before revealing the fix.',
+        'Require the 4-screenshot evidence set; it becomes interview portfolio material.'
+      ]
     }
   ]
 });

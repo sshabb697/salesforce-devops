@@ -212,7 +212,7 @@ COURSE.class1Style = {
   },
 
   // —— Module 3 CLI ——
-  'Salesforce CLI & DX Projects': {
+  'VS Code Setup, Salesforce CLI & DX Projects': {
     hinglish: 'Setup buttons = TV ke buttons. CLI = universal remote — har org ke liye short commands + automation.',
     recap: {
       remember: [

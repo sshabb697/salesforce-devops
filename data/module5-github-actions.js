@@ -304,7 +304,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
-      # ... install CLI + sgd, authenticate (same as Day 39) ...
+      # ... install CLI + sgd, authenticate (same as Day 40) ...
       - name: Delta since last deploy
         run: |
           ENV_TAG="deployed/\${{ github.ref_name == 'main' && 'production' || 'nonprod' }}"
@@ -327,7 +327,7 @@ jobs:
         title: 'Continuous delivery with a gate',
         goal: 'Merge into main and deploy to acme-prod after an approval.',
         steps: [
-          'Create <code>deploy.yml</code> by combining the auth and install steps from Day 39.',
+          'Create <code>deploy.yml</code> by combining the auth and install steps from Day 40.',
           'Add yourself (or a classmate) as a required reviewer on the <code>production</code> environment.',
           'Merge a small change to develop and watch it auto-deploy.',
           'Merge to main. The run pauses for approval, so approve it and watch the deploy.',

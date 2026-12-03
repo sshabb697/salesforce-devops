@@ -115,7 +115,7 @@ flowchart LR
         verify: 'Direct pushes fail, and PRs show the policy checklist.',
         challenge: 'Create a branch security rule that only allows the release team to create <code>release/*</code> branches.'
       },
-      teach: ['Build validation is added on Day 51 once the pipeline exists.']
+      teach: ['Build validation is added on Day 52 once the pipeline exists.']
     },
     {
       t: 'Your First Azure YAML Pipeline',
@@ -414,7 +414,7 @@ jobs:
         verify: 'The PR shows the required check and blocks completion on failure.',
         challenge: 'Post a PR comment listing the delta components using the ADO REST API with <code>$(System.AccessToken)</code>.'
       },
-      teach: ['Compare it with Day 39 line by line. The concepts are identical and only the syntax differs.']
+      teach: ['Compare it with Day 40 line by line. The concepts are identical and only the syntax differs.']
     },
     {
       t: 'Multi-Stage CD with Environments, Approvals & Checks',

@@ -213,7 +213,7 @@ flowchart LR
         steps: [
           'Ask your AI assistant to generate an Apex test class for ProjectService with bulk and negative tests.',
           'Run Code Analyzer and the tests. Record what the AI got wrong.',
-          'Ask it to convert your GitHub Actions PR validation workflow into Azure Pipelines YAML, then compare the result with your Day 51 version.',
+          'Ask it to convert your GitHub Actions PR validation workflow into Azure Pipelines YAML, then compare the result with your Day 52 version.',
           'Ask it to summarise a failed deploy log from your CI history.',
           'Write team guidelines in <code>docs/ai-usage.md</code>, covering what is allowed, what is forbidden and the review rules.'
         ],
@@ -274,7 +274,7 @@ flowchart TB
       analogy: { icon: '🎤', text: 'A chef\'s final exam is serving the meal to real guests and explaining it in their language. Today you show your pipeline to people who care about results ("we release weekly with fewer bugs"), not just ingredients ("we use sgd").' },
       diagram: `
 flowchart LR
-  D1["📊 Day 4 pain points<br/>+ Day 12 DORA baseline"] --> D60["📈 Day 69 results"]
+  D1["📊 Day 4 pain points<br/>+ Day 12 DORA baseline"] --> D60["📈 Day 70 results"]
   D60 --> DEMO["🎤 5-min demo<br/>story → prod live"]
   DEMO --> CAREER["🚀 Next steps<br/>certs, portfolio, roll-out plan"]`,
       concepts: [

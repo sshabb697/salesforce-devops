@@ -176,7 +176,17 @@
       ${s.items.map((it, i) => `<div class="lab-step ${state.lab['setup-' + i] ? 'checked' : ''}">
         <input type="checkbox" data-k="setup-${i}" ${state.lab['setup-' + i] ? 'checked' : ''}/>
         <div><b>${esc(it[0])}</b><br>${it[1]}${it[2] ? codeBlock({ src: it[2] }) : ''}</div></div>`).join('')}
-      </div>`;
+      </div>
+      ${(s.gallery || []).length ? `<div class="card"><h2>📸 VS Code + Salesforce CLI in pictures</h2>
+        <p>Classroom screenshots: install <code>sf</code> v2, add the Extension Pack, generate a project, authorize an org, then preview → validate → deploy.</p>
+        ${s.gallery.map(img => `
+          <h3>🖼️ ${esc(img.title || 'Screenshot')}</h3>
+          ${img.text ? `<p>${img.text}</p>` : ''}
+          <img class="lesson-img" src="${esc(img.src)}" alt="${esc(img.alt || img.title || 'VS Code screenshot')}" loading="lazy"/>
+          ${img.caption ? `<div class="diagram-caption">${img.caption}</div>` : ''}
+          ${img.credit ? `<div class="img-credit">${img.credit}</div>` : ''}`).join('')}
+        <div class="callout warn">⚠️ Screenshots can show local paths/usernames from the demo machine. Never share your own access tokens, <code>sf org display --verbose</code> output, or <code>server.key</code>.</div>
+      </div>` : ''}`;
     wireChecks(); wireCopy(main); renderNav(0);
   }
 

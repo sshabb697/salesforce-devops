@@ -166,6 +166,16 @@ COURSE.cheatsheet = {
       ]
     },
     {
+      title: 'VS Code + sf CLI deploy run-sheet (worked example)',
+      items: [
+        ['Generate first', 'sf schema generate sobject/field/tab · sf apex generate class/trigger · sf lightning generate component --type lwc. Edit generated files, do not hand-rename them.'],
+        ['Preview → Validate → Deploy', 'sf project deploy preview → validate (tests, no save) → start or quick --job-id. Read Type/Name/Problem/Line on failure.'],
+        ['Metadata vs records', 'Objects/Apex/LWC/static resources deploy. Records + Salesforce Files are data: UI, sf data create record, or sf data upsert bulk by External ID.'],
+        ['Conflicts / typos', 'CustomObject must be spelled exactly. Conflict = retrieve/merge first; --ignore-conflicts only when certain.'],
+        ['Complete the story', 'Tab + permission set + Lightning page, assign permset, open org, verify with SOQL.']
+      ]
+    },
+    {
       title: 'Class 1 memory hooks (Swiggy style)',
       items: [
         ['Food delivery = code delivery', 'Cook (Dev) → pack (package.xml) → pickup (Git/CLI) → QA → UAT → customer home (Prod).'],
@@ -257,13 +267,64 @@ COURSE.setup = {
   items: [
     ['Salesforce Developer Edition org (x2)', 'Sign up at <a href="https://developer.salesforce.com/signup" target="_blank">developer.salesforce.com/signup</a>. One org will act as "Dev", the other as "Prod". Also enable <b>Dev Hub</b> in one of them (Setup → Dev Hub).'],
     ['Git', 'Install from <a href="https://git-scm.com" target="_blank">git-scm.com</a>, then configure your identity.', 'git config --global user.name "Your Name"\ngit config --global user.email "you@example.com"\ngit config --global init.defaultBranch main'],
-    ['Node.js LTS + Salesforce CLI', 'Install Node.js LTS from <a href="https://nodejs.org" target="_blank">nodejs.org</a>, then install the CLI.', 'npm install --global @salesforce/cli\nsf --version\nsf plugins install code-analyzer      # used from Day 31\nsf plugins install sfdx-git-delta     # used from Day 34'],
-    ['VS Code + Salesforce Extension Pack', 'Install VS Code and the "Salesforce Extension Pack (Expanded)" extension.'],
+    ['Node.js LTS + Salesforce CLI (sf v2 only)', 'Install Node.js LTS (20+ recommended) from <a href="https://nodejs.org" target="_blank">nodejs.org</a>, then install Salesforce CLI. In 2026 use <code>sf</code> only — the old <code>sfdx force:*</code> commands are deprecated.', 'node -v && npm -v\nnpm install --global @salesforce/cli\nsf --version              # expect sf/2.x\nsf update stable\nsf plugins install code-analyzer      # used from Day 32\nsf plugins install sfdx-git-delta     # used from Day 35'],
+    ['VS Code + Salesforce Extension Pack', 'Install <b>VS Code 1.90+</b>, open Extensions (<code>Ctrl+Shift+X</code>), search <b>Salesforce Extension Pack</b> and Install. Install <b>JDK 21+</b> (e.g. from adoptium.net), then in Settings search <code>apex</code> and set <code>salesforcedx-vscode-apex.java.home</code> if Apex language support needs it. Restart VS Code. The pack includes Salesforce Core, Apex Replay Debugger and (in current packs) Agentforce tooling — you do not need separate installs for this course.'],
     ['Acme sample project', 'Open the course folder <code>acme-salesforce/</code>. This is the Project Portfolio app used in CLI, GitHub, Azure DevOps and Copado labs. Read its README, then deploy when your orgs are ready.', 'cd acme-salesforce\nsf org login web --alias acme-dev --set-default\nsf project deploy start --source-dir force-app --target-org acme-dev --test-level RunLocalTests --wait 30\nsf org assign permset --name Project_User --target-org acme-dev'],
     ['GitHub account', 'Free account at <a href="https://github.com" target="_blank">github.com</a>. GitHub Actions minutes are free for public repos. Later, push <code>acme-salesforce</code> as its own repo (or keep it inside this course repo while learning).'],
     ['Azure DevOps organization', 'Free at <a href="https://dev.azure.com" target="_blank">dev.azure.com</a>. Request the free parallel job grant for private projects (it can take 2–3 business days, so do it early!).'],
     ['OpenSSL', 'Bundled with Git for Windows (Git Bash). Used to create the certificate for JWT authentication.', 'openssl version'],
     ['Copado trial (Module 7)', 'Request a Copado trial or Trailhead Playground with Copado from copado.com (optional; you can follow the demos without it).']
+  ],
+  gallery: [
+    {
+      title: '1) Salesforce DX mindset',
+      text: 'Git repo is the source of truth — not the org. That is why VS Code + <code>sf</code> comes before click-only deploys.',
+      src: 'assets/images/vscode-foundations-dx.jpg',
+      alt: 'Salesforce DX foundations: old org-driven way vs source-driven DX',
+      caption: 'Old way: Change Sets · Org is truth · manual. DX way: sf project deploy · Git is truth · automated.'
+    },
+    {
+      title: '2) Use sf v2 only (not sfdx)',
+      text: 'Old command on the left, current command on the right. Learn the right column.',
+      src: 'assets/images/vscode-cli-v2-migration.jpg',
+      alt: 'Deprecated sfdx commands mapped to current sf v2 commands',
+      caption: 'sfdx force:source:deploy → sf project deploy start · force:auth:web:login → sf org login web'
+    },
+    {
+      title: '3) Install Node + Salesforce CLI',
+      text: 'Run these in a terminal, then prove it worked with <code>sf --version</code>.',
+      src: 'assets/images/vscode-install-cli.jpg',
+      alt: 'Install Everything commands for Node and Salesforce CLI',
+      caption: 'npm install --global @salesforce/cli · sf --version · sf update stable'
+    },
+    {
+      title: '4) Salesforce Extension Pack in VS Code',
+      text: 'Extensions panel (<code>Ctrl+Shift+X</code>) → search <b>Salesforce Extension Pack</b> → Install. Then JDK 21+ and restart.',
+      src: 'assets/images/vscode-extension-pack.jpg',
+      alt: 'VS Code Setup for Salesforce: Extension Pack table',
+      caption: 'Salesforce Core = Apex IntelliSense, SOQL, Org Auth, Deploy/Retrieve.'
+    },
+    {
+      title: '5) Project structure you should recognise',
+      text: 'All deployable metadata lives under <code>force-app/main/default/</code>: classes, lwc, objects, flows, triggers.',
+      src: 'assets/images/vscode-project-structure.jpg',
+      alt: 'DX project structure with force-app main default folders',
+      caption: 'sf project generate --name MyProject creates this shape.'
+    },
+    {
+      title: '6) Explore the created project in VS Code',
+      text: 'Open the project folder (not a single file). Explorer shows <code>config/</code>, <code>sfdx-project.json</code>, <code>.forceignore</code> and your source folders.',
+      src: 'assets/images/vscode-explore-project.jpg',
+      alt: 'VS Code Explorer showing a DX project and project-scratch-def.json',
+      caption: 'config/project-scratch-def.json is the scratch-org recipe.'
+    },
+    {
+      title: '7) Authorize an org from VS Code',
+      text: 'Command Palette → <b>SFDX: Authorize an Org</b>, or terminal <code>sf org login web --alias acme-dev --set-default</code>. Bottom bar should show your default org alias.',
+      src: 'assets/images/vscode-authorize-org.jpg',
+      alt: 'VS Code with DX project Explorer and successful org authorization output',
+      caption: 'OUTPUT panel proves login succeeded. Pick easy aliases: acme-dev, acme-prod.'
+    }
   ]
 };
 
