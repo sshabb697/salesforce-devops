@@ -87,8 +87,8 @@ More detail: [docs/TOOLING.md](docs/TOOLING.md) · [docs/BRANCHING.md](docs/BRAN
 
 ## Suggested first change (interactive warm-up)
 
-1. Branch: `feature/PROJ-1-add-priority`
-2. Add picklist field `Priority__c` (Low / Medium / High) on `Project__c`
+1. Branch: `feature/PROJ-1-add-sponsor`
+2. Add text field `Sponsor__c` on `Project__c`
 3. Add it to `Project_User` permission set + layout
 4. Deploy to `acme-dev`, open a PR, run CI smoke check
 

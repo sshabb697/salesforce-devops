@@ -32,6 +32,8 @@
     });
   });
 
+  const core = days.filter(d => !d.optional); // optional days do not affect progress
+
   const $ = (s, el = document) => el.querySelector(s);
   const main = $('#main');
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -65,7 +67,7 @@
       const el = b.parentElement; el.classList.toggle('open');
       state.open[el.dataset.mod] = el.classList.contains('open'); save();
     });
-    const pct = Math.round(days.filter(d => state.done[d.key]).length / days.length * 100);
+    const pct = Math.round(core.filter(d => state.done[d.key]).length / core.length * 100);
     $('#progressPct').textContent = pct + '%';
     $('#progressFill').style.width = pct + '%';
     applySearch();
@@ -104,7 +106,7 @@
   function home() {
     const totalLabs = days.filter(d => d.lab).length;
     const totalQ = days.reduce((a, d) => a + (d.quiz || []).length, 0);
-    const next = days.find(d => !state.done[d.key]) || days[0];
+    const next = core.find(d => !state.done[d.key]) || days[0];
     main.innerHTML = `
       <section class="hero">
         <div class="eyebrow" style="color:#cfe6ff">For professionals with ~5 years of Salesforce experience</div>
@@ -136,6 +138,7 @@
           <div class="concept"><h4>❓ Quick quiz</h4><p>Instant feedback with explanations.</p></div>
           <div class="concept"><h4>🧪 Lab</h4><p>Step-by-step practice with a checklist, a way to verify it and a stretch challenge.</p></div>
         </div>
+        <div class="callout info">🛠️ <b>New here? Start small:</b> build one tiny app with six tools. <a href="#build"><b>Build It 6 Ways →</b></a></div>
         <div class="callout ok">📦 <b>Shared sample app:</b> <code>acme-salesforce/</code> is a ready DX project (Project__c, Apex, LWC, Flow, CI starters).
           Use one app across CLI → GitHub → Azure DevOps → Copado.
           <a href="#project"><b>See the visual guide →</b></a> (what it is + how to create it in Salesforce with pictures).</div>
@@ -293,6 +296,56 @@
     renderDiagrams();
   }
 
+  // ---------- Build It 6 Ways ----------
+  const buildSteps = COURSE.buildIt.steps;
+  const buildDays = s => (s.days || []).map(id => days.find(d => d.id === id)).filter(Boolean);
+  const buildWhen = s => s.when || buildDays(s).map(d => `<a href="#day-${d.n}">Day ${d.n}</a>`).join(', ');
+  const buildDone = s => s.tasks.filter((_, i) => state.lab[`build-${s.id}-${i}`]).length;
+
+  function buildBox(d) {
+    const i = buildSteps.findIndex(s => s.ready && s.days.includes(d.id));
+    if (i < 0) return '';
+    const s = buildSteps[i];
+    return `<div class="card"><h2>🛠️ Today on our project: ${esc(s.tool)}</h2>
+      <p>You will add: <b>${esc(s.adds)}</b>. ${esc(s.learn)}.</p>
+      <a class="btn" href="#build-${s.id}">Open Step ${i + 1}</a></div>`;
+  }
+
+  function buildHome() {
+    const b = COURSE.buildIt;
+    main.innerHTML = `<h1>🛠️ ${esc(b.title)}</h1>
+      <div class="card"><p>${b.intro}</p>
+        <div style="overflow-x:auto"><table class="gloss"><thead><tr><th>Step</th><th>Tool</th><th>You add</th><th>You learn</th><th>When</th><th>Start</th></tr></thead>
+        <tbody>${b.steps.map((s, i) => `<tr><td>${i + 1}</td><td>${s.icon} ${esc(s.tool)}</td><td>${esc(s.adds)}</td><td>${esc(s.learn)}</td><td>${buildWhen(s)}</td>
+          <td>${s.ready ? `<a class="btn" href="#build-${s.id}">Open</a><br><small>${buildDone(s)}/${s.tasks.length} done</small>` : 'Coming next'}</td></tr>`).join('')}</tbody></table></div>
+      </div>
+      <div class="card"><h2>How every step works</h2><ol><li><b>Build</b> one small change.</li><li><b>Save</b> it in Git (from Step 2).</li><li><b>Check</b> it before you send it.</li><li><b>Deploy</b> it: send it to Dev, then Prod.</li><li><b>See</b> it in Prod.</li><li><b>Compare</b> it with the last tool.</li></ol></div>
+      <div class="callout info">This small app is called <b>Student Project</b>. It is separate from the bigger <a href="#project">Acme app</a>, so the two cannot overwrite each other.</div>`;
+    renderNav(0);
+  }
+
+  function buildStep(id) {
+    const i = buildSteps.findIndex(s => s.id === id && s.ready);
+    if (i < 0) return buildHome();
+    const s = buildSteps[i], prev = buildSteps[i - 1], next = buildSteps[i + 1];
+    main.innerHTML = `<div class="eyebrow">Build It 6 Ways · Step ${i + 1} of ${buildSteps.length} · ${buildWhen(s)}</div>
+      <h1>${s.icon} ${esc(s.tool)}</h1>
+      <span class="pill">⏱️ ${s.time}</span><span class="pill">Adds: ${esc(s.adds)}</span>
+      <div class="card"><h2>🎯 Goal</h2><p>${s.goal}</p><b>Before you start</b><ul>${s.before.map(x => `<li>${x}</li>`).join('')}</ul></div>
+      <div class="card lab"><h2>👣 Do this</h2>${s.tasks.map(([t, text, code], k) => {
+        const key = `build-${s.id}-${k}`;
+        return `<div class="lab-step ${state.lab[key] ? 'checked' : ''}"><input type="checkbox" data-k="${key}" aria-label="Done: ${esc(t)}" ${state.lab[key] ? 'checked' : ''}/>
+          <div style="min-width:0;flex:1"><b>${k + 1}. ${esc(t)}</b>${text ? `<br>${text}` : ''}${code ? codeBlock({ src: code }) : ''}</div></div>`;
+      }).join('')}
+      <div class="callout ok">✅ <b>You should see:</b> ${s.see}</div></div>
+      <div class="card"><h2>🔧 If something goes wrong</h2><ul>${s.errors.map(([e, f]) => `<li><b>${esc(e)}:</b> ${f}</li>`).join('')}</ul></div>
+      <div class="callout info">💬 <b>Compare:</b> ${s.compare}</div>
+      <div class="nav-row">${prev ? `<a class="btn secondary" href="#build-${prev.id}">← Step ${i}</a>` : '<span></span>'}
+        <a class="btn secondary" href="#build">All steps</a>
+        ${next && next.ready ? `<a class="btn secondary" href="#build-${next.id}">Step ${i + 2} →</a>` : '<span></span>'}</div>`;
+    wireChecks(); wireCopy(main); renderNav(0);
+  }
+
   function wireChecks() {
     main.querySelectorAll('input[data-k]').forEach(cb => cb.onchange = () => {
       state.lab[cb.dataset.k] = cb.checked; save();
@@ -325,10 +378,14 @@
       <h1>${esc(d.t)}</h1>
       <div style="margin-bottom:16px">
         <span class="pill">⏱️ ${d.mins || 90} min</span><span class="pill">🎚️ ${d.level || 'Intermediate'}</span>
+        ${d.optional ? '<span class="pill">Optional</span>' : ''}
         ${(d.tags || []).map(t => `<span class="pill">#${esc(t)}</span>`).join('')}
       </div>
+      ${d.optional ? '<div class="callout info">This day is optional. You can skip it and go to the next day.</div>' : ''}
 
       <div class="card"><h2>🎯 Learning objectives</h2><ul>${d.obj.map(o => `<li>${o}</li>`).join('')}</ul></div>
+
+      ${buildBox(d)}
 
       <div class="card analogy"><div class="big">${d.analogy.icon}</div>
         <div><div class="eyebrow">💡 Explain it simply (for non-technical learners)</div>
@@ -452,6 +509,8 @@
     if (h.startsWith('day-')) lesson(parseInt(h.slice(4), 10));
     else if (h === 'glossary') glossary();
     else if (h === 'setup') setup();
+    else if (h === 'build') buildHome();
+    else if (h.startsWith('build-')) buildStep(h.slice(6));
     else if (h === 'project') projectGuide();
     else if (h === 'cheatsheet') cheatsheet();
     else if (h === 'resources') resources();

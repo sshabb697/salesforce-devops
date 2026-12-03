@@ -258,13 +258,13 @@ git tag -f deployed/prod HEAD && git push -f origin deployed/prod` }],
         goal: 'Use sgd to deploy a small change and a deletion.',
         steps: [
           'Tag your current main as <code>deployed/prod</code> (assume it matches acme-prod).',
-          'On a branch, modify ProjectService, add a new field <code>Priority__c</code>, and delete <code>BadExample.cls</code> along with its meta file.',
+          'On a branch, modify ProjectService, add a new field <code>Sponsor__c</code>, and delete <code>BadExample.cls</code> along with its meta file.',
           'Commit, then run sgd with <code>--from deployed/prod --to HEAD</code>.',
           'Inspect both manifests: are all 3 changes represented?',
           'Validate against acme-prod with RunLocalTests, then deploy.',
           'Move the <code>deployed/prod</code> tag to HEAD.'
         ],
-        verify: 'acme-prod has Priority__c, the updated class and no BadExample class.',
+        verify: 'acme-prod has Sponsor__c, the updated class and no BadExample class.',
         challenge: 'Write a script that chooses RunSpecifiedTests by finding test classes for the changed Apex classes (naming convention <code>&lt;Class&gt;Test</code>).'
       },
       teach: ['This is the most valuable technical skill for large-org learners. Spend time on the "choosing --from" discussion.']

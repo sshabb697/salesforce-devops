@@ -583,6 +583,7 @@ echo "Validation status: $STATUS"
     },
     {
       id: 'worked-example-create-deploy-initiative-tracker',
+      optional: true,
       t: 'Worked Example: Create & Deploy Initiative Tracker (Object → Trigger → LWC → Records)',
       mins: 150, level: 'Intermediate', tags: ['worked-example', 'initiative', 'custom-object', 'trigger', 'lwc', 'static-resource', 'records', 'deploy', 'vscode'],
       obj: [

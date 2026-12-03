@@ -627,7 +627,7 @@ flowchart LR
       diagramTitle: 'Picture — One change, four kinds of work',
       diagram: `
 flowchart LR
-  STORY["🎫 User story<br/>Add Priority on Project"] --> ADM["🖱️ Admin<br/>Field + layout + perm set"]
+  STORY["🎫 User story<br/>Add Sponsor on Project"] --> ADM["🖱️ Admin<br/>Field + layout + perm set"]
   STORY --> DEV["💻 Developer<br/>Apex / LWC / tests"]
   ADM --> PR["🔀 Pull Request<br/>in Git"]
   DEV --> PR
@@ -659,7 +659,7 @@ flowchart LR
       ],
       lab: {
         title: 'RACI for one Acme change',
-        goal: 'Practice teamwork on a tiny change: add Priority__c (Low/Medium/High) to Project__c.',
+        goal: 'Practice teamwork on a tiny change: add Sponsor__c (text) to Project__c.',
         steps: [
           'Write the user story in one sentence from a business view.',
           'Fill a RACI table for: create field, update permission set, add to layout, write/adjust Apex test if needed, open PR, deploy to UAT, accept UAT.',
