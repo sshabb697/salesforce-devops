@@ -95,4 +95,4 @@ Hands-on sample: [`acme-salesforce/`](acme-salesforce/) · Visual project guide 
 
 ## Editing content
 
-All lesson content lives in `data/*.js`, one file per module. Each day is a plain object (`t`, `obj`, `analogy` with optional `hinglish`, `diagram`, `concepts`, `code`, `quiz`, `lab`, optional `recap`, `teach`). Class 1 Roman Hindi + recap overlays for every day live in `data/class1-style.js` (merged at runtime; day-local values win). Diagrams use [Mermaid](https://mermaid.js.org). Inside code template literals, write GitHub/Azure expressions as `\${{ ... }}`.
+All lesson content lives in `data/*.js`, one file per module. Each day is a plain object (`id`, `t`, `obj`, `analogy` with optional `hinglish`, `diagram`, `concepts`, `code`, `quiz`, `lab`, optional `recap`, `teach`). Class 1 Roman Hindi + recap overlays for every day live in `data/class1-style.js` (merged at runtime; day-local values win). Give every new day a unique `id` and never change it later: student progress is saved under it. Diagrams use [Mermaid](https://mermaid.js.org). Inside code template literals, write GitHub/Azure expressions as `\${{ ... }}`.

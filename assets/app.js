@@ -1,8 +1,17 @@
 (function () {
   const COURSE = window.COURSE;
-  const STORE_KEY = 'sfdo-course-v1';
+  const OLD_STORE_KEY = 'sfdo-course-v1'; // progress by day number; kept as a backup
+  const STORE_KEY = 'sfdo-course-v2'; // progress by permanent lesson ID
+  const readStore = key => { try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; } };
+  // Old keys look like d12 (done, quiz, notes) or d12-3 (lab step 3); setup-0 keys stay as they are.
+  function migrate(old) {
+    if (!old) return {};
+    const rename = obj => Object.fromEntries(Object.entries(obj || {}).map(([k, v]) => [
+      k.replace(/^d(\d+)(?=-|$)/, (all, n) => window.LEGACY_DAY_IDS[n - 1] || all), v]));
+    return Object.assign({}, old, { done: rename(old.done), quiz: rename(old.quiz), lab: rename(old.lab), notes: rename(old.notes) });
+  }
   const state = Object.assign({ done: {}, quiz: {}, lab: {}, notes: {}, trainer: false, theme: 'light', open: {} },
-    JSON.parse(localStorage.getItem(STORE_KEY) || '{}'));
+    readStore(STORE_KEY) || migrate(readStore(OLD_STORE_KEY)));
   const save = () => localStorage.setItem(STORE_KEY, JSON.stringify(state));
 
   const days = [];
@@ -12,7 +21,7 @@
     m.days.forEach(d => {
       d.module = m;
       d.n = days.length + 1;
-      d.key = 'd' + d.n;
+      d.key = d.id; // permanent: never change a lesson's id
       // Class 1 overlays: Roman Hindi + recap on every day (day-local values win)
       const overlay = class1[d.t];
       if (overlay) {
@@ -56,7 +65,7 @@
       const el = b.parentElement; el.classList.toggle('open');
       state.open[el.dataset.mod] = el.classList.contains('open'); save();
     });
-    const pct = Math.round(Object.keys(state.done).filter(k => state.done[k]).length / days.length * 100);
+    const pct = Math.round(days.filter(d => state.done[d.key]).length / days.length * 100);
     $('#progressPct').textContent = pct + '%';
     $('#progressFill').style.width = pct + '%';
     applySearch();
@@ -103,7 +112,7 @@
         <p>Start with what Salesforce is (even if you are non-IT), then go from change sets to fully automated, governed release pipelines.
         Every day across <b>all 8 modules</b> has a plain-English analogy, Roman Hindi helper, Class-1-style recap/interview Qs, visuals, a quiz and a lab. You will build real pipelines with <b>Salesforce CLI</b>, <b>GitHub Actions</b>,
         <b>Azure DevOps</b>, <b>Copado</b> and <b>DevOps Center</b>.</p>
-        <a class="btn" href="#day-${next.n}">${state.done.d1 ? '▶ Continue: Day ' + next.n : '▶ Start Day 1'}</a>
+        <a class="btn" href="#day-${next.n}">${state.done[days[0].key] ? '▶ Continue: Day ' + next.n : '▶ Start Day 1'}</a>
         <a class="btn" style="margin-left:8px" href="#setup">🧰 Setup checklist</a>
         <div class="callout info" style="margin-top:16px;background:rgba(255,255,255,.12);border-left-color:#fff;color:#fff">
           📤 <b>Students:</b> bookmark this page — no install needed. Progress stays in your browser.

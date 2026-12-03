@@ -5,6 +5,7 @@ COURSE.modules.push({
   summary: 'Projects, authentication, retrieve/deploy, manifests, destructive changes, scratch orgs, JWT, data and tests from the command line.',
   days: [
     {
+      id: 'vs-code-setup-salesforce-cli-dx',
       t: 'VS Code Setup, Salesforce CLI & DX Projects',
       mins: 120, level: 'Beginner', tags: ['vscode', 'sf-cli', 'sfdx-project', 'auth', 'setup'],
       obj: [
@@ -182,6 +183,7 @@ sf project deploy start --source-dir force-app --target-org acme-dev --test-leve
       ]
     },
     {
+      id: 'retrieving-metadata-components-manifests-source-tracking',
       t: 'Retrieving Metadata: Components, Manifests & Source Tracking',
       mins: 90, level: 'Intermediate', tags: ['retrieve', 'package.xml', 'source-tracking'],
       obj: ['Retrieve specific components, folders or manifests', 'Generate a package.xml from an org', 'Understand source tracking'],
@@ -261,6 +263,7 @@ sf project retrieve start            # retrieve tracked changes` }],
       ]
     },
     {
+      id: 'deploying-test-levels-validation-quick-deploy',
       t: 'Deploying: Test Levels, Validation & Quick Deploy',
       mins: 120, level: 'Intermediate', tags: ['deploy', 'validate', 'quick-deploy', 'test-level'],
       obj: ['Deploy with the correct test level', 'Validate (check-only) and quick deploy', 'Read deploy reports and errors'],
@@ -325,6 +328,7 @@ private class ProjectServiceTest {
       teach: ['Show the Deployment Status page side by side with CLI output.', 'Explain why quick deploy matters for release nights: it saves the 1–3 hours that tests can take in big orgs.']
     },
     {
+      id: 'manifest-deployments-destructive-changes',
       t: 'Manifest Deployments & Destructive Changes',
       mins: 90, level: 'Intermediate', tags: ['destructive-changes', 'package.xml', 'delete'],
       obj: ['Delete metadata with destructiveChanges (pre and post)', 'Build release manifests', 'Compare a CLI deploy against the Day 11 change set'],
@@ -369,6 +373,7 @@ sf project deploy start --manifest manifest/package.xml \\
       teach: ['Write the Day 11 vs Day 25 times on the board. The comparison is a strong motivator.']
     },
     {
+      id: 'scratch-orgs-dev-hub',
       t: 'Scratch Orgs & Dev Hub',
       mins: 120, level: 'Intermediate', tags: ['scratch-org', 'dev-hub', 'source-tracking'],
       obj: ['Create scratch orgs from a definition file', 'Use source tracking to push and pull changes', 'Script a one-command developer setup'],
@@ -427,6 +432,7 @@ sf org open --target-org "$ALIAS"` }
       teach: ['Show <code>sf org list --all</code> to inspect scratch org limits.']
     },
     {
+      id: 'jwt-authentication-for-automation',
       t: 'JWT Authentication for Automation',
       mins: 120, level: 'Advanced', tags: ['jwt', 'connected-app', 'security', 'ci'],
       obj: ['Create a certificate and private key', 'Configure a Connected App or External Client App for the JWT bearer flow', 'Log in headlessly, as a pipeline will'],
@@ -485,6 +491,7 @@ sf org login jwt --client-id <CONSUMER_KEY> --jwt-key-file server.key \\
       teach: ['This is the number one CI blocker. Allow extra time and troubleshoot "user hasn\'t approved this consumer" together.', 'Common errors: wrong login URL, the app not yet propagated (wait 2–10 minutes), or the user not pre-authorised.']
     },
     {
+      id: 'data-management-with-the-cli',
       t: 'Data Management with the CLI',
       mins: 90, level: 'Intermediate', tags: ['data', 'bulk', 'seed', 'soql'],
       obj: ['Query and export data with SOQL', 'Seed scratch orgs with related records using data tree', 'Bulk upsert with external IDs'],
@@ -526,6 +533,7 @@ sf data upsert bulk --sobject Project__c --file data/projects.csv --external-id 
       teach: ['Discuss GDPR: never copy production personal data into lower environments without masking it.']
     },
     {
+      id: 'running-apex-tests-scripting-a-deployment',
       t: 'Running Apex Tests & Scripting a Deployment',
       mins: 120, level: 'Intermediate', tags: ['apex-tests', 'coverage', 'junit', 'scripting'],
       obj: ['Run tests and capture coverage from the CLI', 'Produce JUnit results for CI dashboards', 'Use --json output in scripts'],
@@ -574,6 +582,7 @@ echo "Validation status: $STATUS"
       teach: ['Module 3 assessment: learners deploy a new feature end to end using only the CLI, timed.']
     },
     {
+      id: 'worked-example-create-deploy-initiative-tracker',
       t: 'Worked Example: Create & Deploy Initiative Tracker (Object → Trigger → LWC → Records)',
       mins: 150, level: 'Intermediate', tags: ['worked-example', 'initiative', 'custom-object', 'trigger', 'lwc', 'static-resource', 'records', 'deploy', 'vscode'],
       obj: [
@@ -881,7 +890,7 @@ export default class InitiativeCard extends LightningElement {
         <targetConfig targets="lightning__RecordPage,lightning__AppPage,lightning__HomePage">
             <property name="initiativeName" type="String" default="Initiative" label="Initiative Name"/>
             <property name="status" type="String" default="Planned" label="Status"/>
-            <property name="startDate" type="Date" label="Start Date"/>
+            <property name="startDate" type="String" label="Start Date"/>
         </targetConfig>
     </targetConfigs>
 </LightningComponentBundle>` },

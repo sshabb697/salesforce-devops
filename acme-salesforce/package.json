@@ -4,11 +4,24 @@
   "version": "1.0.0",
   "description": "Acme Project Portfolio — sample Salesforce app for the DevOps Mastery course",
   "scripts": {
-    "lint": "echo \"Add ESLint when you introduce more LWC (Module 4)\"",
-    "test:unit": "echo \"Add LWC Jest in the Quality module\"",
-    "prettier": "echo \"Optional: npx prettier --write '**/*.{cls,cmp,component,css,html,js,json,md,page,trigger,xml,yaml,yml}'\""
+    "lint": "eslint force-app/main/default/lwc",
+    "test:unit": "sfdx-lwc-jest --",
+    "prettier": "prettier --write \"force-app/**/*.{cls,trigger,js,html,css}\"",
+    "prettier:verify": "prettier --check \"force-app/**/*.{cls,trigger,js,html,css}\""
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@lwc/eslint-plugin-lwc": "^3.5.0",
+    "@prettier/plugin-xml": "^3.4.2",
+    "@salesforce/eslint-config-lwc": "^4.1.2",
+    "@salesforce/eslint-plugin-lightning": "^2.0.0",
+    "@salesforce/sfdx-lwc-jest": "^7.9.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-jest": "^29.17.2",
+    "prettier": "^3.10.2",
+    "prettier-plugin-apex": "^2.4.0"
   }
 }

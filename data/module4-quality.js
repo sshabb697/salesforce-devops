@@ -5,6 +5,7 @@ COURSE.modules.push({
   summary: 'Test strategy, Code Analyzer, LWC Jest, pre-commit hooks, sfdx-git-delta and unlocked packages.',
   days: [
     {
+      id: 'test-strategy-the-pyramid-mocks-meaningful',
       t: 'Test Strategy: The Pyramid, Mocks & Meaningful Coverage',
       mins: 90, level: 'Advanced', tags: ['testing', 'mocks', 'coverage'],
       obj: ['Apply the test pyramid to Salesforce', 'Mock callouts and dependencies', 'Write assertions that prove behaviour'],
@@ -60,6 +61,7 @@ private class WeatherServiceTest {
       teach: ['Code review exercise: show a test with 100% coverage and zero asserts. Ask the class what is wrong with it.']
     },
     {
+      id: 'static-code-analysis-with-salesforce-code',
       t: 'Static Code Analysis with Salesforce Code Analyzer',
       mins: 90, level: 'Intermediate', tags: ['code-analyzer', 'pmd', 'eslint', 'security'],
       obj: ['Install and run Code Analyzer', 'Interpret severities and rules', 'Configure a quality gate threshold'],
@@ -113,13 +115,14 @@ sf code-analyzer run --workspace force-app --rule-selector Recommended \\
       teach: ['Show a real SARIF upload on a GitHub PR, because it impresses stakeholders.']
     },
     {
+      id: 'lwc-quality-jest-tests-eslint-prettier',
       t: 'LWC Quality: Jest Tests, ESLint & Prettier',
       mins: 90, level: 'Intermediate', tags: ['lwc', 'jest', 'prettier', 'eslint'],
       obj: ['Write a Jest unit test for an LWC', 'Lint and format consistently', 'Run JS checks locally and in CI'],
       analogy: { icon: '🎨', text: 'Prettier is a style guide that auto-formats, like a newspaper editor making every article use the same font. ESLint is the fact-checker that flags errors. Jest is a rehearsal for each component: you check that it shows the right thing before it goes on stage.' },
       diagram: `
 flowchart LR
-  LWC["⚡ projectCard LWC"] --> J["🃏 Jest<br/>@salesforce/sfdx-lwc-jest"]
+  LWC["⚡ projectHealthCard LWC"] --> J["🃏 Jest<br/>@salesforce/sfdx-lwc-jest"]
   LWC --> E["🧹 ESLint<br/>@salesforce/eslint-config-lwc"]
   LWC --> P["✨ Prettier<br/>+ prettier-plugin-apex"]
   J & E & P --> OK["✅ npm test / lint / prettier:verify"]`,
@@ -127,21 +130,23 @@ flowchart LR
         ['sfdx-lwc-jest', 'Runs LWC tests in Node with mocked Salesforce modules (wire adapters, Apex imports).'],
         ['Wire mocks', 'Use <code>createApexTestWireAdapter</code> or <code>jest.mock</code> for Apex methods.'],
         ['Prettier for Apex & XML', '<code>prettier-plugin-apex</code> and <code>@prettier/plugin-xml</code> keep diffs clean.'],
-        ['Project template', 'The standard DX template already ships package.json scripts: <code>lint</code>, <code>test:unit</code>, <code>prettier</code>.']
+        ['Project template', '<code>acme-salesforce/package.json</code> has working scripts: <code>lint</code>, <code>test:unit</code>, <code>prettier</code> and <code>prettier:verify</code>.']
       ],
-      code: [{ title: 'force-app/main/default/lwc/projectCard/__tests__/projectCard.test.js', src: `
+      code: [{ title: 'force-app/main/default/lwc/projectHealthCard/__tests__/projectHealthCard.test.js', src: `
 import { createElement } from 'lwc';
-import ProjectCard from 'c/projectCard';
+import ProjectHealthCard from 'c/projectHealthCard';
 
-describe('c-project-card', () => {
+describe('c-project-health-card', () => {
   afterEach(() => { while (document.body.firstChild) document.body.removeChild(document.body.firstChild); });
 
-  it('shows the project name', async () => {
-    const el = createElement('c-project-card', { is: ProjectCard });
-    el.name = 'Website Revamp';
+  it('shows the project name, health and status', async () => {
+    const el = createElement('c-project-health-card', { is: ProjectHealthCard });
+    el.projectName = 'Website Refresh';
+    el.health = 'Red';
+    el.status = 'Open';
     document.body.appendChild(el);
     await Promise.resolve();
-    expect(el.shadowRoot.querySelector('h2').textContent).toBe('Website Revamp');
+    expect(el.shadowRoot.querySelector('p').textContent).toBe('Website Refresh is Red (Open)');
   });
 });` }],
       quiz: [
@@ -149,14 +154,14 @@ describe('c-project-card', () => {
         ['Which folder is excluded from deploys by .forceignore?', ['lwc', '__tests__', 'classes', 'objects'], 1, 'Test files must not be deployed.']
       ],
       lab: {
-        title: 'Test the projectCard component',
-        goal: 'Build a small LWC with tests, lint and formatting.',
+        title: 'Test the projectHealthCard component',
+        goal: 'Run and extend the tests, lint and formatting checks for the sample LWC.',
         steps: [
-          ['Generate the component.', 'sf lightning generate component --type lwc --name projectCard --output-dir force-app/main/default/lwc'],
-          'Add an <code>@api name</code> property and render it in an &lt;h2&gt;.',
-          ['Install dependencies and add the test above.', 'npm install\nnpm install --save-dev @salesforce/sfdx-lwc-jest prettier prettier-plugin-apex @prettier/plugin-xml'],
+          ['Open the sample app and install its tools.', 'cd acme-salesforce\nnpm ci'],
+          'Open the component and its test, and match each check in the test to a line in the HTML.',
+          'Add a test: when <code>health</code> is Red, the badge has the class <code>slds-theme_error</code>.',
           'Run <code>npm run test:unit</code>, <code>npm run lint</code> and <code>npm run prettier:verify</code>.',
-          'Break formatting deliberately and fix it with <code>npm run prettier</code>.'
+          'Break formatting on purpose, watch <code>npm run prettier:verify</code> fail, then fix it with <code>npm run prettier</code>.'
         ],
         verify: 'All three commands pass.',
         challenge: 'Add a wire test that mocks an Apex method returning project records.'
@@ -164,6 +169,7 @@ describe('c-project-card', () => {
       teach: ['Admins in the class: pair them with developers for this lab.']
     },
     {
+      id: 'shift-left-pre-commit-hooks-with',
       t: 'Shift Left: Pre-commit Hooks with Husky & lint-staged',
       mins: 60, level: 'Intermediate', tags: ['husky', 'hooks', 'shift-left'],
       obj: ['Automate checks before every commit', 'Only check changed files for speed', 'Explain "shift left" economics'],
@@ -213,6 +219,7 @@ flowchart LR
       teach: ['Show the cost-of-defect chart and ask learners to estimate the cost of their last production bug.']
     },
     {
+      id: 'delta-deployments-with-sfdx-git-delta',
       t: 'Delta Deployments with sfdx-git-delta',
       mins: 120, level: 'Advanced', tags: ['delta', 'sgd', 'performance'],
       obj: ['Generate a package.xml and destructiveChanges.xml from a Git diff', 'Deploy only what changed', 'Decide when a full deploy is still needed'],
@@ -263,6 +270,7 @@ git tag -f deployed/prod HEAD && git push -f origin deployed/prod` }],
       teach: ['This is the most valuable technical skill for large-org learners. Spend time on the "choosing --from" discussion.']
     },
     {
+      id: 'unlocked-packages-modular-versioned-salesforce',
       t: 'Unlocked Packages: Modular, Versioned Salesforce',
       mins: 120, level: 'Advanced', tags: ['unlocked-packages', '2gp', 'modular'],
       obj: ['Create an unlocked package and versions', 'Install, upgrade and promote versions', 'Plan package dependencies and modular architecture'],

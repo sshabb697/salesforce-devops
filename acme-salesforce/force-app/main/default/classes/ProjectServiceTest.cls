@@ -34,11 +34,7 @@ private class ProjectServiceTest {
 
     @IsTest
     static void trigger_insertsValidProject() {
-        Project__c project = new Project__c(
-            Name = 'Website Refresh',
-            Budget__c = 25000,
-            Project_Code__c = 'WEB-001'
-        );
+        Project__c project = new Project__c(Name = 'Website Refresh', Budget__c = 25000, Project_Code__c = 'WEB-001');
         insert project;
         project = [
             SELECT Status__c, Health__c

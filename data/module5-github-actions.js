@@ -5,6 +5,7 @@ COURSE.modules.push({
   summary: 'Workflows, secrets, JWT, PR validation, environments with approvals, quick deploy, reusable workflows, scratch-org CI and releases.',
   days: [
     {
+      id: 'github-actions-fundamentals',
       t: 'GitHub Actions Fundamentals',
       mins: 90, level: 'Beginner', tags: ['github-actions', 'yaml', 'workflow'],
       obj: ['Understand workflows, events, jobs, steps and runners', 'Write and trigger your first workflow', 'Read workflow logs'],
@@ -59,6 +60,7 @@ jobs:
       teach: ['YAML indentation errors are the number one beginner problem. Recommend the VS Code YAML and GitHub Actions extensions.']
     },
     {
+      id: 'ci-without-an-org-install-sf',
       t: 'CI Without an Org: Install sf CLI, Cache, Lint, Scan & Jest',
       mins: 90, level: 'Intermediate', tags: ['github-actions', 'cache', 'code-analyzer', 'jest'],
       obj: ['Install the Salesforce CLI in a runner', 'Cache dependencies for speed', 'Run static analysis and Jest on every PR'],
@@ -131,6 +133,7 @@ jobs:
       teach: ['Show the run timings before and after caching.']
     },
     {
+      id: 'secrets-jwt-authentication-in-github-actions',
       t: 'Secrets & JWT Authentication in GitHub Actions',
       mins: 90, level: 'Advanced', tags: ['secrets', 'jwt', 'environments', 'security'],
       obj: ['Store certificates and IDs as secrets', 'Authenticate to Salesforce from a workflow', 'Scope secrets per environment'],
@@ -184,6 +187,7 @@ flowchart LR
       teach: ['Security moment: show how a leaked key in a public repo is found by bots within minutes.']
     },
     {
+      id: 'pr-validation-pipeline-with-delta-test',
       t: 'PR Validation Pipeline with Delta & Test Results',
       mins: 120, level: 'Advanced', tags: ['pr-validation', 'delta', 'junit', 'github-actions'],
       obj: ['Validate only changed metadata against the target org on each PR', 'Publish Apex test results to the PR', 'Comment the deploy summary on the PR'],
@@ -202,7 +206,7 @@ sequenceDiagram
       concepts: [
         ['fetch-depth: 0', 'sgd needs the full history to compute diffs. The default shallow clone breaks it.'],
         ['Base reference', 'For PRs, diff against <code>origin/\${{ github.base_ref }}</code>.'],
-        ['Empty delta', 'If package.xml has no types (e.g., a docs-only PR), skip the validation step.'],
+        ['Empty delta', 'Skip validation only when both <code>package.xml</code> and <code>destructiveChanges.xml</code> have no types. A delete-only PR has an empty package.xml but still needs checking.'],
         ['Test reporting', 'Publish the JUnit XML with a test-reporter action so failures show on the PR.']
       ],
       code: [{ title: '.github/workflows/pr-validate.yml', src: `
@@ -241,7 +245,10 @@ jobs:
         run: |
           mkdir -p changed
           sf sgd source delta --from "origin/\${{ github.base_ref }}" --to HEAD --output-dir changed
-          if grep -q "<types>" changed/package/package.xml; then echo "has=true" >> $GITHUB_OUTPUT; fi
+          # Check both files: a PR that only deletes things has an empty package.xml
+          if grep -q "<types>" changed/package/package.xml changed/destructiveChanges/destructiveChanges.xml; then
+            echo "has=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Validate
         if: steps.delta.outputs.has == 'true'
         run: |
@@ -273,6 +280,7 @@ jobs:
       teach: ['This is the core pipeline of the course. Make sure every learner gets it green before moving on.']
     },
     {
+      id: 'deploy-on-merge-environments-approval-gates',
       t: 'Deploy on Merge: Environments & Approval Gates',
       mins: 90, level: 'Advanced', tags: ['cd', 'environments', 'approvals'],
       obj: ['Deploy automatically when PRs merge', 'Require manual approval for production', 'Use deployment history for audits'],
@@ -288,7 +296,7 @@ flowchart LR
         ['Protection rules', 'Environments can require reviewers, a wait timer, and restrict which branches can deploy to them.'],
         ['Deployment history', 'GitHub records who approved what and when, which is useful for SOX and ISO audits.'],
         ['Branch → environment mapping', 'Use a single workflow with <code>on: push</code> and choose the environment from the branch name.'],
-        ['Track the last deployed commit', 'After a successful deploy, move a tag (<code>deployed/uat</code>) so the next delta starts from it.']
+        ['Track the last deployed commit', 'After a successful deploy, move that org\'s own tag (<code>deployed/qa</code>, <code>deployed/uat</code> or <code>deployed/production</code>) so its next delta starts from it.']
       ],
       code: [{ title: '.github/workflows/deploy.yml (core)', src: `
 name: Deploy
@@ -301,13 +309,15 @@ jobs:
     runs-on: ubuntu-latest
     environment: \${{ github.ref_name == 'main' && 'production' || (startsWith(github.ref_name, 'release/') && 'uat' || 'qa') }}
     permissions: { contents: write }
+    env:
+      # One tag per org. A shared tag would make UAT skip changes already sent to QA.
+      ENV_TAG: deployed/\${{ github.ref_name == 'main' && 'production' || (startsWith(github.ref_name, 'release/') && 'uat' || 'qa') }}
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
       # ... install CLI + sgd, authenticate (same as Day 40) ...
       - name: Delta since last deploy
         run: |
-          ENV_TAG="deployed/\${{ github.ref_name == 'main' && 'production' || 'nonprod' }}"
           FROM=$(git rev-parse -q --verify "refs/tags/$ENV_TAG" || git rev-list --max-parents=0 HEAD)
           mkdir -p changed && sf sgd source delta --from "$FROM" --to HEAD --output-dir changed
       - name: Deploy
@@ -317,8 +327,8 @@ jobs:
             --target-org target --test-level RunLocalTests --wait 120
       - name: Move deployed tag
         run: |
-          git tag -f "deployed/\${{ github.ref_name == 'main' && 'production' || 'nonprod' }}"
-          git push -f origin --tags` }],
+          git tag -f "$ENV_TAG"
+          git push -f origin "refs/tags/$ENV_TAG"` }],
       quiz: [
         ['Where are production approvers configured?', ['In the YAML', 'GitHub → Settings → Environments → production → Required reviewers', 'In Salesforce', 'In CODEOWNERS'], 1, 'Protection rules are configured on the environment.'],
         ['Why move a tag after each deploy?', ['Decoration', 'So the next delta starts from what is actually deployed', 'GitHub requires it', 'To trigger the next run'], 1, 'It guarantees accurate deltas.']
@@ -334,11 +344,12 @@ jobs:
           'Check Environments → production for the deployment history.'
         ],
         verify: 'The change is in acme-prod, and the history shows who approved it.',
-        challenge: 'Use separate tags per environment (qa, uat, production) instead of a shared nonprod tag.'
+        challenge: 'Add a <code>concurrency</code> group per environment so two runs never deploy to the same org at once.'
       },
       teach: ['Role-play: one learner is the release manager approving or rejecting with a comment.']
     },
     {
+      id: 'validate-then-quick-deploy-pattern-for',
       t: 'Validate-then-Quick-Deploy Pattern for Release Nights',
       mins: 90, level: 'Advanced', tags: ['quick-deploy', 'release', 'job-outputs'],
       obj: ['Pass the validation Job ID between jobs', 'Quick deploy after approval', 'Handle the 10-day validity window'],
@@ -398,6 +409,7 @@ jobs:
       teach: ['Show real numbers: a 70-minute validation versus a 2-minute quick deploy in a large org.']
     },
     {
+      id: 'reusable-workflows-composite-actions-matrices',
       t: 'Reusable Workflows, Composite Actions & Matrices',
       mins: 90, level: 'Advanced', tags: ['reusable-workflows', 'composite', 'matrix', 'dry'],
       obj: ['Remove duplicated YAML with composite actions', 'Call reusable workflows with inputs and secrets', 'Fan out with a matrix'],
@@ -472,6 +484,7 @@ jobs:
       teach: ['Show the line count before and after the refactor. Learners like seeing the duplication disappear.']
     },
     {
+      id: 'scratch-org-ci-automated-package-versions',
       t: 'Scratch-Org CI & Automated Package Versions',
       mins: 120, level: 'Advanced', tags: ['scratch-org', 'packages', 'ci'],
       obj: ['Spin up an ephemeral scratch org per PR', 'Run the full test suite in isolation', 'Create package versions automatically on merge'],
@@ -524,6 +537,7 @@ flowchart LR
       teach: ['Discuss the trade-off: scratch-org CI is clean but slower and limit-bound. Sandbox validation is closer to production.']
     },
     {
+      id: 'release-automation-tags-changelogs-notifications',
       t: 'Release Automation: Tags, Changelogs & Notifications',
       mins: 75, level: 'Intermediate', tags: ['releases', 'changelog', 'notifications'],
       obj: ['Create GitHub Releases with generated notes', 'Notify Slack or Teams on deploy results', 'Version releases consistently'],
@@ -571,6 +585,7 @@ flowchart LR
       teach: ['Show stakeholders an automated release page. This is a business-facing win.']
     },
     {
+      id: 'github-actions-capstone-end-to-end',
       t: 'GitHub Actions Capstone: End-to-End Pipeline & Troubleshooting',
       mins: 150, level: 'Advanced', tags: ['capstone', 'troubleshooting', 'github-actions'],
       obj: ['Assemble the full pipeline from PR to production', 'Diagnose common failures quickly', 'Document the pipeline for the team'],

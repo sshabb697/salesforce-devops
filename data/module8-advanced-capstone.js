@@ -5,6 +5,7 @@ COURSE.modules.push({
   summary: 'Security & compliance, rollback, hotfixes & drift, monitoring, AI-assisted DevOps, then a capstone build, demo and teaching plan.',
   days: [
     {
+      id: 'devsecops-compliance-least-privilege-audit-segregation',
       t: 'DevSecOps & Compliance: Least Privilege, Audit & Segregation of Duties',
       mins: 90, level: 'Advanced', tags: ['security', 'compliance', 'sox', 'audit'],
       obj: ['Harden integration users and pipeline secrets', 'Implement segregation of duties for SOX and ISO audits', 'Produce audit evidence automatically'],
@@ -51,6 +52,7 @@ COUNT=$(jq '.result.totalSize' manual-changes.json)
       teach: ['Invite someone from InfoSec or Audit as a guest. Learners need to speak their language.']
     },
     {
+      id: 'rollback-recovery-feature-flags',
       t: 'Rollback, Recovery & Feature Flags',
       mins: 90, level: 'Advanced', tags: ['rollback', 'recovery', 'feature-flags', 'backup'],
       obj: ['Choose the right rollback strategy per change type', 'Roll forward with Git revert or roll back to a tag', 'Decouple deploy from release with feature flags'],
@@ -101,6 +103,7 @@ if (Features.isOn('Project_Health_V2')) {
       teach: ['Run drills as a timed game. The fastest correct restore wins.']
     },
     {
+      id: 'hotfixes-release-trains-environment-drift',
       t: 'Hotfixes, Release Trains & Environment Drift',
       mins: 90, level: 'Advanced', tags: ['hotfix', 'release-train', 'drift', 'sync'],
       obj: ['Run a hotfix without derailing the release train', 'Detect drift between Git and orgs', 'Plan sandbox refresh and sync cycles'],
@@ -149,6 +152,7 @@ gitGraph
       teach: ['Simulate the incident with urgency: a Slack "P1!" message and a timer on screen.']
     },
     {
+      id: 'monitoring-observability-after-deployment',
       t: 'Monitoring & Observability After Deployment',
       mins: 75, level: 'Advanced', tags: ['monitoring', 'logging', 'smoke-tests', 'dora'],
       obj: ['Add post-deploy smoke tests', 'Centralise Apex error logging', 'Automate DORA metric collection'],
@@ -186,6 +190,7 @@ flowchart LR
       teach: ['Ask learners to present their before-and-after DORA numbers. It makes the progress visible.']
     },
     {
+      id: 'ai-assisted-devops-deploying-ai-metadata',
       t: 'AI-Assisted DevOps & Deploying AI Metadata',
       mins: 75, level: 'Advanced', tags: ['ai', 'agentforce', 'copilot', 'future'],
       obj: ['Use AI assistants responsibly for Apex, tests and pipeline YAML', 'Add AI-assisted review to PRs', 'Plan DevOps for AI and agent metadata'],
@@ -223,6 +228,7 @@ flowchart LR
       teach: ['Keep this session balanced. Show impressive wins and also the real failures.']
     },
     {
+      id: 'capstone-build-end-to-end-devops',
       t: 'Capstone Build: End-to-End DevOps for "Acme Projects"',
       mins: 240, level: 'Advanced', tags: ['capstone', 'project'],
       obj: ['Apply every module in one realistic project', 'Work as a team with roles', 'Produce a working, documented pipeline in both GitHub Actions and Azure DevOps'],
@@ -268,6 +274,7 @@ flowchart TB
       teach: ['Use 2 sessions if needed. Check in with each team every 45 minutes.', 'Grading rubric: pipeline completeness 40%, quality and tests 20%, documentation 20%, teamwork and demo 20%.']
     },
     {
+      id: 'demo-day-career-path-teaching-others',
       t: 'Demo Day, Career Path & Teaching Others',
       mins: 120, level: 'Advanced', tags: ['demo', 'career', 'interview', 'teaching'],
       obj: ['Demo your pipeline to a mixed technical and business audience', 'Prepare for Salesforce DevOps interviews', 'Plan how to teach and roll out DevOps at your company'],

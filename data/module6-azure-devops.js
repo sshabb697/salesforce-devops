@@ -5,6 +5,7 @@ COURSE.modules.push({
   summary: 'Boards, Repos, branch policies, YAML pipelines, secure files, variable groups, environments, templates, artifacts and quality dashboards.',
   days: [
     {
+      id: 'azure-devops-tour-organizations-projects-services',
       t: 'Azure DevOps Tour: Organizations, Projects & Services',
       mins: 75, level: 'Beginner', tags: ['azure-devops', 'ado', 'overview'],
       obj: ['Navigate Boards, Repos, Pipelines, Test Plans and Artifacts', 'Create an organization and project', 'Import your GitHub repo into Azure Repos'],
@@ -43,6 +44,7 @@ flowchart TB
       teach: ['Many learners\' employers use ADO. Ask who uses it today and pair them with newcomers.']
     },
     {
+      id: 'azure-boards-stories-sprints-traceability',
       t: 'Azure Boards: Stories, Sprints & Traceability',
       mins: 75, level: 'Beginner', tags: ['boards', 'work-items', 'traceability'],
       obj: ['Create epics, features, user stories and tasks', 'Plan a sprint', 'Link commits and PRs to work items with AB#'],
@@ -80,6 +82,7 @@ flowchart LR
       teach: ['Admins and BAs shine in this session, so invite them to lead the backlog writing.']
     },
     {
+      id: 'azure-repos-branch-policies',
       t: 'Azure Repos & Branch Policies',
       mins: 90, level: 'Intermediate', tags: ['azure-repos', 'branch-policies', 'governance'],
       obj: ['Protect branches with policies', 'Require reviewers, linked work items and comment resolution', 'Understand build validation as the PR trigger in Azure Repos'],
@@ -118,6 +121,7 @@ flowchart LR
       teach: ['Build validation is added on Day 52 once the pipeline exists.']
     },
     {
+      id: 'your-first-azure-yaml-pipeline',
       t: 'Your First Azure YAML Pipeline',
       mins: 90, level: 'Beginner', tags: ['azure-pipelines', 'yaml', 'agents', 'hello-world'],
       obj: [
@@ -227,6 +231,7 @@ stages:
       teach: ['Do not skip Hello World — confidence comes from a green echo before Salesforce CLI complexity.']
     },
     {
+      id: 'secure-files-variable-groups-jwt-in',
       t: 'Secure Files, Variable Groups & JWT in Azure Pipelines',
       mins: 90, level: 'Advanced', tags: ['secure-files', 'variable-groups', 'key-vault', 'jwt'],
       obj: ['Store server.key as a Secure File', 'Store IDs in variable groups per environment', 'Optionally link Azure Key Vault'],
@@ -324,6 +329,7 @@ steps:
       teach: ['Show the "Pipeline permissions" tab, because learners often get stuck at the authorisation prompt.']
     },
     {
+      id: 'pr-validation-pipeline-in-ado-delta',
       t: 'PR Validation Pipeline in ADO (Delta + Test Results + Coverage)',
       mins: 120, level: 'Advanced', tags: ['pr-validation', 'build-validation', 'delta', 'coverage'],
       obj: ['Compute the delta against the PR target branch', 'Validate against the target org', 'Publish JUnit and Cobertura results to the Tests and Coverage tabs'],
@@ -378,7 +384,8 @@ jobs:
       git fetch origin "$TARGET"
       mkdir -p changed
       sf sgd source delta --from "origin/$TARGET" --to HEAD --output-dir changed
-      if grep -q "<types>" changed/package/package.xml; then
+      # Check both files: a PR that only deletes things has an empty package.xml
+      if grep -q "<types>" changed/package/package.xml changed/destructiveChanges/destructiveChanges.xml; then
         echo "##vso[task.setvariable variable=hasDelta]true"
       fi
     displayName: Build delta
@@ -417,6 +424,7 @@ jobs:
       teach: ['Compare it with Day 40 line by line. The concepts are identical and only the syntax differs.']
     },
     {
+      id: 'multi-stage-cd-with-environments-approvals',
       t: 'Multi-Stage CD with Environments, Approvals & Checks',
       mins: 120, level: 'Advanced', tags: ['environments', 'approvals', 'deployment-jobs', 'cd'],
       obj: ['Create ADO environments with approvals and checks', 'Write deployment jobs per stage', 'Gate production by branch and approval'],
@@ -516,6 +524,7 @@ steps:
       teach: ['Show how linked work items flow through to the environment view. Business stakeholders love this traceability.']
     },
     {
+      id: 'pipeline-templates-extends-for-governance',
       t: 'Pipeline Templates & Extends for Governance',
       mins: 90, level: 'Advanced', tags: ['templates', 'extends', 'parameters', 'governance'],
       obj: ['Create step, job and stage templates', 'Use typed parameters and conditionals', 'Enforce standards with extends templates in a central repo'],
@@ -601,6 +610,7 @@ stages:
       teach: ['Platform teams love this pattern. Discuss versioning templates with tags.']
     },
     {
+      id: 'quick-deploy-release-pattern-in-ado',
       t: 'Quick Deploy & Release Pattern in ADO (Stage Outputs & Manual Validation)',
       mins: 90, level: 'Advanced', tags: ['quick-deploy', 'output-variables', 'manual-validation'],
       obj: ['Pass the validation Job ID across stages', 'Pause for sign-off with ManualValidation or environment approvals', 'Quick deploy during the change window'],
@@ -675,6 +685,7 @@ stages:
       teach: ['Ask: when would you choose environment approvals over ManualValidation? (Approvals are reusable and auditable per environment.)']
     },
     {
+      id: 'build-once-deploy-many-pipeline-artifacts',
       t: 'Build Once, Deploy Many: Pipeline Artifacts',
       mins: 90, level: 'Advanced', tags: ['artifacts', 'immutability', 'build-once'],
       obj: ['Package the delta once and promote the same artifact', 'Use pipeline artifacts in deployment jobs', 'Understand immutability for audits'],
@@ -734,6 +745,7 @@ flowchart LR
       teach: ['Auditors ask "prove that what went to prod was tested". This pattern is the answer.']
     },
     {
+      id: 'quality-dashboards-sarif-scans-notifications-in',
       t: 'Quality Dashboards, SARIF Scans & Notifications in ADO',
       mins: 75, level: 'Intermediate', tags: ['dashboards', 'sarif', 'notifications', 'ado'],
       obj: ['Surface Code Analyzer results in ADO', 'Build a DevOps dashboard', 'Send Teams notifications on pipeline events'],
@@ -773,6 +785,7 @@ flowchart LR
       teach: ['Get the non-technical feedback step done for real. It tests whether learners can communicate value.']
     },
     {
+      id: 'azure-devops-capstone-github-actions-vs',
       t: 'Azure DevOps Capstone & GitHub Actions vs ADO',
       mins: 150, level: 'Advanced', tags: ['capstone', 'comparison', 'self-hosted', 'ado'],
       obj: ['Deliver a story end to end in ADO', 'Compare GitHub Actions and Azure DevOps objectively', 'Know when to use self-hosted agents'],

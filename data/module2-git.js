@@ -5,6 +5,7 @@ COURSE.modules.push({
   summary: 'Local repo → GitHub remote → PRs → branching → how each Salesforce sandbox maps to a branch. Step-by-step with visuals.',
   days: [
     {
+      id: 'create-a-local-git-repository-step',
       t: 'Create a Local Git Repository (Step by Step)',
       mins: 90, level: 'Beginner', tags: ['git', 'local-repo', 'commit', 'basics'],
       obj: [
@@ -157,6 +158,7 @@ git restore <file>       # discard unstaged edits` }],
       ]
     },
     {
+      id: 'branches-parallel-work-without-breaking-main',
       t: 'Branches: Parallel Work Without Breaking main',
       mins: 90, level: 'Beginner', tags: ['git', 'branch', 'merge'],
       obj: [
@@ -258,6 +260,7 @@ git log --oneline --graph --all` }],
       ]
     },
     {
+      id: 'working-on-github-create-repo-credentials',
       t: 'Working on GitHub: Create Repo, Credentials (HTTPS/SSH), Clone, Push & Pull',
       mins: 120, level: 'Beginner', tags: ['github', 'https', 'ssh', 'clone', 'credentials', 'push', 'pull'],
       obj: [
@@ -551,6 +554,7 @@ git push -u origin main` }
       ]
     },
     {
+      id: 'pull-requests-end-to-end-create',
       t: 'Pull Requests End-to-End (Create, Review, Merge)',
       mins: 100, level: 'Beginner', tags: ['pull-request', 'code-review', 'github'],
       obj: [
@@ -666,6 +670,7 @@ git log --oneline -5` }
       ]
     },
     {
+      id: 'merge-conflicts-in-salesforce-metadata-and',
       t: 'Merge Conflicts in Salesforce Metadata (and how to resolve them)',
       mins: 120, level: 'Intermediate', tags: ['conflicts', 'rebase', 'xml', 'salesforce'],
       obj: [
@@ -752,6 +757,7 @@ git add force-app && git commit -m "feat: add Status__c picklist"`],
       ]
     },
     {
+      id: 'branching-strategy-how-salesforce-sandboxes-link',
       t: 'Branching Strategy & How Salesforce Sandboxes Link to Branches',
       mins: 120, level: 'Advanced', tags: ['branching-strategy', 'sandbox', 'environment-branches', 'salesforce'],
       obj: [
@@ -937,6 +943,7 @@ flowchart LR
       ]
     },
     {
+      id: 'git-hygiene-for-salesforce-ignore-files',
       t: 'Git Hygiene for Salesforce: Ignore Files, Protection & CODEOWNERS',
       mins: 90, level: 'Intermediate', tags: ['forceignore', 'gitignore', 'codeowners', 'branch-protection'],
       obj: [

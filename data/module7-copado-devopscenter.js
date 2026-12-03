@@ -5,6 +5,7 @@ COURSE.modules.push({
   summary: 'Click-based Salesforce DevOps: Copado stories & promotions; Lifecycle Center (formerly DevOps Center) work items & pipelines; choosing the right tool.',
   days: [
     {
+      id: 'copado-architecture-credentials-environments-pipelines',
       t: 'Copado Architecture: Credentials, Environments & Pipelines',
       mins: 90, level: 'Intermediate', tags: ['copado', 'pipeline', 'architecture'],
       obj: ['Explain how Copado works on top of Git and Salesforce', 'Configure credentials, environments and a pipeline', 'Map Copado concepts to what you built in Modules 5–6'],
@@ -46,6 +47,7 @@ flowchart LR
       teach: ['Many enterprise learners use Copado at work. Invite them to share their real pipeline (sanitised).']
     },
     {
+      id: 'copado-user-stories-commits-promotions-back',
       t: 'Copado User Stories, Commits, Promotions & Back-Promotions',
       mins: 120, level: 'Intermediate', tags: ['copado', 'user-story', 'promotion', 'back-promotion'],
       obj: ['Commit metadata to a user story', 'Promote and deploy through environments', 'Back-promote to keep lower environments in sync'],
@@ -84,6 +86,7 @@ flowchart LR
       teach: ['Show the Git history Copado produces, so learners see that no magic is involved. It is the same Git you learned in Module 2.']
     },
     {
+      id: 'copado-quality-gates-automated-testing-data',
       t: 'Copado Quality Gates, Automated Testing & Data Deploy',
       mins: 90, level: 'Advanced', tags: ['copado', 'quality-gates', 'robotic-testing', 'data-deploy'],
       obj: ['Configure quality gates (static analysis, tests, approvals)', 'Understand Copado Robotic Testing and CI integrations', 'Move reference data with Copado Data Deploy'],
@@ -122,6 +125,7 @@ flowchart LR
       teach: ['Ask learners: "Which of these gates did you build yourself in GitHub Actions and ADO?" (All of them.)']
     },
     {
+      id: 'lifecycle-center-devops-center-work-items',
       t: 'Lifecycle Center (DevOps Center): Work Items, Pipelines & Promotion',
       mins: 90, level: 'Intermediate', tags: ['lifecycle-center', 'devops-center', 'work-items', 'admins'],
       obj: [
@@ -166,6 +170,7 @@ flowchart LR
       teach: ['Show the official Help rename note so learners are not confused by mixed branding.', 'Great for mixed classrooms: admins drive, developers observe, then swap.']
     },
     {
+      id: 'choosing-your-toolchain-native-commercial-or',
       t: 'Choosing Your Toolchain: Native, Commercial or Custom',
       mins: 75, level: 'Advanced', tags: ['tool-selection', 'architecture', 'strategy'],
       obj: ['Compare change sets, DevOps Center, Copado and other commercial tools, and custom CI/CD', 'Use a weighted decision matrix', 'Design hybrid toolchains'],

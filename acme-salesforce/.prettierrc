@@ -1,0 +1,11 @@
+{
+  "tabWidth": 4,
+  "singleQuote": true,
+  "trailingComma": "none",
+  "endOfLine": "auto",
+  "plugins": ["prettier-plugin-apex", "@prettier/plugin-xml"],
+  "overrides": [
+    { "files": "**/lwc/**/*.html", "options": { "parser": "lwc" } },
+    { "files": "*.{cls,trigger}", "options": { "printWidth": 120 } }
+  ]
+}

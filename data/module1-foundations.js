@@ -5,6 +5,7 @@ COURSE.modules.push({
   summary: 'Salesforce basics for everyone, Swiggy-style delivery metaphors, DevOps roles, org vs source vs packages, shift-left quality gates, environments, metadata, change sets and DORA metrics — plain English + Roman Hindi where it helps.',
   days: [
     {
+      id: 'what-is-salesforce-for-everyone',
       t: 'What is Salesforce? (for everyone)',
       mins: 75, level: 'Beginner', tags: ['salesforce', 'crm', 'intro', 'non-it'],
       obj: [
@@ -135,6 +136,7 @@ flowchart LR
       ]
     },
     {
+      id: 'salesforce-use-cases-everyday-business-stories',
       t: 'Salesforce Use Cases — Everyday Business Stories',
       mins: 90, level: 'Beginner', tags: ['use-cases', 'sales', 'service', 'marketing', 'non-it'],
       obj: [
@@ -252,6 +254,7 @@ flowchart LR
       ]
     },
     {
+      id: 'basic-concepts-you-need-before-salesforce',
       t: 'Basic Concepts You Need Before Salesforce DevOps',
       mins: 90, level: 'Beginner', tags: ['concepts', 'metadata', 'objects', 'org', 'non-it'],
       obj: [
@@ -386,6 +389,7 @@ flowchart LR
       ]
     },
     {
+      id: 'welcome-what-devops-really-means-for',
       t: 'Welcome: What DevOps Really Means for Salesforce',
       mins: 75, level: 'Beginner', tags: ['devops', 'culture', 'intro'],
       obj: [
@@ -484,6 +488,7 @@ flowchart LR
       ]
     },
     {
+      id: 'devops-food-delivery-swiggy-metaphor',
       t: 'DevOps = Food Delivery (Swiggy Metaphor)',
       mins: 90, level: 'Beginner', tags: ['swiggy', 'analogy', 'package.xml', 'environments', 'class1', 'non-it'],
       obj: [
@@ -606,6 +611,7 @@ flowchart LR
       ]
     },
     {
+      id: 'who-does-what-roles-in-a',
       t: 'Who Does What? Roles in a Salesforce DevOps Team',
       mins: 75, level: 'Beginner', tags: ['roles', 'collaboration', 'raci', 'non-it'],
       obj: [
@@ -670,6 +676,7 @@ flowchart LR
       ]
     },
     {
+      id: 'three-ways-of-working-your-devops',
       t: 'Three Ways of Working + Your DevOps Tool Map',
       mins: 90, level: 'Beginner', tags: ['source-driven', 'packages', 'tools', 'learning-path'],
       obj: [
@@ -766,6 +773,7 @@ flowchart TB
       ]
     },
     {
+      id: 'shift-left-catch-problems-early-quality',
       t: 'Shift Left: Catch Problems Early (Quality Gates Made Easy)',
       mins: 75, level: 'Beginner', tags: ['shift-left', 'quality-gates', 'safety'],
       obj: [
@@ -848,6 +856,7 @@ flowchart TB
       ]
     },
     {
+      id: 'salesforce-environments-sandbox-strategy',
       t: 'Salesforce Environments & Sandbox Strategy',
       mins: 90, level: 'Beginner', tags: ['sandbox', 'environments', 'scratch-org'],
       obj: [
@@ -940,6 +949,7 @@ global class PrepareSandbox implements SandboxPostCopy {
       ]
     },
     {
+      id: 'metadata-deep-dive-what-actually-gets',
       t: 'Metadata Deep Dive: What Actually Gets Deployed',
       mins: 90, level: 'Intermediate', tags: ['metadata', 'source-format', 'mdapi'],
       obj: [
@@ -1021,6 +1031,7 @@ force-app/main/default/
       ]
     },
     {
+      id: 'change-sets-their-limits-the-case',
       t: 'Change Sets, Their Limits & the Case for Source-Driven Development',
       mins: 75, level: 'Beginner', tags: ['change-sets', 'org-based', 'source-driven'],
       obj: [
@@ -1072,6 +1083,7 @@ flowchart LR
       ]
     },
     {
+      id: 'measuring-devops-alm-release-management-dora',
       t: 'Measuring DevOps: ALM, Release Management & DORA Metrics',
       mins: 90, level: 'Intermediate', tags: ['dora', 'alm', 'metrics', 'release'],
       obj: [
@@ -1121,6 +1133,7 @@ flowchart TB
       ]
     },
     {
+      id: 'safe-deploy-golden-rules-from-salesforce',
       t: 'Safe Deploy Golden Rules (from Salesforce Docs)',
       mins: 75, level: 'Beginner', tags: ['deploy', 'dependencies', 'best-practices', 'lifecycle-center'],
       obj: [
@@ -1185,6 +1198,7 @@ flowchart LR
       ]
     },
     {
+      id: 'apex-flow-basics-every-devops-learner',
       t: 'Apex & Flow Basics Every DevOps Learner Needs',
       mins: 90, level: 'Beginner', tags: ['apex', 'flow', 'automation', 'non-it'],
       obj: [
