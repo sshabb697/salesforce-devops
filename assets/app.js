@@ -320,6 +320,9 @@
           <td>${s.ready ? `<a class="btn" href="#build-${s.id}">Open</a><br><small>${buildDone(s)}/${s.tasks.length} done</small>` : 'Coming next'}</td></tr>`).join('')}</tbody></table></div>
       </div>
       <div class="card"><h2>How every step works</h2><ol><li><b>Build</b> one small change.</li><li><b>Save</b> it in Git (from Step 2).</li><li><b>Check</b> it before you send it.</li><li><b>Deploy</b> it: send it to Dev, then Prod.</li><li><b>See</b> it in Prod.</li><li><b>Compare</b> it with the last tool.</li></ol></div>
+      <div class="card"><h2>⚖️ Compare the six tools</h2><p>Fill this in from memory first, then check. It shows how you used each tool in these steps.</p>
+        <details><summary><b>Show the answers</b></summary><div style="overflow-x:auto"><table class="gloss"><thead><tr><th>Tool</th><th>Who saves to Git?</th><th>Who checks?</th><th>Who deploys?</th><th>Good for</th></tr></thead>
+        <tbody>${b.compare.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details></div>
       <div class="callout info">This small app is called <b>Student Project</b>. It is separate from the bigger <a href="#project">Acme app</a>, so the two cannot overwrite each other.</div>`;
     renderNav(0);
   }

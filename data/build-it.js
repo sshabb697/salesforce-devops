@@ -119,6 +119,14 @@ jobs:
         run: sf project deploy start --source-dir force-app --target-org acme-prod --wait 30`;
 
   COURSE.buildIt = {
+    compare: [
+      ['Salesforce portal', 'Nobody', 'You, by looking', 'You, again in each org', 'Learning and quick tries'],
+      ['VS Code', 'You', 'Dry run', 'You, with a click or command', 'Building and editing files'],
+      ['Salesforce CLI', 'You', 'Dry run', 'You, with a command', 'Fast, repeatable work'],
+      ['GitHub Actions', 'You', 'GitHub, on a pull request', 'GitHub, after merge', 'Teams that use GitHub'],
+      ['Azure DevOps', 'You', 'Azure, and it must pass', 'Azure, after merge', 'Teams that use Azure'],
+      ['Copado', 'Copado', 'Copado, when you ask', 'Copado, when you promote', 'Teams that prefer clicks']
+    ],
     title: 'Build It 6 Ways',
     intro: 'Build one small app and move it from <b>Dev</b> (where you build) to <b>Prod</b> (where people use it). Each tool adds one new field, so you can see exactly what it did.',
     steps: [
@@ -281,7 +289,43 @@ jobs:
         ],
         compare: 'GitHub and Azure ran the same Salesforce commands. Which steps looked the same? In Step 4 you could merge before the check passed. What stopped you this time?'
       },
-      { id: 'copado', icon: '🧭', tool: 'Copado', adds: 'Priority', learn: 'Same job, using clicks', ready: false, when: 'Day 60' }
+      {
+        id: 'copado', icon: '🧭', tool: 'Copado', adds: 'Priority', learn: 'Same job, using clicks',
+        days: ['copado-user-stories-commits-promotions-back'], ready: true, time: '75 min',
+        goal: 'Add Priority with clicks. Copado saves it in Git and sends it to Prod.',
+        before: [
+          'Step 5 is done, so GitHub has your newest files.',
+          'You have Copado and know its main parts (Day 59).',
+          '<b>No Copado?</b> Watch your teacher’s demo. Then add Priority with the Step 3 commands.'
+        ],
+        tasks: [
+          ['Check the GitHub robot is off', 'On GitHub: <b>Actions → Salesforce</b>. It should say the workflow is disabled. Copado will save to GitHub, and only Copado should deploy.'],
+          ['Make a dev branch', 'Copado uses one branch for each org: <code>dev</code> for Dev and <code>main</code> for Prod.', 'git switch main\ngit pull origin main\ngit switch -c dev\ngit push -u origin dev\ngit switch main'],
+          ['Connect Dev and Prod', 'In Copado, create a <b>Credential</b> and an <b>Environment</b> for each org. Name the environments <b>Student Dev</b> and <b>Student Prod</b>. Log in to the right org each time.'],
+          ['Connect GitHub', 'In Copado, create a <b>Git Repository</b> for <code>student-project</code>. Follow the screen to let Copado read and write to it.'],
+          ['Make the pipeline', 'Create a <b>Pipeline</b> called <b>Student Pipeline</b> that uses this repository. Set its main branch to <code>main</code>. Connect <b>Student Dev</b> (branch <code>dev</code>) to <b>Student Prod</b> (branch <code>main</code>).'],
+          ['Make the project', 'Create a Copado <b>Project</b> called <b>Student Project</b> and choose Student Pipeline.'],
+          ['Write the user story', 'Create a <b>User Story</b>. Title: <b>Add Priority to Student Project</b>. Choose your project and the Student Dev credential.'],
+          ['Build Priority in Dev', 'In Dev: <b>Object Manager → Student Project → Fields & Relationships → New → Picklist</b>. Label: <b>Priority</b>. Values: Low, Medium and High. Check that Field Name is <code>Priority</code>. Click <b>Next → Next → Save</b>.'],
+          ['Let people use it', 'In Dev: <b>Permission Sets → Student Project User → Object Settings → Student Projects → Edit</b>. Tick <b>Edit Access</b> for Priority. Save.'],
+          ['Try it in Dev', 'Open Website Refresh and set Priority to <b>High</b>.'],
+          ['Commit with Copado', 'Open your story and choose <b>Commit Changes</b>. Refresh the list if needed. Pick only these three: the <code>Student_Project__c.Priority__c</code> field, the <b>Student Project Layout</b> and the <b>Student_Project_User</b> permission set. Write a message and commit.'],
+          ['See it in Git', 'On GitHub, open <b>Branches</b>. Find the new branch for your story and look at the changed files.'],
+          ['Check it', 'In Copado, validate the story against Student Prod. This checks it but changes nothing. Wait for success.'],
+          ['Send it to Prod', 'Mark the story <b>Ready to Promote</b>, then choose <b>Promote and Deploy</b>. Wait for success.'],
+          ['Update your computer', 'Look for Priority in the list of changes.', 'git pull origin main\ngit log --oneline -5']
+        ],
+        see: 'Priority is on Website Refresh in Prod, and GitHub main has the change.',
+        errors: [
+          ['A button has a different name', 'Copado screens change between versions. Look for the same action, or ask your teacher.'],
+          ['Priority is not in the commit list', 'Refresh the list. Check that the story uses the Student Dev credential.'],
+          ['Copado cannot open the repository', 'Check that Copado has permission to read and write to <code>student-project</code>.'],
+          ['Copado cannot find a branch', 'Check the pipeline uses <code>dev</code> and <code>main</code>, spelled exactly like that.'],
+          ['The deploy says a field is missing', 'Dev has something Prod does not. Check that Steps 1 to 5 reached Prod.'],
+          ['Merge conflict', 'Two changes touched the same lines. Read both, keep the lines you need, and try again.']
+        ],
+        compare: 'You used no commands to deploy. What did Copado do for you? Find the branch, the check and the deploy that you did yourself in Step 3.'
+      }
     ]
   };
 })();
