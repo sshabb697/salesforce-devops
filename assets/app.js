@@ -138,6 +138,7 @@
           <div class="concept"><h4>❓ Quick quiz</h4><p>Instant feedback with explanations.</p></div>
           <div class="concept"><h4>🧪 Lab</h4><p>Step-by-step practice with a checklist, a way to verify it and a stretch challenge.</p></div>
         </div>
+        <div class="callout ok">🎓 <b>New: classes with slides and step-by-step labs.</b> Classes 1–3 are ready. <a href="#classes"><b>Open the classes →</b></a></div>
         <div class="callout info">🛠️ <b>New here? Start small:</b> build one tiny app with six tools. <a href="#build"><b>Build It 6 Ways →</b></a></div>
         <div class="callout ok">📦 <b>Shared sample app:</b> <code>acme-salesforce/</code> is a ready DX project (Project__c, Apex, LWC, Flow, CI starters).
           Use one app across CLI → GitHub → Azure DevOps → Copado.
@@ -349,6 +350,147 @@
     wireChecks(); wireCopy(main); renderNav(0);
   }
 
+  // ---------- Classes: slides + step-by-step labs ----------
+  const classes = COURSE.classes || [];
+  let deckState = null; // { cls, i } while a slide deck is on screen
+
+  const lang = s => (s.en || s.hi) ? `<div class="s-lang">${s.en ? `<div class="en"><small>ENGLISH</small>${s.en}</div>` : ''}${s.hi ? `<div class="hi"><small>ROMAN HINDI</small>${s.hi}</div>` : ''}</div>` : '';
+  const note = s => s.note ? `<div class="s-note">💡 ${s.note}</div>` : '';
+  const head = s => `<h2>${s.title}</h2>${s.sub ? `<p class="s-sub">${s.sub}</p>` : ''}`;
+  const term = lines => `<div class="s-term">${lines.split('\n').map(l =>
+    l.startsWith('$ ') ? `<span class="p">$</span> ${esc(l.slice(2))}` : l.startsWith('#') ? `<span class="c">${esc(l)}</span>` : `<span class="o">${esc(l)}</span>`).join('\n')}</div>`;
+  const cardsHTML = (cards, cols) => `<div class="s-cards" style="--cols:${cols || Math.min(cards.length, 4)}">${cards.map(([ic, h, t]) =>
+    `<div class="s-card">${ic ? `<span class="s-ic">${ic}</span>` : ''}<b>${h}</b>${t ? `<span>${t}</span>` : ''}</div>`).join('')}</div>`;
+
+  function slideHTML(s, i, total) {
+    const num = `<div class="s-num">${i + 1} / ${total}</div>`;
+    switch (s.type) {
+      case 'title':
+      case 'section':
+        return `<div class="slide s-${s.type}">${s.kicker ? `<div class="s-kicker">${s.kicker}</div>` : ''}<h2>${s.title}</h2>
+          ${s.sub ? `<p class="s-sub">${s.sub}</p>` : ''}${s.tags ? `<div class="s-tags">${s.tags.map(t => `<span>${t}</span>`).join('')}</div>` : ''}${num}</div>`;
+      case 'cards':
+        return `<div class="slide">${head(s)}<div class="s-body">${cardsHTML(s.cards, s.cols)}${lang(s)}${note(s)}</div>${num}</div>`;
+      case 'flow':
+        return `<div class="slide">${head(s)}<div class="s-body"><div class="s-flow" style="--cols:${s.cols || s.steps.length}">${s.steps.map(([h, t]) =>
+          `<div><b>${h}</b>${t ? `<span>${t}</span>` : ''}</div>`).join('')}</div>${lang(s)}${note(s)}</div>${num}</div>`;
+      case 'compare':
+        return `<div class="slide">${head(s)}<div class="s-body"><div class="s-cols">${[s.left, s.right].map(c =>
+          `<div class="s-col ${c.kind || ''}"><h3>${c.head}</h3><ul>${c.items.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>${lang(s)}${note(s)}</div>${num}</div>`;
+      case 'table':
+        return `<div class="slide">${head(s)}<div class="s-body"><table><thead><tr>${s.head.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+          <tbody>${s.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>${lang(s)}${note(s)}</div>${num}</div>`;
+      case 'term':
+        return `<div class="slide">${head(s)}<div class="s-body">${s.side ? `<div class="s-split"><div>${term(s.lines)}</div><div>${cardsHTML(s.side, 1)}</div></div>` : term(s.lines)}${lang(s)}${note(s)}</div>${num}</div>`;
+      case 'image':
+        return `<div class="slide">${head(s)}<div class="s-body">${s.side ? `<div class="s-split"><div><img class="s-img" src="${esc(s.src)}" alt="${esc(s.alt || '')}"/></div><div>${cardsHTML(s.side, 1)}</div></div>`
+          : `<img class="s-img" src="${esc(s.src)}" alt="${esc(s.alt || '')}"/>`}${lang(s)}${note(s)}</div>${num}</div>`;
+      case 'recap':
+        return `<div class="slide">${head(s)}<div class="s-body">${cardsHTML(s.items, 2)}
+          ${s.homework ? `<div class="s-hw"><b>📝 Homework / interview questions</b><ol>${s.homework.map(h => `<li>${h}</li>`).join('')}</ol></div>` : ''}${note(s)}</div>${num}</div>`;
+      default:
+        return `<div class="slide">${head(s)}${num}</div>`;
+    }
+  }
+
+  const classDone = c => !!state.done['class-' + c.id];
+  const labKey = (c, i) => `c${c.id}-${i}`;
+
+  function classesHome() {
+    deckState = null;
+    const ready = classes.filter(c => c.slides);
+    main.innerHTML = `<h1>🎓 Classes</h1>
+      <div class="card"><p>Each class has <b>slides</b> for teaching (about 1 hour) and a <b>step-by-step lab</b> for practice (about 1 hour).
+        Present the slides with the arrow keys, or press <b>F</b> for full screen.</p>
+        <div class="callout info">${ready.length} of ${classes.length} classes are ready. The others will be added in batches. Until then, use the matching lessons in the side menu.</div></div>
+      ${[...new Set(classes.map(c => c.part))].map(p => `<div class="card class-list"><h2>${esc(p)}</h2>${classes.filter(c => c.part === p).map(c => `
+        <div class="class-row ${c.slides ? 'ready' : ''} ${classDone(c) ? 'done' : ''}"><span class="n">${classDone(c) ? '✓' : c.id}</span>
+          <div><b>${c.slides ? `<a href="#class-${c.id}">Class ${c.id}: ${esc(c.title)}</a>` : `Class ${c.id}: ${esc(c.title)}`}</b><br><small>${esc(c.topics)}</small></div>
+          ${c.slides ? `<a class="btn secondary" href="#class-${c.id}-lab">Lab</a>` : '<small>Coming soon</small>'}</div>`).join('')}</div>`).join('')}`;
+    renderNav(0);
+  }
+
+  function classView(id, tab) {
+    const c = classes.find(x => String(x.id) === id && x.slides);
+    if (!c) return classesHome();
+    const idx = classes.indexOf(c), prev = classes[idx - 1], next = classes[idx + 1];
+    main.innerHTML = `<div class="eyebrow"><a href="#classes">Classes</a> · ${esc(c.part)} · about ${c.mins || 120} min</div>
+      <h1>Class ${c.id}: ${esc(c.title)}</h1>
+      <div class="class-tabs"><a href="#class-${c.id}" class="${tab === 'lab' ? '' : 'on'}">📽️ Slides (${c.slides.length})</a>
+        <a href="#class-${c.id}-lab" class="${tab === 'lab' ? 'on' : ''}">🧪 Lab (${c.lab.steps.length} steps)</a></div>
+      <div id="classBody"></div>
+      <div class="nav-row">${prev && prev.slides ? `<a class="btn secondary" href="#class-${prev.id}">← Class ${prev.id}</a>` : '<span></span>'}
+        <button class="btn ${classDone(c) ? 'done' : ''}" id="classDoneBtn">${classDone(c) ? '✅ Class complete' : 'Mark class complete'}</button>
+        ${next && next.slides ? `<a class="btn secondary" href="#class-${next.id}">Class ${next.id} →</a>` : '<span></span>'}</div>`;
+    $('#classDoneBtn').onclick = () => { state.done['class-' + c.id] = !classDone(c); save(); classView(id, tab); };
+    if (tab === 'lab') { deckState = null; renderLab(c); }
+    else { deckState = { c, i: /^\d+$/.test(tab || '') ? Math.min(Math.max(+tab - 1, 0), c.slides.length - 1) : 0 }; renderDeck(); }
+    renderNav(0);
+  }
+
+  function renderDeck() {
+    const { c, i } = deckState, s = c.slides[i], body = $('#classBody');
+    if (!body) return;
+    body.innerHTML = `<div class="deck" id="deck"><div class="slide-frame">${slideHTML(s, i, c.slides.length)}</div>
+      <div class="deck-bar"><button class="btn secondary" id="sPrev" ${i ? '' : 'disabled'}>← Back</button>
+        <div class="dots">${c.slides.map((_, k) => `<button class="${k === i ? 'on' : ''}" data-k="${k}" aria-label="Slide ${k + 1}"></button>`).join('')}</div>
+        <button class="btn secondary" id="sFull">⛶ Full screen</button>
+        <button class="btn" id="sNext">${i < c.slides.length - 1 ? 'Next →' : 'Start the lab →'}</button></div></div>
+      ${s.notes ? `<div class="card trainer trainer-only slide-notes"><h2>👩‍🏫 Trainer notes</h2><ul>${s.notes.map(n => `<li>${n}</li>`).join('')}</ul></div>` : ''}`;
+    $('#sPrev').onclick = () => goSlide(-1);
+    $('#sNext').onclick = () => i < c.slides.length - 1 ? goSlide(1) : (location.hash = `class-${c.id}-lab`);
+    $('#sFull').onclick = () => document.fullscreenElement ? document.exitFullscreen() : $('#deck').requestFullscreen && $('#deck').requestFullscreen();
+    body.querySelectorAll('.dots button').forEach(b => b.onclick = () => { deckState.i = +b.dataset.k; renderDeck(); });
+  }
+
+  function goSlide(d) {
+    if (!deckState) return;
+    const n = deckState.i + d;
+    if (n < 0 || n >= deckState.c.slides.length) return;
+    const full = !!document.fullscreenElement;
+    deckState.i = n;
+    if (full) { // keep full screen: only swap the slide inside the deck
+      const { c, i } = deckState;
+      $('#deck .slide-frame').innerHTML = slideHTML(c.slides[i], i, c.slides.length);
+      $('#deck').querySelectorAll('.dots button').forEach((b, k) => b.classList.toggle('on', k === i));
+      $('#sPrev').disabled = !i;
+    } else renderDeck();
+  }
+
+  document.addEventListener('keydown', e => {
+    if (!deckState || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); goSlide(1); }
+    if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); goSlide(-1); }
+    if (e.key === 'f' || e.key === 'F') $('#sFull') && $('#sFull').click();
+  });
+
+  function renderLab(c) {
+    const L = c.lab, body = $('#classBody');
+    const count = () => L.steps.filter((_, i) => state.lab[labKey(c, i)]).length;
+    body.innerHTML = `<div class="card"><h2>🎯 ${esc(L.title)}</h2><p>${L.goal}</p>
+        <p><b>⏱️ About ${L.time || 60} minutes.</b> Do one step at a time. Tick it when you see the result described in the green box.</p>
+        <b>Before you start</b><ul>${L.before.map(b => `<li>${b}</li>`).join('')}</ul></div>
+      <div class="lab-progress"><b id="labDone">${count()} / ${L.steps.length}</b><div class="progress-bar"><div id="labFill" style="height:100%;background:linear-gradient(90deg,var(--ok),var(--brand-2));width:${count() / L.steps.length * 100}%"></div></div></div>
+      ${L.steps.map((s, i) => `<div class="lab-card ${state.lab[labKey(c, i)] ? 'done' : ''}" data-i="${i}">
+        <div class="lab-head"><span class="n">${i + 1}</span><h3>${s.t}</h3>
+          <label><input type="checkbox" ${state.lab[labKey(c, i)] ? 'checked' : ''}/> Done</label></div>
+        ${s.do ? `<p>${s.do}</p>` : ''}${s.cmd ? codeBlock({ src: s.cmd }) : ''}
+        ${s.img ? `<img class="lesson-img" src="${esc(s.img)}" alt="${esc(s.t)}" loading="lazy"/>` : ''}
+        ${s.see ? `<div class="see">✅ <b>You should see:</b> ${s.see}</div>` : ''}
+        ${s.fix ? `<details><summary>🔧 Not working?</summary><ul>${s.fix.map(([p, f]) => `<li><b>${p}:</b> ${f}</li>`).join('')}</ul></details>` : ''}
+      </div>`).join('')}
+      <div class="card callout ok">🏁 <b>Finished?</b> ${L.finish}</div>
+      ${L.challenge ? `<div class="callout info">🏆 <b>Extra challenge:</b> ${L.challenge}</div>` : ''}`;
+    body.querySelectorAll('.lab-card input').forEach(cb => cb.onchange = () => {
+      const card = cb.closest('.lab-card'), i = +card.dataset.i;
+      state.lab[labKey(c, i)] = cb.checked; save();
+      card.classList.toggle('done', cb.checked);
+      $('#labDone').textContent = `${count()} / ${L.steps.length}`;
+      $('#labFill').style.width = count() / L.steps.length * 100 + '%';
+    });
+    wireCopy(body);
+  }
+
   // ---------- Generate with the CLI ----------
   const guideLink = ([label, href]) => {
     const d = href.startsWith('day:') && days.find(x => x.id === href.slice(4));
@@ -541,7 +683,10 @@
     const h = location.hash.slice(1);
     $('#sidebar').classList.remove('open');
     window.scrollTo(0, 0);
+    deckState = null;
     if (h.startsWith('day-')) lesson(parseInt(h.slice(4), 10));
+    else if (h === 'classes') classesHome();
+    else if (h.startsWith('class-')) { const [, id, tab] = h.match(/^class-(\d+)(?:-(lab|\d+))?$/) || []; classView(id, tab); }
     else if (h === 'glossary') glossary();
     else if (h === 'setup') setup();
     else if (h === 'generate') cliGuide();
