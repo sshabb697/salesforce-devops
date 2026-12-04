@@ -86,7 +86,7 @@ COURSE.classes = [
         ['Create', 'Developer builds Invoice__c in Dev sandbox'], ['Commit', 'Retrieve with CLI, commit to Git, raise a pull request'], ['QA', 'Deployed to QA, testers check'], ['UAT', 'Business users check'], ['Prod', 'Pipeline deploys safely']],
         note: 'Naya dish banaya (object) → pack kiya (Git) → 2 checkpoints (QA, UAT) → customer ke ghar (Production). Har change ka record Git me hai.' },
       { type: 'cards', title: '13. Course roadmap — 30 classes', cols: 4, cards: [
-        ['🏗️', 'Foundations', 'Classes 1–6: Salesforce, Git, GitHub, metadata, Change Sets, Workbench, ANT'], ['⌨️', 'Salesforce CLI', 'Classes 7–12: generate, deploy, tests, branches, scratch orgs, JWT'],
+        ['🏗️', 'Foundations', 'Classes 1–8: Salesforce, Git, GitHub, VS Code & CLI, metadata, Change Sets, Workbench, ANT'], ['⌨️', 'Salesforce CLI', 'Classes 9–12: safe deploys & tests, branches, scratch orgs, JWT'],
         ['🛡️', 'Quality', 'Classes 13–14: code checks, delta deploys, packages'], ['🐙', 'GitHub Actions', 'Classes 15–18: pipelines'],
         ['🔷', 'Azure DevOps', 'Classes 19–22: boards, repos, pipelines'], ['🧭', 'Copado & Flosum', 'Classes 23–26: click-based DevOps'],
         ['🚑', 'Real projects', 'Classes 27–28: releases, hotfix, rollback, security'], ['🎓', 'Capstone', 'Classes 29–30: build, demo, interview prep']],
@@ -257,7 +257,7 @@ COURSE.classes = [
       { type: 'recap', title: 'Recap & homework', items: [
         ['💻', 'Project with manifest', 'force-app + package.xml ready'], ['🔁', 'add → commit → push → pull', 'Daily Git cycle'], ['🔀', 'Branch, merge, cherry-pick, revert', 'Team me safe kaam'], ['🔍', 'Pull request = review gate', 'Approve ke baad merge']],
         homework: ['Create a new GitHub repository.', 'Create a Salesforce project and push it.', 'Make one change, commit and push it.', 'Bonus: raise and merge one pull request.'] },
-      { type: 'title', kicker: 'Great job today!', title: 'Questions?', sub: 'Git me doubt normal hai — poochte raho.', tags: ['Next class → Salesforce metadata & package.xml in depth'] }
+      { type: 'title', kicker: 'Great job today!', title: 'Questions?', sub: 'Git me doubt normal hai — poochte raho.', tags: ['Next class → VS Code setup & Salesforce CLI commands'] }
     ],
     lab: {
       title: 'From Salesforce org to a merged pull request', time: 75,
@@ -287,13 +287,343 @@ COURSE.classes = [
     }
   },
 
-  // ===================== CLASSES 4–30 (coming in batches) =====================
-  { id: 4, part: 'Part A · Foundations', title: 'Metadata & package.xml in Depth', topics: 'Metadata types, source vs metadata format, writing package.xml, what can and cannot be deployed' },
-  { id: 5, part: 'Part A · Foundations', title: 'Environments, Sandboxes & Change Sets', topics: 'Sandbox strategy, deployment connections, outbound and inbound Change Sets, their limits' },
-  { id: 6, part: 'Part A · Foundations', title: 'Workbench & ANT Migration Tool', topics: 'Retrieve and deploy with Workbench, build.xml and ANT, why teams moved to the CLI' },
-  { id: 7, part: 'Part B · Salesforce CLI', title: 'Generate, Deploy & Retrieve with the CLI', topics: 'sf schema/apex/lightning generate, deploy, retrieve, folders' },
-  { id: 8, part: 'Part B · Salesforce CLI', title: 'Deploy Safely: Validate, Test & Quick Deploy', topics: 'Preview, dry run, test levels, quick deploy, destructive changes' },
-  { id: 9, part: 'Part B · Salesforce CLI', title: 'Apex, Flows & Test Classes for DevOps', topics: 'What admins and DevOps need to know about Apex, Flows and 75% coverage' },
+  // ===================== CLASS 4 =====================
+  {
+    id: 4, part: 'Part A · Foundations', title: 'VS Code Setup & Salesforce CLI Commands', mins: 120,
+    topics: 'Install VS Code, CLI, Java and the Extension Pack, tour VS Code, read any sf command, log in to orgs, query data, retrieve metadata',
+    slides: [
+      { type: 'title', kicker: 'Class 4 · Your developer toolbox', title: 'VS Code & Salesforce CLI', sub: 'Setup se lekar roz ke commands tak — ek ek karke', tags: ['💻 VS Code', '⌨️ sf CLI', '🔑 Org login', '📥 Retrieve'] },
+      { type: 'cards', title: 'Aaj kya seekhenge? (Today’s agenda)', cols: 3, cards: [
+        ['🧰', 'Install the toolbox', 'VS Code, Salesforce CLI, Java, Extension Pack'], ['🧭', 'Tour VS Code', 'Explorer, Command Palette, terminal, Org Browser'], ['🗣️', 'Speak CLI', 'Read any command: topic, action, flags, help'],
+        ['🔑', 'Work with orgs', 'Login, alias, default org, open, display'], ['🔎', 'Query data', 'SOQL from the terminal'], ['📥', 'Get metadata', 'List and retrieve what is in the org']],
+        hi: 'Aaj hum apna “developer kitchen” set karenge, aur CLI ki bhasha seekhenge — taaki kal se har command samajh aaye.' },
+      { type: 'image', title: 'Why the CLI? Org is truth → Git is truth', src: 'assets/images/vscode-foundations-dx.jpg', alt: 'Org-driven vs source-driven development',
+        side: [['🖱️', 'Old way', 'Change Sets, clicks, the org is the only copy'], ['📁', 'DX way', 'Files on your laptop, saved in Git'], ['🤖', 'Why it matters', 'A pipeline can run a command. It cannot click.']],
+        hi: 'Clicks repeat nahi ho sakte. Command repeat ho sakti hai — isiliye GitHub Actions aur Azure DevOps CLI hi chalate hain.',
+        notes: ['Ask: who has deployed with a Change Set? What was painful?', 'Key line: every pipeline later in the course runs the same sf commands we learn today.'] },
+
+      { type: 'section', kicker: 'Part 1', title: 'Install the Toolbox', sub: 'Kitchen ready karo — sahi tools, sahi order me' },
+      { type: 'cards', title: 'The 5 tools and what each one does', cols: 5, cards: [
+        ['💻', 'VS Code', 'The editor. Your kitchen.'], ['⌨️', 'Salesforce CLI', 'The <code>sf</code> command. Talks to orgs.'], ['☕', 'Java (JDK 17 or 21)', 'Needed by the Apex extension'], ['🧩', 'Extension Pack', 'Salesforce buttons inside VS Code'], ['🌿', 'Git', 'Saves history (Class 2)']],
+        note: 'Swiggy: VS Code = kitchen · CLI = delivery bike · Extension Pack = kitchen ke appliances · Git = order register.' },
+      { type: 'flow', title: 'Install in this order', cols: 6, steps: [
+        ['1. VS Code', 'code.visualstudio.com'], ['2. Salesforce CLI', 'Installer or npm'], ['3. Java JDK', '17 or 21'], ['4. Extension Pack', 'Inside VS Code'], ['5. Git', 'Already from Class 2'], ['6. Verify', '<code>sf --version</code>']],
+        en: 'Install the CLI and Java <b>before</b> the Extension Pack, then restart VS Code. The extensions look for them when VS Code starts.',
+        hi: 'Order important hai. Extension Pack start hote hi CLI aur Java dhoondhta hai — pehle wo install karo, phir VS Code restart.' },
+      { type: 'image', title: 'Install the Salesforce CLI', src: 'assets/images/vscode-install-cli.jpg', alt: 'Installing and checking the Salesforce CLI',
+        side: [['🪟', 'Windows / Mac installer', 'developer.salesforce.com/tools/salesforcecli → download → Next, Next, Finish'], ['📦', 'Or with npm', 'Needs Node.js LTS: <code>npm install --global @salesforce/cli</code>'], ['✅', 'Check', 'Open a <b>new</b> terminal: <code>sf --version</code>']],
+        note: 'Old name tha <code>sfdx</code>. Naya CLI <code>sf</code> hai (v2). Dono ek saath install mat karo.' },
+      { type: 'image', title: 'Install the Salesforce Extension Pack', src: 'assets/images/vscode-extension-pack.jpg', alt: 'Salesforce Extension Pack in VS Code',
+        side: [['1️⃣', 'Ctrl+Shift+X', 'Opens Extensions'], ['2️⃣', 'Search', '“Salesforce Extension Pack” by Salesforce'], ['3️⃣', 'Install → restart', 'Wait until the bottom bar stops loading']],
+        note: '“Expanded” pack me Prettier aur ESLint bhi aate hain — wo Class 13 me use karenge.' },
+      { type: 'term', title: 'Prove everything works', lines: '$ sf --version\n@salesforce/cli/2.x.x win32-x64 node-v22.x\n$ java -version\nopenjdk version "21.0.x"\n$ git --version\ngit version 2.4x.x\n$ code --version\n1.9x.x\n# something wrong? ask the CLI\n$ sf doctor',
+        side: [['🩺', 'sf doctor', 'Checks your setup and writes a report'], ['🔄', 'Update the CLI', 'Installer: <code>sf update</code> · npm: <code>npm install --global @salesforce/cli@latest</code>'], ['☕', 'Java not found?', 'Settings → search <b>java home</b> → paste the JDK folder']],
+        notes: ['Do this together. Do not continue the class until every student sees a version for all four.'] },
+
+      { type: 'section', kicker: 'Part 2', title: 'A Tour of VS Code', sub: 'Kitchen me kya kahan rakha hai' },
+      { type: 'cards', title: 'The 6 places you will use every day', cols: 3, cards: [
+        ['📁', 'Explorer (Ctrl+Shift+E)', 'Your project files and folders'], ['🎛️', 'Command Palette (Ctrl+Shift+P)', 'Type <b>SFDX:</b> to see every Salesforce command'], ['⌨️', 'Terminal (Ctrl+`)', 'Run <code>sf</code> and <code>git</code> commands'],
+        ['☁️', 'Org Browser', 'Cloud icon on the left: see what is in the org, retrieve with one click'], ['🏷️', 'Status bar', 'Bottom: your default org and Git branch'], ['📜', 'Output panel', 'What the last SFDX command did, and any errors']],
+        hi: 'Mac par Ctrl ki jagah Cmd. Shortcut yaad nahi? Command Palette me naam type karo — sab mil jayega.' },
+      { type: 'image', title: 'Inside a Salesforce project', src: 'assets/images/vscode-explore-project.jpg', alt: 'VS Code Explorer showing a Salesforce DX project',
+        side: [['🍳', 'force-app/main/default', 'All metadata files'], ['🧾', 'manifest/package.xml', 'The order bill'], ['🪪', 'sfdx-project.json', 'Marks the folder as a Salesforce project'], ['🧪', 'scripts/', 'Sample SOQL and Apex to try']],
+        note: 'Hamesha <b>folder</b> open karo (File → Open Folder), ek file nahi. Warna SFDX commands nahi dikhenge.' },
+      { type: 'table', title: 'Same job, two ways: button or command', head: ['Job', 'VS Code (Command Palette)', 'Terminal'], rows: [
+        ['New project', 'SFDX: Create Project with Manifest', '<code>sf project generate --name x --manifest</code>'],
+        ['Log in to an org', 'SFDX: Authorize an Org', '<code>sf org login web --alias acme-dev</code>'],
+        ['Open the org', 'SFDX: Open Default Org', '<code>sf org open</code>'],
+        ['Get files from the org', 'Right-click → SFDX: Retrieve This Source from Org', '<code>sf project retrieve start</code>'],
+        ['Send files to the org', 'Right-click → SFDX: Deploy This Source to Org', '<code>sf project deploy start</code>'],
+        ['Run a query', 'SFDX: Execute SOQL Query…', '<code>sf data query --query "…"</code>']],
+        en: 'The buttons run the same CLI underneath. Learn the commands: pipelines have no buttons.',
+        hi: 'Button andar se CLI hi chalata hai. Pipeline me button nahi hota — isliye commands seekhna zaroori hai.' },
+
+      { type: 'section', kicker: 'Part 3', title: 'Speak CLI', sub: 'Ek baar pattern samajh gaye, to har command padh loge' },
+      { type: 'flow', title: 'Every command has the same shape', cols: 5, steps: [
+        ['sf', 'The program'], ['project', 'Topic: what area'], ['deploy', 'Sub-topic'], ['start', 'Action: what to do'], ['--target-org acme-dev', 'Flags: the details']],
+        en: '<code>sf project deploy start --source-dir force-app --target-org acme-dev</code> = “Salesforce, in the project area, start a deploy of the force-app folder to acme-dev.”',
+        hi: 'Jaise Swiggy order: app (sf) → section (project) → kya karna hai (deploy start) → details (kaunsa address = --target-org).' },
+      { type: 'table', title: 'The main topics', head: ['Topic', 'What it covers', 'Example'], rows: [
+        ['<code>sf org</code>', 'Log in, list, open, create orgs', '<code>sf org list</code>'], ['<code>sf project</code>', 'Projects, deploy, retrieve, manifests', '<code>sf project retrieve start</code>'],
+        ['<code>sf data</code>', 'Records: query, create, import, export', '<code>sf data query</code>'], ['<code>sf apex</code>', 'Apex: generate, run, test, logs', '<code>sf apex run test</code>'],
+        ['<code>sf schema</code>', 'Generate objects, fields, tabs', '<code>sf schema generate field</code>'], ['<code>sf config</code> / <code>sf alias</code>', 'Settings and nicknames', '<code>sf config set target-org=acme-dev</code>']] },
+      { type: 'image', title: 'Never guess — ask for help', src: 'assets/images/vscode-deploy-help.jpg', alt: 'Terminal help for sf project deploy',
+        side: [['❓', 'sf project deploy --help', 'Lists every deploy action'], ['📖', 'Add --help to anything', '<code>sf org login web --help</code> shows every flag with examples'], ['🔍', 'sf search', 'Type a word, pick a command'], ['📋', 'sf commands', 'Prints every command']],
+        note: '<code>--help</code> = aapka built-in teacher. Interview me bhi bolo: “I check --help for exact flags.”' },
+      { type: 'table', title: 'Flags you will type every day', head: ['Long flag', 'Short', 'Means'], rows: [
+        ['<code>--target-org acme-dev</code>', '<code>-o</code>', 'Which org (alias or username)'], ['<code>--source-dir force-app</code>', '<code>-d</code>', 'Which folder or file'],
+        ['<code>--metadata ApexClass:MyClass</code>', '<code>-m</code>', 'Which metadata, by type and name'], ['<code>--manifest manifest/package.xml</code>', '<code>-x</code>', 'Use the order bill'],
+        ['<code>--alias acme-dev</code>', '<code>-a</code>', 'Give the org a nickname'], ['<code>--json</code>', '—', 'Output for scripts and pipelines']],
+        note: 'Class me long flags use karenge — padhne me easy. Short flags baad me, jab speed chahiye.' },
+      { type: 'image', title: 'Old sfdx commands → new sf commands', src: 'assets/images/vscode-cli-v2-migration.jpg', alt: 'sfdx v1 to sf v2 command mapping',
+        side: [['🔁', 'force:source:deploy', '→ <code>sf project deploy start</code>'], ['🔁', 'force:auth:web:login', '→ <code>sf org login web</code>'], ['🔁', 'force:data:soql:query', '→ <code>sf data query</code>'], ['🔁', 'force:apex:test:run', '→ <code>sf apex run test</code>']],
+        note: 'Purane blogs aur projects me <code>sfdx force:…</code> milega. Concept same hai — sirf naam badla.' },
+
+      { type: 'section', kicker: 'Part 4', title: 'Work with Orgs', sub: 'Kaunsa kitchen, kaunsa address' },
+      { type: 'term', title: 'Log in and look around', lines: '# Developer org or Production\n$ sf org login web --alias acme-dev --set-default\n# a sandbox uses test.salesforce.com\n$ sf org login web --alias acme-qa --instance-url https://test.salesforce.com\n$ sf org list\n$ sf org display --target-org acme-dev\n$ sf org open --target-org acme-dev\n$ sf org open --path lightning/setup/ObjectManager/home',
+        side: [['🏷️', 'Alias', 'A nickname. Type <code>acme-dev</code>, not the long username.'], ['🧪', 'Sandbox?', 'Add <code>--instance-url https://test.salesforce.com</code>'], ['🙈', 'org display', 'Shows an access token. Never paste it in chat or Git.']],
+        hi: 'Ek laptop se kai orgs connect ho sakte hain — Dev, QA, Prod. Alias se pehchaan hoti hai.' },
+      { type: 'image', title: 'Default org: stop typing --target-org', src: 'assets/images/vscode-config-target-org.jpg', alt: 'Setting the default target org',
+        side: [['📁', 'This project only', '<code>sf config set target-org=acme-dev</code>'], ['🌍', 'All projects', 'Add <code>--global</code>'], ['👀', 'Check', '<code>sf config list</code> · <code>sf alias list</code>']],
+        note: 'Production ko kabhi default mat banao. Galti se deploy ho gaya to problem! Prod ke liye hamesha <code>--target-org</code> likho.' },
+      { type: 'term', title: 'Data from the terminal', lines: '$ sf data query --query "SELECT Id, Name FROM Account LIMIT 5"\n ID                 NAME\n 001xx000003DGb2AAG Swiggy Foods\n$ sf data create record --sobject Account --values "Name=\'Zomato Foods\'"\nSuccessfully created record: 001xx000003DGb3AAG\n# run Apex from a file\n$ sf apex run --file scripts/apex/hello.apex',
+        note: 'Class 1 ka <b>Swiggy Foods</b> yahan dikhega. Records = data. Deploy data ko nahi, metadata ko move karta hai.' },
+
+      { type: 'section', kicker: 'Part 5', title: 'Get Metadata from the Org', sub: 'Org me jo bana hai, use files me lao' },
+      { type: 'term', title: 'What is in the org? Then retrieve it', lines: '# what kinds of metadata exist?\n$ sf org list metadata-types\n# which custom fields?\n$ sf org list metadata --metadata-type CustomField\n# retrieve ONE field (Class 1)\n$ sf project retrieve start --metadata CustomField:Account.Delivery_Rating__c\n# retrieve everything in the order bill\n$ sf project retrieve start --manifest manifest/package.xml',
+        side: [['🔤', 'Type:Name', '<code>ApexClass:MyClass</code>, <code>CustomObject:Invoice__c</code>, <code>CustomField:Account.X__c</code>'], ['🧾', 'Manifest', 'Many items at once'], ['📥', 'Result', 'A table: State Created / Changed']],
+        notes: ['Live demo: retrieve the Delivery Rating field the students built by clicks in Class 1, then open its XML. That is the “clicks become files” moment.'] },
+      { type: 'term', title: 'Let the CLI write package.xml for you', lines: '# a manifest of chosen types\n$ sf project generate manifest --metadata ApexClass --metadata CustomObject --output-dir manifest --name lab-package\n# a manifest of EVERYTHING in the org (big!)\n$ sf project generate manifest --from-org acme-dev --output-dir manifest --name full-org',
+        note: '<code>*</code> (wildcard) matlab “is type ke sab custom items”. Standard objects (Account) ka naam likhna padta hai. Full-org manifest bahut bada hota hai — sirf dekhne ke liye.' },
+      { type: 'compare', title: 'Retrieve vs deploy',
+        left: { head: '📥 Retrieve', items: ['Org → your laptop', 'Copies the org’s version into files', 'Use after a change in Setup', '<code>sf project retrieve start</code>'] },
+        right: { head: '📤 Deploy', items: ['Your laptop → org', 'Sends your files to the org', 'Use after you change files', '<code>sf project deploy start</code> (next class)'] },
+        hi: 'Retrieve = kitchen se recipe copy karna. Deploy = apni recipe kitchen ko bhejna. Retrieve aapki local file overwrite karta hai — pehle commit karo!' },
+      { type: 'cards', title: 'Common errors — and the fix', cols: 3, cards: [
+        ['❓', '“sf is not recognized”', 'Close and reopen the terminal, or VS Code. Still failing? Reinstall the CLI.'], ['📁', '“must run in a Salesforce DX project”', 'You are in the wrong folder: <code>cd sf-devops-training</code>'], ['🔑', '“No default org found”', 'Add <code>--target-org acme-dev</code>, or run <code>sf config set target-org=acme-dev</code>'],
+        ['⏰', '“expired access/refresh token”', 'Log in again: <code>sf org login web --alias acme-dev</code>'], ['☕', '“Java runtime could not be located”', 'Install JDK 17/21, set Java Home in Settings, restart VS Code'], ['🔤', '“… is not a sf command”', 'Typo. Read the CLI’s “Did you mean…” suggestion.']] },
+      { type: 'table', title: 'Cheat sheet — today’s key commands', head: ['Command', 'Roman Hindi'], rows: [
+        ['<code>sf --version</code> · <code>sf doctor</code>', 'CLI hai? Sab theek hai?'], ['<code>sf org login web --alias acme-dev --set-default</code>', 'Org connect karo'], ['<code>sf org list</code> · <code>sf org open</code>', 'Orgs dekho · browser me kholo'],
+        ['<code>sf config set target-org=acme-dev</code>', 'Default org set karo'], ['<code>sf data query --query "…"</code>', 'Data padho'], ['<code>sf org list metadata --metadata-type …</code>', 'Org me kya hai'],
+        ['<code>sf project retrieve start --metadata Type:Name</code>', 'Ek item laao'], ['<code>sf project retrieve start --manifest manifest/package.xml</code>', 'Bill ke hisaab se laao'], ['<code>sf project generate manifest …</code>', 'Bill banao']] },
+      { type: 'recap', title: 'Recap & homework', items: [
+        ['🧰', 'Toolbox ready', 'VS Code, CLI, Java, Extension Pack, Git'], ['🗣️', 'sf topic action --flags', 'And <code>--help</code> when unsure'], ['🔑', 'Alias + default org', 'Never make Production the default'], ['📥', 'Retrieve = org → files', 'Type:Name or the manifest']],
+        homework: ['What does each part of <code>sf project retrieve start --metadata ApexClass:Hello --target-org acme-dev</code> mean?', 'How do you log in to a sandbox?', 'Retrieve one Page Layout of Account and find its file.', 'Interview: what is the difference between sfdx and sf?'] },
+      { type: 'title', kicker: 'Great job today!', title: 'Questions?', sub: 'Setup ka problem? Lab ke “Not working?” box dekho, phir poochho.', tags: ['Next class → Generate, deploy & retrieve with the CLI'] }
+    ],
+    lab: {
+      title: 'Set up your toolbox and speak CLI', time: 70,
+      goal: 'Install and check every tool, connect your org, and use the CLI to read data and bring metadata from the org into your project.',
+      before: ['Class 1 done: a Developer org with the <b>Swiggy Foods</b> account and the <b>Delivery Rating</b> field.', 'Class 3 done: the <code>sf-devops-training</code> project on GitHub. (Missing? Step 6 shows how to make it.)', 'Admin rights on your laptop to install software.'],
+      steps: [
+        { t: 'Install VS Code', do: 'Open <b>code.visualstudio.com</b>, download for your system and install it. On Windows, tick <b>Add to PATH</b> and <b>Open with Code</b> on the options screen. Already have it? Skip to the next step.', see: 'VS Code opens with a Welcome tab.' },
+        { t: 'Install the Salesforce CLI', do: 'Open <b>developer.salesforce.com/tools/salesforcecli</b>, download the installer for your system and run it. Then open a <b>new</b> terminal in VS Code (<b>Terminal → New Terminal</b>).', cmd: 'sf --version',
+          see: '<code>@salesforce/cli/2.</code> followed by more numbers.', img: 'assets/images/vscode-install-cli.jpg', fix: [['sf is not recognized', 'Close VS Code completely and open it again, so it picks up the new PATH.'], ['Your company blocks installers', 'Install Node.js LTS from nodejs.org, then run <code>npm install --global @salesforce/cli</code>.']] },
+        { t: 'Install Java (for Apex)', do: 'Download a JDK version <b>21</b> (or 17), for example from <b>adoptium.net</b> (Temurin), and install it with the default options.', cmd: 'java -version',
+          see: '<code>openjdk version "21</code> or <code>"17</code>.', fix: [['java is not recognized', 'Reopen the terminal. On Windows, run the installer again and turn on <b>Set JAVA_HOME</b>.']] },
+        { t: 'Install the Salesforce Extension Pack', do: 'In VS Code press <b>Ctrl+Shift+X</b>. Search <b>Salesforce Extension Pack</b>, pick the one by <b>Salesforce</b>, and click <b>Install</b>. Then close and reopen VS Code.', see: 'A Salesforce cloud icon in the left bar.', img: 'assets/images/vscode-extension-pack.jpg',
+          fix: [['“Java runtime could not be located”', '<b>File → Preferences → Settings</b>, search <b>java home</b>, and paste your JDK folder, for example <code>C:\\Program Files\\Eclipse Adoptium\\jdk-21…</code>. Restart VS Code.']] },
+        { t: 'Check all the tools at once', cmd: 'sf --version\njava -version\ngit --version\ncode --version', see: 'A version number for each of the four. Optional: run <code>sf doctor</code> for a full report.', fix: [['git is not recognized', 'Install Git from git-scm.com (Class 2), then reopen VS Code.']] },
+        { t: 'Open your project', do: '<b>File → Open Folder → sf-devops-training</b> (from Class 3). Then open a terminal. No project yet? Run the command below in your Documents folder, then open the new folder.', cmd: 'sf project generate --name sf-devops-training --manifest',
+          see: 'Explorer shows <code>force-app</code>, <code>manifest</code>, <code>scripts</code> and <code>sfdx-project.json</code>.', img: 'assets/images/vscode-explore-project.jpg' },
+        { t: 'Tour the Command Palette', do: 'Press <b>Ctrl+Shift+P</b> and type <b>SFDX:</b>. Scroll the list. Find <b>Authorize an Org</b>, <b>Open Default Org</b> and <b>Retrieve Source in Manifest from Org</b>. Press <b>Esc</b> to close it.', see: 'A long list of SFDX commands. If it is short or empty, wait for the bottom bar to finish loading.' },
+        { t: 'Connect your org', do: 'Already connected in Class 3? <code>sf org list</code> shows <b>acme-dev</b> and you can skip the login line. Otherwise run both; a browser opens: log in and click <b>Allow</b>.', cmd: 'sf org login web --alias acme-dev --set-default\nsf org list',
+          see: 'A table with <b>acme-dev</b> and a 🍁 or (D) marking it as the default.', img: 'assets/images/vscode-authorize-org.jpg', fix: [['The browser did not open', 'Copy the link from the terminal into your browser.'], ['expired access/refresh token', 'Run the login line again.']] },
+        { t: 'Set and check the default org', cmd: 'sf config set target-org=acme-dev\nsf config list\nsf alias list', see: '<code>target-org  acme-dev</code> in the config list, and your alias with its username.', img: 'assets/images/vscode-config-target-org.jpg' },
+        { t: 'Ask the CLI for help', do: 'Read the output of each one. Find the <b>--metadata</b> flag and its short form in the last one.', cmd: 'sf --help\nsf org --help\nsf project retrieve start --help',
+          see: 'Lists of topics, then actions, then flags with examples. <code>--metadata</code> has the short form <code>-m</code>.' },
+        { t: 'Open the org from the terminal', cmd: 'sf org open\nsf org open --path lightning/setup/ObjectManager/home', see: 'Your org opens in the browser, logged in already. The second one opens straight to Object Manager.' },
+        { t: 'Query your data', do: 'Read the Class 1 data, then add a new account from the terminal and read it again.', cmd: `sf data query --query "SELECT Id, Name FROM Account WHERE Name LIKE 'S%'"\nsf data create record --sobject Account --values "Name='Zomato Foods'"\nsf data query --query "SELECT Name, CreatedDate FROM Account ORDER BY CreatedDate DESC LIMIT 3"`,
+          see: '<b>Swiggy Foods</b> in the first table, a new Id, then <b>Zomato Foods</b> at the top of the last table.', fix: [['No such column', 'Check the field spelling. Field names are API names, such as <code>Name</code> or <code>Delivery_Rating__c</code>.']] },
+        { t: 'See what metadata the org has', cmd: 'sf org list metadata --metadata-type CustomField', see: 'A list that includes <code>Account.Delivery_Rating__c</code>, the field you made by clicks in Class 1.', fix: [['The field is not listed', 'Check the org in Setup → Object Manager → Account → Fields & Relationships. Create it there if it is missing.']] },
+        { t: 'Retrieve your Class 1 field', cmd: 'sf project retrieve start --metadata CustomField:Account.Delivery_Rating__c',
+          see: 'A table with State <b>Created</b>. In Explorer, open <code>force-app/main/default/objects/Account/fields/Delivery_Rating__c.field-meta.xml</code>: your clicks are now a file.' },
+        { t: 'Generate a manifest and retrieve with it', do: 'Make an order bill for all Apex classes and custom objects, then retrieve everything in it.', cmd: 'sf project generate manifest --metadata ApexClass --metadata CustomObject --output-dir manifest --name lab-package\nsf project retrieve start --manifest manifest/lab-package.xml',
+          see: 'A new file <code>manifest/lab-package.xml</code> with <code>*</code> members, then a Retrieved Source table. A new org has few custom items, so it may be short.', fix: [['Account is not in the result', 'Correct: <code>*</code> means all <b>custom</b> objects. Standard objects such as Account must be named, for example <code>CustomObject:Account</code>.']] },
+        { t: 'Run Apex from a file', do: 'Open <code>scripts/apex/hello.apex</code> to see what it does, then run it.', cmd: 'sf apex run --file scripts/apex/hello.apex', see: '<b>Compiled successfully</b> and <b>Executed successfully</b>, plus the debug log.', fix: [['File not found', 'Run it from the project folder. The prompt must end with <code>sf-devops-training</code>.']] },
+        { t: 'Save your work in Git', do: 'Your project has new files from the org. Save them on a branch and push, like in Class 3.', cmd: 'git switch -c feature/retrieve-from-org\ngit add .\ngit commit -m "Retrieve Delivery Rating field and lab manifest"\ngit push -u origin feature/retrieve-from-org',
+          see: 'The branch on GitHub. Optional: open a pull request and merge it.' }
+      ],
+      finish: 'Your toolbox is ready, and you used the CLI to log in, read data and turn org metadata into files in Git. Next class you go the other way: make files and deploy them.',
+      challenge: 'Log in to a second org (your Class 1 challenge org) with the alias <b>acme-prod</b>, without making it the default. Then run <code>sf data query --query "SELECT COUNT() FROM Account" --target-org acme-prod</code>.'
+    }
+  },
+
+  // ===================== CLASS 5 =====================
+  {
+    id: 5, part: 'Part A · Foundations', title: 'Generate, Deploy & Retrieve with the CLI', mins: 120,
+    topics: 'sf schema / apex / lightning generate, where each file goes, preview, deploy, run tests, retrieve, push to GitHub',
+    slides: [
+      { type: 'title', kicker: 'Class 5 · Build with commands', title: 'Generate, Deploy & Retrieve', sub: 'Object, field, Apex, test, trigger, LWC — sab command se, phir org me deploy', tags: ['🏗️ Generate', '📤 Deploy', '🧪 Test', '📥 Retrieve'] },
+      { type: 'cards', title: 'Aaj kya banayenge? The Initiative app', cols: 4, cards: [
+        ['📦', 'Object + fields', 'Initiative__c, Start Date, Status'], ['🗂️', 'Tab + permission set', 'So users can see it'], ['⚙️', 'Apex + trigger', 'Status defaults to Planned'], ['🧪', 'Test class', 'Proves it works, 75% rule'],
+        ['🧩', 'LWC', 'A small card'], ['👀', 'Preview', 'What will be sent?'], ['📤', 'Deploy + test', 'Send to acme-dev'], ['📥', 'Retrieve + Git', 'Back to files, push to GitHub']],
+        hi: 'Aaj ek chhota app banayenge — sirf commands se. Setup me ek bhi click nahi.' },
+      { type: 'compare', title: 'The big idea: generate only writes files',
+        left: { head: '🏗️ Generate (on your laptop)', items: ['<code>sf schema generate …</code>, <code>sf apex generate …</code>', 'Creates files in <code>force-app</code>', 'The org does not know yet', 'Safe: nothing changes in Salesforce'] },
+        right: { head: '📤 Deploy (to the org)', kind: 'good', items: ['<code>sf project deploy start</code>', 'Sends the files to the org', 'Now the org has your object and code', 'Retrieve brings the org’s version back'] },
+        hi: 'Generate = khana pack karna (laptop par). Deploy = rider ko dena (org tak). Pack karne se customer ko kuch nahi milta!' },
+      { type: 'table', title: 'Which command → which folder', head: ['You want', 'Command', 'File appears in force-app/main/default/'], rows: [
+        ['Object', '<code>sf schema generate sobject</code>', '<code>objects/Initiative__c/</code>'], ['Field', '<code>sf schema generate field</code>', '<code>objects/Initiative__c/fields/</code>'], ['Tab', '<code>sf schema generate tab</code>', '<code>tabs/</code>'],
+        ['Apex class / test', '<code>sf apex generate class</code>', '<code>classes/</code> (.cls + .cls-meta.xml)'], ['Trigger', '<code>sf apex generate trigger</code>', '<code>triggers/</code>'], ['LWC', '<code>sf lightning generate component --type lwc</code>', '<code>lwc/initiativeCard/</code>'],
+        ['Permission set', 'No command — you write the XML', '<code>permissionsets/</code>']],
+        note: 'Har cheez ka apna folder hai — jaise kitchen me masale, sabzi, bartan alag shelf par.' },
+
+      { type: 'section', kicker: 'Part 1', title: 'Objects, Fields & Tabs', sub: 'Setup ke clicks → ek command' },
+      { type: 'image', title: 'sf schema generate: object, field, tab', src: 'assets/images/vscode-schema-generate.jpg', alt: 'sf schema generate help',
+        side: [['📦', 'sobject', 'A new custom object'], ['🔤', 'field', 'A field on an object'], ['🗂️', 'tab', 'A tab for the object'], ['💬', 'Interactive', 'Each command asks questions — read them!']] },
+      { type: 'image', title: 'Generate the object — answer the questions', src: 'assets/images/vscode-generate-object.jpg', alt: 'sf schema generate sobject prompts',
+        side: [['⌨️', 'Command', '<code>sf schema generate sobject --label "Initiative"</code>'], ['🏷️', 'Name field', 'Label “Initiative Name”, type <b>Text</b>'], ['↩️', 'Other questions', 'Press Enter for the default']],
+        note: 'Label check karo pehle — wahi API name banta hai: <b>Initiative__c</b>. Baad me badalna mushkil hai.' },
+      { type: 'image', title: 'The object is now a file', src: 'assets/images/vscode-object-xml-explorer.jpg', alt: 'Initiative object XML in VS Code',
+        side: [['📄', 'Initiative__c.object-meta.xml', 'In <code>objects/Initiative__c/</code>'], ['☁️', 'Org?', 'Not yet! Only on your laptop'], ['➡️', 'Next', 'Add fields to it']] },
+      { type: 'term', title: 'Fields and a tab', lines: '# Start Date: choose type Date, Required: No\n$ sf schema generate field --label "Start Date" --object force-app/main/default/objects/Initiative__c\nCreated .../Initiative__c/fields/Start_Date__c.field-meta.xml\n# Status: a picklist — you write this file yourself (lab step)\n# tab: icon number 1–100\n$ sf schema generate tab --object Initiative__c --directory force-app/main/default/tabs --icon 1\nCreated .../tabs/Initiative__c.tab-meta.xml',
+        side: [['📅', 'Start_Date__c', 'Made by a command'], ['🎚️', 'Status__c', 'Made by hand: a field is just XML'], ['🔐', 'Permission set', 'XML by hand, so users can see it all']],
+        hi: 'Field bhi sirf ek text file hai — command se banao ya khud likho, Salesforce ke liye same hai.' },
+
+      { type: 'section', kicker: 'Part 2', title: 'Apex, Tests, Trigger & LWC', sub: 'Logic + proof that it works' },
+      { type: 'image', title: 'Generate an Apex class', src: 'assets/images/vscode-generate-apex-class.jpg', alt: 'sf apex generate class',
+        side: [['⌨️', 'Command', '<code>sf apex generate class --name InitiativeService --output-dir force-app/main/default/classes</code>'], ['📄', '2 files', '<code>.cls</code> = code · <code>.cls-meta.xml</code> = API version'], ['✍️', 'Then', 'Replace the body with your logic']] },
+      { type: 'term', title: 'Test class and trigger', lines: '# test class: the ApexUnitTest template adds @IsTest\n$ sf apex generate class --name InitiativeServiceTest --template ApexUnitTest --output-dir force-app/main/default/classes\n# trigger: runs the class when records are saved\n$ sf apex generate trigger --name InitiativeTrigger --sobject Initiative__c --event "before insert,before update" --output-dir force-app/main/default/triggers',
+        side: [['🧪', '75% rule', 'Production needs 75% of Apex covered by tests'], ['🪶', 'Thin trigger', 'Trigger calls the class — logic stays in the class'], ['🔁', 'Pipelines', 'Will run these tests on every change']],
+        note: 'Test = quality check before delivery. Bina test ke Production deploy fail hoga.' },
+      { type: 'flow', title: 'What the Apex does', cols: 4, steps: [
+        ['Record saved', 'User clicks Save'], ['Trigger runs', 'InitiativeTrigger'], ['Class works', 'Empty Status → <b>Planned</b>; Done needs a Start Date'], ['Test proves it', 'InitiativeServiceTest: 2 tests pass']] },
+      { type: 'term', title: 'A Lightning web component', lines: '$ sf lightning generate component --type lwc --name initiativeCard --output-dir force-app/main/default/lwc\nlwc/initiativeCard/\n  initiativeCard.html          what you see\n  initiativeCard.js            what it does\n  initiativeCard.js-meta.xml   where it can be used\n  __tests__/                   Jest tests — never deployed',
+        note: '<code>.forceignore</code> me <code>__tests__</code> hai — Salesforce use skip karta hai. Jest tests Class 13 me.' },
+
+      { type: 'section', kicker: 'Part 3', title: 'Deploy, Test & Retrieve', sub: 'Packet org tak bhejo — aur wapas lao' },
+      { type: 'image', title: 'Step 1: preview — read the bill first', src: 'assets/images/vscode-deploy-preview.jpg', alt: 'sf project deploy preview table',
+        side: [['⌨️', 'Command', '<code>sf project deploy preview</code>'], ['📋', 'Shows', 'Type, name and path of every file to send'], ['🆓', 'Safe', 'Changes nothing in the org']] },
+      { type: 'term', title: 'Step 2: deploy, give access, run tests', lines: '$ sf project deploy start --source-dir force-app --target-org acme-dev\nStatus: Succeeded\n$ sf org assign permset --name Initiative_User --target-org acme-dev\n$ sf apex run test --class-names InitiativeServiceTest --code-coverage --result-format human --wait 10\nOutcome  Passed   Tests Ran 2   Pass Rate 100%',
+        side: [['📤', 'deploy start', 'Sends the whole force-app folder'], ['🔐', 'assign permset', 'Without it the tab is hidden'], ['✅', 'run test', 'Proves the code works in the org']] },
+      { type: 'image', title: 'What success looks like', src: 'assets/images/vscode-deploy-succeeded.jpg', alt: 'Deploy succeeded table',
+        side: [['🟢', 'Status: Succeeded', 'Everything arrived'], ['📋', 'Deployed Source', 'One row per file'], ['🔴', 'Failed?', 'Read the Problem column: file + line number']] },
+      { type: 'term', title: 'Deploy only what you name', lines: '# by type:name\n$ sf project deploy start --metadata CustomObject:Initiative__c --metadata ApexClass:InitiativeService\n# one folder or one file\n$ sf project deploy start --source-dir force-app/main/default/classes\n# by the order bill\n$ sf project deploy start --manifest manifest/package.xml',
+        note: 'Type names exact hone chahiye: <code>CustomObject</code>, na ki <code>CustomObejct</code>. Typo = “not a valid metadata type”.' },
+      { type: 'image', title: 'Step 3: retrieve the org’s version back', src: 'assets/images/vscode-cli-deploy-retrieve.jpg', alt: 'Deploy and retrieve in the terminal',
+        side: [['📥', 'After the first deploy', 'Salesforce adds default settings to a new object — retrieve to get them'], ['⌨️', 'Command', '<code>sf project retrieve start --metadata CustomObject:Initiative__c</code>'], ['🔁', 'Changed in Setup?', 'Retrieve, then commit to Git']] },
+      { type: 'cards', title: 'Common deploy errors', cols: 3, cards: [
+        ['🔤', 'Invalid type / Variable does not exist', 'The object or field is not in the org yet, or spelled differently. Deploy them together.'], ['🧪', 'Tests fail', 'Read the message + line, fix, deploy again, test again.'], ['🙈', 'Tab missing in the org', 'Assign the permission set, then refresh.'],
+        ['📁', 'No source-backed components', 'Wrong path or folder. Check the <code>--source-dir</code>.'], ['⚔️', 'Conflicts detected', 'Org changed since last retrieve. Retrieve first, or understand before using <code>--ignore-conflicts</code>.'], ['❓', 'Not a valid metadata type', 'Typo in <code>Type:Name</code>. Copy from <code>sf org list metadata-types</code>.']] },
+      { type: 'flow', title: 'Where this goes next', cols: 5, steps: [
+        ['💻 Generate', 'Files on your laptop'], ['🌿 Git', 'Commit'], ['🐙 GitHub / Azure Repos', 'Push + pull request'], ['🤖 Pipeline', 'Runs the same deploy + test'], ['☁️ Org', 'QA → UAT → Prod']],
+        en: 'GitHub Actions (Classes 15–18) and Azure DevOps (19–22) run exactly the commands you typed today.',
+        hi: 'Aaj jo commands haath se chalayi, kal pipeline khud chalayegi — isliye inhe achhe se samjho.' },
+      { type: 'recap', title: 'Recap & homework', items: [
+        ['🏗️', 'Generate writes files', 'objects, classes, triggers, lwc, tabs'], ['👀', 'Preview before deploy', 'Read the bill'], ['📤', 'Deploy + test', 'deploy start, assign permset, apex run test'], ['📥', 'Retrieve after Setup changes', 'Then commit to Git']],
+        homework: ['Add a field <b>Budget</b> (Currency) to Initiative with a command and deploy only that field.', 'Which folder does a trigger go in? An LWC?', 'Why must you retrieve after the first deploy of a new object?', 'Interview: what is the 75% rule and when does it apply?'] },
+      { type: 'title', kicker: 'Superb!', title: 'Questions?', sub: 'Aaj aapne bina Setup khole ek poora app banaya.', tags: ['Next class → Metadata & package.xml in depth'] }
+    ],
+    lab: {
+      title: 'Build the Initiative app with commands', time: 75,
+      goal: 'Generate an object, fields, a tab, a permission set, Apex, a test, a trigger and an LWC; deploy them to acme-dev, run the tests, retrieve, and push to GitHub.',
+      before: ['Class 4 done: <code>sf --version</code> works and <code>acme-dev</code> is the default org.', 'The <code>sf-devops-training</code> project open in VS Code, with a terminal in that folder.', 'Type the names exactly as shown: the Apex code uses them.'],
+      steps: [
+        { t: 'Start a branch', do: 'Begin from an up-to-date main.', cmd: 'git switch main\ngit pull\ngit switch -c feature/initiative-app', see: 'The bottom bar shows <b>feature/initiative-app</b>.' },
+        { t: 'Generate the object', do: 'Answer the questions: Name field label <b>Initiative Name</b>, type <b>Text</b>. Press Enter to accept the other defaults.', cmd: 'sf schema generate sobject --label "Initiative"',
+          see: '<code>Created force-app/main/default/objects/Initiative__c/Initiative__c.object-meta.xml</code>', img: 'assets/images/vscode-generate-object.jpg', fix: [['must run in a Salesforce DX project', 'You are in the wrong folder. Run <code>cd sf-devops-training</code>.']] },
+        { t: 'Generate the Start Date field', do: 'Choose type <b>Date</b>, accept API name <b>Start_Date__c</b>, and answer <b>No</b> to Required.', cmd: 'sf schema generate field --label "Start Date" --object force-app/main/default/objects/Initiative__c',
+          see: 'A new file <code>objects/Initiative__c/fields/Start_Date__c.field-meta.xml</code>.' },
+        { t: 'Write the Status field yourself', do: 'In Explorer, right-click <code>objects/Initiative__c/fields</code> → <b>New File</b> → <code>Status__c.field-meta.xml</code>. Paste this and save.', cmd: `<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Status__c</fullName>
+    <label>Status</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value><fullName>Planned</fullName><default>false</default><label>Planned</label></value>
+            <value><fullName>In Progress</fullName><default>false</default><label>In Progress</label></value>
+            <value><fullName>Done</fullName><default>false</default><label>Done</label></value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>`, see: 'Two files in <code>fields/</code>: Start_Date__c and Status__c.' },
+        { t: 'Generate the tab', cmd: 'sf schema generate tab --object Initiative__c --directory force-app/main/default/tabs --icon 1', see: '<code>tabs/Initiative__c.tab-meta.xml</code>.', fix: [['The tabs folder does not exist', 'The command creates it. If it complains, make the folder <code>tabs</code> in <code>force-app/main/default</code> and run it again.']] },
+        { t: 'Write the permission set', do: 'Make the folder <code>permissionsets</code> in <code>force-app/main/default</code>. In it, make <code>Initiative_User.permissionset-meta.xml</code>, paste this and save.', cmd: `<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Initiative User</label>
+    <hasActivationRequired>false</hasActivationRequired>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Initiative__c.Start_Date__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Initiative__c.Status__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <objectPermissions>
+        <allowCreate>true</allowCreate>
+        <allowDelete>true</allowDelete>
+        <allowEdit>true</allowEdit>
+        <allowRead>true</allowRead>
+        <modifyAllRecords>false</modifyAllRecords>
+        <object>Initiative__c</object>
+        <viewAllRecords>false</viewAllRecords>
+    </objectPermissions>
+    <tabSettings>
+        <tab>Initiative__c</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
+</PermissionSet>`, see: '<code>permissionsets/Initiative_User.permissionset-meta.xml</code> in Explorer.' },
+        { t: 'Generate the Apex class', do: 'Run the command, then open <code>classes/InitiativeService.cls</code>, replace everything with the code below and save.', cmd: `sf apex generate class --name InitiativeService --output-dir force-app/main/default/classes
+
+public with sharing class InitiativeService {
+    public static void applyDefaults(List<Initiative__c> records) {
+        for (Initiative__c record : records) {
+            if (String.isBlank(record.Status__c)) {
+                record.Status__c = 'Planned';
+            }
+        }
+    }
+    public static void validate(List<Initiative__c> records) {
+        for (Initiative__c record : records) {
+            if (record.Status__c == 'Done' && record.Start_Date__c == null) {
+                record.Start_Date__c.addError('Start Date is required before marking an Initiative Done.');
+            }
+        }
+    }
+}`, see: 'Two files in <code>classes/</code>: <code>InitiativeService.cls</code> and <code>InitiativeService.cls-meta.xml</code>.', img: 'assets/images/vscode-generate-apex-class.jpg', fix: [['Red squiggles under Initiative__c', 'Normal: the org does not have the object yet. They go away after you deploy.']] },
+        { t: 'Generate the test class', do: 'Run the command, then replace everything in <code>InitiativeServiceTest.cls</code> with the code below.', cmd: `sf apex generate class --name InitiativeServiceTest --template ApexUnitTest --output-dir force-app/main/default/classes
+
+@IsTest
+private class InitiativeServiceTest {
+    @IsTest
+    static void newInitiativeIsPlanned() {
+        Initiative__c record = new Initiative__c(Name = 'Website Refresh', Start_Date__c = Date.today());
+        insert record;
+        record = [SELECT Status__c FROM Initiative__c WHERE Id = :record.Id];
+        Assert.areEqual('Planned', record.Status__c, 'An empty Status should become Planned');
+    }
+    @IsTest
+    static void doneNeedsStartDate() {
+        Initiative__c record = new Initiative__c(Name = 'No Date', Status__c = 'Done');
+        Database.SaveResult result = Database.insert(record, false);
+        Assert.isFalse(result.isSuccess(), 'Done without a Start Date should fail');
+    }
+}`, see: '<code>InitiativeServiceTest.cls</code> starting with <code>@IsTest</code>.' },
+        { t: 'Generate the trigger', do: 'Run the command, then replace everything in <code>triggers/InitiativeTrigger.trigger</code> with the 4 lines below.', cmd: `sf apex generate trigger --name InitiativeTrigger --sobject Initiative__c --event "before insert,before update" --output-dir force-app/main/default/triggers
+
+trigger InitiativeTrigger on Initiative__c (before insert, before update) {
+    InitiativeService.applyDefaults(Trigger.new);
+    InitiativeService.validate(Trigger.new);
+}`, see: '<code>InitiativeTrigger.trigger</code> and its <code>-meta.xml</code> in <code>triggers/</code>.' },
+        { t: 'Generate the LWC', do: 'Run the command. Open <code>initiativeCard.html</code> and replace it with the template below. In <code>initiativeCard.js-meta.xml</code>, change <code>isExposed</code> to <b>true</b> and add the targets block before <code>&lt;/LightningComponentBundle&gt;</code>.', cmd: `sf lightning generate component --type lwc --name initiativeCard --output-dir force-app/main/default/lwc
+
+<template>
+    <lightning-card title="Initiative">
+        <p class="slds-p-around_medium">Plan it, start it, finish it.</p>
+    </lightning-card>
+</template>
+
+    <targets>
+        <target>lightning__RecordPage</target>
+    </targets>`, see: 'A folder <code>lwc/initiativeCard</code> with an html, a js and a js-meta.xml file.' },
+        { t: 'Preview the deploy', do: 'Nothing is in the org yet. Ask what would be sent.', cmd: 'sf project deploy preview', see: 'A table listing CustomObject, CustomField (2), CustomTab, PermissionSet, ApexClass (2), ApexTrigger and LightningComponentBundle.', img: 'assets/images/vscode-deploy-preview.jpg' },
+        { t: 'Deploy to acme-dev', cmd: 'sf project deploy start --source-dir force-app --target-org acme-dev', see: '<b>Status: Succeeded</b> and a Deployed Source table.', img: 'assets/images/vscode-deploy-succeeded.jpg',
+          fix: [['Variable does not exist: Start_Date__c', 'A field name is spelled differently in the XML and the Apex. Fix it and deploy again.'], ['Error in initiativeCard', 'Check the js-meta.xml: the targets block must be inside LightningComponentBundle.']] },
+        { t: 'Give yourself access and run the tests', cmd: 'sf org assign permset --name Initiative_User --target-org acme-dev\nsf apex run test --class-names InitiativeServiceTest --code-coverage --result-format human --wait 10',
+          see: '<b>Outcome: Passed</b>, 2 tests, and 100% coverage for InitiativeService.', fix: [['Duplicate PermissionSetAssignment', 'You already have it. Carry on.']] },
+        { t: 'Try it in the org', do: 'Open the org, App Launcher → <b>Initiatives</b> → <b>New</b>. Save one with an empty Status. Then try to set Status <b>Done</b> with no Start Date.', cmd: 'sf org open',
+          see: 'The first one saves with Status <b>Planned</b>. The second shows <b>Start Date is required…</b>', fix: [['No Initiatives tab', 'Refresh the page after assigning the permission set.']] },
+        { t: 'Retrieve the org’s version', do: 'Salesforce added default settings to the new object. Bring them back into your files.', cmd: 'sf project retrieve start --metadata CustomObject:Initiative__c', see: 'State <b>Changed</b> for Initiative__c. Run <code>git diff</code> to see what Salesforce added.' },
+        { t: 'Commit, push and open a pull request', cmd: 'git add .\ngit commit -m "Add Initiative app generated with the CLI"\ngit push -u origin feature/initiative-app',
+          see: 'On GitHub: <b>Compare & pull request</b> → create it → review <b>Files changed</b> → merge. All your generated files are now on main.' }
+      ],
+      finish: 'You built a full feature with commands only, deployed and tested it, and put it in GitHub. In the pipeline classes, a robot runs these same commands for you.',
+      challenge: 'Add a <b>Budget</b> (Currency) field with <code>sf schema generate field</code>, add it to the permission set, and deploy <b>only</b> those two with <code>--metadata CustomField:Initiative__c.Budget__c --metadata PermissionSet:Initiative_User</code>.'
+    }
+  },
+
+  // ===================== CLASSES 6–30 (coming in batches) =====================
+  { id: 6, part: 'Part A · Foundations', title: 'Metadata & package.xml in Depth', topics: 'Metadata types, source vs metadata format, writing package.xml, what can and cannot be deployed' },
+  { id: 7, part: 'Part A · Foundations', title: 'Environments, Sandboxes & Change Sets', topics: 'Sandbox strategy, deployment connections, outbound and inbound Change Sets, their limits' },
+  { id: 8, part: 'Part A · Foundations', title: 'Workbench & ANT Migration Tool', topics: 'Retrieve and deploy with Workbench, build.xml and ANT, why teams moved to the CLI' },
+  { id: 9, part: 'Part B · Salesforce CLI', title: 'Deploy Safely: Tests, Validate & Quick Deploy', topics: 'Apex and Flow basics for DevOps, test levels, 75% coverage, preview, dry run, quick deploy, destructive changes' },
   { id: 10, part: 'Part B · Salesforce CLI', title: 'Branching Strategy & Merge Conflicts', topics: 'Branches ↔ sandboxes, conflicts in metadata XML, .gitignore, protection, CODEOWNERS' },
   { id: 11, part: 'Part B · Salesforce CLI', title: 'Scratch Orgs, Dev Hub & Test Data', topics: 'Scratch org definition, data import and export, seeding' },
   { id: 12, part: 'Part B · Salesforce CLI', title: 'Login for Robots: JWT & External Client Apps', topics: 'Web login vs JWT, certificates, app setup, integration users' },
