@@ -129,6 +129,7 @@ sf config list`
         },
         {
           title: '8 · Make an object with a command (photo)',
+          tip2: 'More examples: <a href="#generate"><b>Generate with the CLI</b></a> shows every command, which folder its files go in, and Apex tests.',
           text: 'You can create objects and fields without opening Setup. Use a <b>new folder</b>, so you do not change the Acme sample. Each command asks you questions, so read every prompt before you press Enter.',
           image: 'assets/images/vscode-cli-generate-object-field.jpg',
           code: `sf project generate --name initiative-tracker
@@ -204,6 +205,7 @@ sf project deploy start --source-dir force-app --target-org acme-dev --test-leve
           ['Practice: make the Initiative object, a Start Date field and an Apex class with commands (walkthrough 8 and 9).', 'sf project generate --name initiative-tracker\ncd initiative-tracker\nsf config set target-org=acme-dev\nsf schema generate sobject --label "Initiative"\nsf schema generate field --label "Start Date" --object force-app/main/default/objects/Initiative__c\nsf apex generate class --name InitiativeService --output-dir force-app/main/default/classes'],
           ['Deploy them to acme-dev.', 'sf project deploy start --source-dir force-app --target-org acme-dev'],
           'In acme-dev, open <b>Setup → Object Manager → Initiative</b> and find the Start Date field. Then open <b>Setup → Apex Classes</b> and find InitiativeService.',
+          'Go further on the <a href="#generate">Generate with the CLI</a> page: add a tab, permission set, test class, trigger and component, then deploy and run the tests.',
           ['Retrieve the object and the class back into your files.', 'sf project retrieve start --metadata CustomObject:Initiative__c --target-org acme-dev\nsf project retrieve start --metadata ApexClass:InitiativeService --target-org acme-dev']
         ],
         verify: '<code>sf org list</code> shows both aliases as Connected, VS Code status bar shows acme-dev, and App Launcher shows <b>Acme Projects</b>. The Initiative object, its Start Date field and InitiativeService are in acme-dev, and the retrieve says <b>Succeeded</b>.',

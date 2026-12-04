@@ -349,6 +349,37 @@
     wireChecks(); wireCopy(main); renderNav(0);
   }
 
+  // ---------- Generate with the CLI ----------
+  const guideLink = ([label, href]) => {
+    const d = href.startsWith('day:') && days.find(x => x.id === href.slice(4));
+    return `<a class="btn secondary" style="margin:4px 8px 4px 0" href="${d ? '#day-' + d.n : esc(href)}">${esc(label)}</a>`;
+  };
+
+  function cliGuide() {
+    const g = COURSE.cliGuide;
+    const day22 = days.find(d => d.id === 'vs-code-setup-salesforce-cli-dx');
+    main.innerHTML = `<div class="eyebrow">Practice for <a href="#day-${day22.n}">Day ${day22.n}</a> · works in any Dev org</div>
+      <h1>⌨️ ${esc(g.title)}</h1>
+      <div class="card"><p>${g.intro}</p>
+        <h2>Which command makes which file?</h2>
+        <div style="overflow-x:auto"><table class="gloss"><thead><tr><th>What</th><th>Command</th><th>Where the files go</th></tr></thead>
+        <tbody>${g.map.map(([cmd, path, what]) => `<tr><td><b>${esc(what)}</b></td><td><code>${esc(cmd)}</code></td><td><code>${esc(path)}</code></td></tr>`).join('')}</tbody></table></div></div>
+      ${g.sections.map((s, i) => `<div class="card"><h2>${i + 1}. ${esc(s.title)}</h2>
+        <p>${s.text}</p>
+        ${s.image ? `<img class="lesson-img" src="${esc(s.image)}" alt="${esc(s.title)} in the VS Code terminal" loading="lazy"/>` : ''}
+        ${s.code ? codeBlock({ src: s.code }) : ''}
+        ${s.text2 ? `<p>${s.text2}</p>` : ''}
+        ${s.code2 ? codeBlock({ src: s.code2 }) : ''}
+        ${s.files ? `<p style="margin-bottom:0"><b>📁 Your files now</b></p><pre class="code">${esc(s.files.join('\n'))}</pre>` : ''}
+        ${s.diagram ? `<div class="diagram"><pre class="mermaid">${esc(s.diagram)}</pre></div>` : ''}
+        ${s.tip ? `<div class="callout info">💡 ${s.tip}</div>` : ''}
+        ${s.warn ? `<div class="callout warn">⚠️ ${s.warn}</div>` : ''}
+        ${s.links ? `<div style="margin-top:10px">${s.links.map(guideLink).join('')}</div>` : ''}
+      </div>`).join('')}
+      <div class="card"><h2>🔧 If something goes wrong</h2><ul>${g.errors.map(([e, f]) => `<li><b>${esc(e)}:</b> ${f}</li>`).join('')}</ul></div>`;
+    wireCopy(main); renderNav(0); renderDiagrams();
+  }
+
   function wireChecks() {
     main.querySelectorAll('input[data-k]').forEach(cb => cb.onchange = () => {
       state.lab[cb.dataset.k] = cb.checked; save();
@@ -423,6 +454,7 @@
           ${w.diagram ? `<div class="diagram"><pre class="mermaid">${esc(w.diagram.trim())}</pre></div>` : ''}
           ${w.code ? codeBlock(typeof w.code === 'string' ? { src: w.code } : w.code) : ''}
           ${w.tip ? `<div class="callout info">💡 ${w.tip}</div>` : ''}
+          ${w.tip2 ? `<div class="callout ok">➡️ ${w.tip2}</div>` : ''}
           ${w.warn ? `<div class="callout warn">⚠️ ${w.warn}</div>` : ''}
         </div>`).join('')}</div>` : ''}
 
@@ -512,6 +544,7 @@
     if (h.startsWith('day-')) lesson(parseInt(h.slice(4), 10));
     else if (h === 'glossary') glossary();
     else if (h === 'setup') setup();
+    else if (h === 'generate') cliGuide();
     else if (h === 'build') buildHome();
     else if (h.startsWith('build-')) buildStep(h.slice(6));
     else if (h === 'project') projectGuide();
