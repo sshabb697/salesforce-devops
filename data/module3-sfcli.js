@@ -126,6 +126,35 @@ sf config list`
           title: '7 · Deploy & retrieve from VS Code (three safe ways)',
           text: '<b>Right-click</b> a file/folder in Explorer → <b>SFDX: Deploy This Source to Org</b> (or Retrieve). Or use the terminal — the terminal is what CI will use, so learn it: <code>sf project deploy start --source-dir force-app</code>.',
           warn: 'Right-click deploy is great for your Dev/scratch org. For QA/UAT/Prod, use preview → validate → deploy with tests (next days).'
+        },
+        {
+          title: '8 · Make an object with a command (photo)',
+          text: 'You can create objects and fields without opening Setup. Use a <b>new folder</b>, so you do not change the Acme sample. Each command asks you questions, so read every prompt before you press Enter.',
+          image: 'assets/images/vscode-cli-generate-object-field.jpg',
+          code: `sf project generate --name initiative-tracker
+cd initiative-tracker
+code .
+sf config set target-org=acme-dev
+sf schema generate sobject --label "Initiative"`,
+          tip: 'The command writes the file <code>force-app/main/default/objects/Initiative__c/Initiative__c.object-meta.xml</code>. Nothing is in Salesforce yet.',
+          warn: 'In the photo, the label was typed as "Intiative". The API name became <code>Intiative__c</code>, and that is hard to change later. Check your spelling before you press Enter.'
+        },
+        {
+          title: '9 · Add a field and an Apex class',
+          text: 'For the field, answer the questions like this: API name <code>Start_Date__c</code>, type <b>Date</b>, and <b>No</b> when it asks if the field is required. Day 30 uses these same names. Then make an Apex class.',
+          code: `sf schema generate field --label "Start Date" --object force-app/main/default/objects/Initiative__c
+sf apex generate class --name InitiativeService --output-dir force-app/main/default/classes`,
+          tip: 'The photo used <code>filed</code> instead of <code>field</code>. The CLI says it is not a command and suggests the right one. Small typos like this are normal: read the message.'
+        },
+        {
+          title: '10 · Send it to your org, then get it back (photo)',
+          text: '<b>Deploy</b> sends your files to the org. <b>Retrieve</b> copies the org’s version back into your files. After you deploy a new object, retrieve it once: Salesforce adds a few default settings, and you want those in your files too.',
+          image: 'assets/images/vscode-cli-deploy-retrieve.jpg',
+          code: `sf project deploy start --source-dir force-app --target-org acme-dev
+sf project retrieve start --metadata CustomObject:Initiative__c --target-org acme-dev
+sf project retrieve start --metadata ApexClass:InitiativeService --target-org acme-dev`,
+          tip: 'Success shows <b>Status: Succeeded</b> and a table of files. <b>Created</b> means new in the org. <b>Changed</b> means the files were updated.',
+          warn: 'The photo also shows three wrong tries: <code>deploy retrive</code>, <code>deploy retrieve</code>, and <code>--metadata</code> with no name after it. Remember: deploy is <code>sf project deploy start</code>, and retrieve is <code>sf project retrieve start</code>.'
         }
       ],
       concepts: [
@@ -171,9 +200,13 @@ sf project deploy start --source-dir force-app --target-org acme-dev --test-leve
           'Authorize: <code>sf org login web --alias acme-dev --set-default</code> and a second org as <code>acme-prod</code> (set Dev Hub there if you will create scratch orgs).',
           'Run <code>sf org list</code> and take a screenshot (hide tokens/usernames you do not want to share).',
           'Deploy Acme to Dev only: <code>sf project deploy start --source-dir force-app --target-org acme-dev --test-level RunLocalTests --wait 30</code>, then <code>sf org assign permset --name Project_User --target-org acme-dev</code>.',
-          'Open the app: <code>sf org open --path /lightning/app/c__Acme_Projects --target-org acme-dev</code>.'
+          'Open the app: <code>sf org open --path /lightning/app/c__Acme_Projects --target-org acme-dev</code>.',
+          ['Practice: make the Initiative object, a Start Date field and an Apex class with commands (walkthrough 8 and 9).', 'sf project generate --name initiative-tracker\ncd initiative-tracker\nsf config set target-org=acme-dev\nsf schema generate sobject --label "Initiative"\nsf schema generate field --label "Start Date" --object force-app/main/default/objects/Initiative__c\nsf apex generate class --name InitiativeService --output-dir force-app/main/default/classes'],
+          ['Deploy them to acme-dev.', 'sf project deploy start --source-dir force-app --target-org acme-dev'],
+          'In acme-dev, open <b>Setup → Object Manager → Initiative</b> and find the Start Date field. Then open <b>Setup → Apex Classes</b> and find InitiativeService.',
+          ['Retrieve the object and the class back into your files.', 'sf project retrieve start --metadata CustomObject:Initiative__c --target-org acme-dev\nsf project retrieve start --metadata ApexClass:InitiativeService --target-org acme-dev']
         ],
-        verify: '<code>sf org list</code> shows both aliases as Connected, VS Code status bar shows acme-dev, and App Launcher shows <b>Acme Projects</b>.',
+        verify: '<code>sf org list</code> shows both aliases as Connected, VS Code status bar shows acme-dev, and App Launcher shows <b>Acme Projects</b>. The Initiative object, its Start Date field and InitiativeService are in acme-dev, and the retrieve says <b>Succeeded</b>.',
         challenge: 'Try Command Palette → SFDX: Authorize an Org, SFDX: Open Default Org, and right-click Deploy/Retrieve on one file in your Dev org.'
       },
       teach: [
@@ -677,7 +710,7 @@ code .
 sf org login web --alias acme-dev --set-default
 sf org list
 sf config set target-org=acme-dev`,
-          tip: 'Command Palette alternative: SFDX: Create Project with Manifest / SFDX: Authorize an Org.'
+          tip: 'Did the Day 22 practice? Open that same <code>initiative-tracker</code> folder instead, and skip making the object and the Start Date field.'
         },
         {
           title: 'Step 2 · Create the custom object Initiative__c',
