@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title">
+  <title id="title">Quality gates</title>
+  <defs>
+    <style>
+      .title { font: 700 34px Segoe UI, Arial, sans-serif; fill: #1b2436; }
+      .sub { font: 600 18px Segoe UI, Arial, sans-serif; fill: #5d6b82; }
+      .h { font: 700 21px Segoe UI, Arial, sans-serif; fill: #1b2436; }
+      .p { font: 16px Segoe UI, Arial, sans-serif; fill: #44516a; }
+      .code { font: 600 13px Consolas, monospace; fill: #0b3d75; }
+      .lab { font: 700 15px Segoe UI, Arial, sans-serif; fill: #44516a; }
+      .band { font: 700 16px Segoe UI, Arial, sans-serif; letter-spacing: 1px; }
+      .foot { font: 600 17px Segoe UI, Arial, sans-serif; fill: #1b2436; }
+      .n { font: 700 18px Segoe UI, Arial, sans-serif; fill: #fff; }
+    </style>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7a92"/></marker>
+  </defs>
+  <rect width="1280" height="720" fill="#f5f7fb"/>
+  <text x="50" y="62" class="title">Quality gates</text>
+  <text x="50" y="96" class="sub">Each gate stops a different problem. The earlier you catch it, the cheaper it is.</text>
+  <rect x="40" y="130" width="560" height="330" rx="14" fill="#2e8540" fill-opacity=".10" stroke="#2e8540" stroke-opacity=".5" stroke-dasharray="6 5"/>
+  <text x="58" y="158" text-anchor="start" class="band" fill="#2e8540">ON YOUR LAPTOP · pre-commit hook</text>
+  <rect x="640" y="130" width="600" height="330" rx="14" fill="#0b5cab" fill-opacity=".10" stroke="#0b5cab" stroke-opacity=".5" stroke-dasharray="6 5"/>
+  <text x="658" y="158" text-anchor="start" class="band" fill="#0b5cab">IN THE PIPELINE · every pull request</text>
+  <rect x="70" y="180" width="155" height="180" rx="16" fill="#fff" stroke="#2e8540" stroke-width="3"/>
+  <rect x="70" y="180" width="155" height="10" rx="5" fill="#2e8540"/>
+  <text x="147.5" y="226" text-anchor="middle" font-size="30">✨</text>
+  <text x="147.5" y="264" text-anchor="middle" class="h">Prettier</text>
+  <text x="147.5" y="292" text-anchor="middle" class="p">Formats code</text>
+  <line x1="227" y1="270" x2="243" y2="270" stroke="#6b7a92" stroke-width="3"  marker-end="url(#ar)"/>
+  <rect x="245" y="180" width="155" height="180" rx="16" fill="#fff" stroke="#2e8540" stroke-width="3"/>
+  <rect x="245" y="180" width="155" height="10" rx="5" fill="#2e8540"/>
+  <text x="322.5" y="226" text-anchor="middle" font-size="30">📏</text>
+  <text x="322.5" y="264" text-anchor="middle" class="h">ESLint</text>
+  <text x="322.5" y="292" text-anchor="middle" class="p">Finds JS mistakes</text>
+  <line x1="402" y1="270" x2="418" y2="270" stroke="#6b7a92" stroke-width="3"  marker-end="url(#ar)"/>
+  <rect x="420" y="180" width="155" height="180" rx="16" fill="#fff" stroke="#2e8540" stroke-width="3"/>
+  <rect x="420" y="180" width="155" height="10" rx="5" fill="#2e8540"/>
+  <text x="497.5" y="226" text-anchor="middle" font-size="30">🧪</text>
+  <text x="497.5" y="264" text-anchor="middle" class="h">Jest</text>
+  <text x="497.5" y="292" text-anchor="middle" class="p">Tests LWC</text>
+  <rect x="665" y="180" width="170" height="180" rx="16" fill="#fff" stroke="#0b5cab" stroke-width="3"/>
+  <rect x="665" y="180" width="170" height="10" rx="5" fill="#0b5cab"/>
+  <text x="750" y="226" text-anchor="middle" font-size="30">🔍</text>
+  <text x="750" y="264" text-anchor="middle" class="h">Code Analyzer</text>
+  <text x="750" y="292" text-anchor="middle" class="p">Security + quality</text>
+  <line x1="837" y1="270" x2="853" y2="270" stroke="#6b7a92" stroke-width="3"  marker-end="url(#ar)"/>
+  <rect x="855" y="180" width="170" height="180" rx="16" fill="#fff" stroke="#0b5cab" stroke-width="3"/>
+  <rect x="855" y="180" width="170" height="10" rx="5" fill="#0b5cab"/>
+  <text x="940" y="226" text-anchor="middle" font-size="30">⚙️</text>
+  <text x="940" y="264" text-anchor="middle" class="h">Apex tests</text>
+  <text x="940" y="292" text-anchor="middle" class="p">In a scratch org</text>
+  <text x="940" y="315" text-anchor="middle" class="p">or a validation</text>
+  <line x1="1027" y1="270" x2="1043" y2="270" stroke="#6b7a92" stroke-width="3"  marker-end="url(#ar)"/>
+  <rect x="1045" y="180" width="170" height="180" rx="16" fill="#fff" stroke="#0b5cab" stroke-width="3"/>
+  <rect x="1045" y="180" width="170" height="10" rx="5" fill="#0b5cab"/>
+  <text x="1130" y="226" text-anchor="middle" font-size="30">👀</text>
+  <text x="1130" y="264" text-anchor="middle" class="h">Review</text>
+  <text x="1130" y="292" text-anchor="middle" class="p">A person approves</text>
+  <line x1="597" y1="270" x2="661" y2="270" stroke="#6b7a92" stroke-width="3"  marker-end="url(#ar)"/>
+  <text x="629" y="260" text-anchor="middle" class="lab">push</text>
+  <rect x="390" y="500" width="500" height="110" rx="16" fill="#fff" stroke="#c25e00" stroke-width="3"/>
+  <rect x="390" y="500" width="500" height="10" rx="5" fill="#c25e00"/>
+  <text x="640" y="546" text-anchor="middle" class="h">✅ All gates pass → merge → deploy</text>
+  <text x="640" y="574" text-anchor="middle" class="p">❌ Any gate fails → fix it first, nothing is deployed</text>
+
+  <rect x="0" y="656" width="1280" height="64" fill="#e8eef8"/>
+  <text x="640" y="695" text-anchor="middle" class="foot">The pipeline runs the laptop checks again — skipping the hook does not help.</text>
+</svg>
