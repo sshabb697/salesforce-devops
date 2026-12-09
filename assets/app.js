@@ -138,7 +138,7 @@
           <div class="concept"><h4>❓ Quick quiz</h4><p>Instant feedback with explanations.</p></div>
           <div class="concept"><h4>🧪 Lab</h4><p>Step-by-step practice with a checklist, a way to verify it and a stretch challenge.</p></div>
         </div>
-        <div class="callout ok">🎓 <b>New: classes with slides and step-by-step labs.</b> Classes 1–18 are ready: foundations, VS Code & CLI, Change Sets, Workbench, ANT, safe deploys, branching, scratch orgs, JWT, quality gates, delta deploys and GitHub Actions pipelines. <a href="#classes"><b>Open the classes →</b></a></div>
+        <div class="callout ok">🎓 <b>New: classes with slides and step-by-step labs.</b> Classes 1–22 are ready: foundations, VS Code & CLI, Change Sets, Workbench, ANT, safe deploys, branching, scratch orgs, JWT, quality gates, delta deploys, GitHub Actions and Azure DevOps pipelines. <a href="#classes"><b>Open the classes →</b></a></div>
         <div class="callout info">🛠️ <b>New here? Start small:</b> build one tiny app with six tools. <a href="#build"><b>Build It 6 Ways →</b></a></div>
         <div class="callout ok">📦 <b>Shared sample app:</b> <code>acme-salesforce/</code> is a ready DX project (Project__c, Apex, LWC, Flow, CI starters).
           Use one app across CLI → GitHub → Azure DevOps → Copado.

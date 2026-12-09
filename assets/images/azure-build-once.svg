@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title">
+  <title id="title">Build once, deploy the same thing everywhere</title>
+  <defs>
+    <style>
+      .title { font: 700 34px Segoe UI, Arial, sans-serif; fill: #1b2436; }
+      .sub { font: 600 18px Segoe UI, Arial, sans-serif; fill: #5d6b82; }
+      .h { font: 700 21px Segoe UI, Arial, sans-serif; fill: #1b2436; }
+      .p { font: 16px Segoe UI, Arial, sans-serif; fill: #44516a; }
+      .code { font: 600 13px Consolas, monospace; fill: #0b3d75; }
+      .lab { font: 700 15px Segoe UI, Arial, sans-serif; fill: #44516a; }
+      .band { font: 700 16px Segoe UI, Arial, sans-serif; letter-spacing: 1px; }
+      .foot { font: 600 17px Segoe UI, Arial, sans-serif; fill: #1b2436; }
+      .n { font: 700 18px Segoe UI, Arial, sans-serif; fill: #fff; }
+    </style>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7a92"/></marker>
+  </defs>
+  <rect width="1280" height="720" fill="#f5f7fb"/>
+  <text x="50" y="62" class="title">Build once, deploy the same thing everywhere</text>
+  <text x="50" y="96" class="sub">The delta is worked out once and saved. Every later stage uses that exact artifact.</text>
+  <rect x="40" y="230" width="250" height="260" rx="16" fill="#fff" stroke="#0078d4" stroke-width="3"/>
+  <rect x="40" y="230" width="250" height="10" rx="5" fill="#0078d4"/>
+  <text x="165" y="276" text-anchor="middle" font-size="30">🏗️</text>
+  <text x="165" y="314" text-anchor="middle" class="h">Stage: Build</text>
+  <text x="165" y="342" text-anchor="middle" class="p">Runs once per push</text>
+  <text x="165" y="365" text-anchor="middle" class="p"></text>
+  <text x="165" y="388" text-anchor="middle" class="code">sf sgd source delta</text>
+  <text x="165" y="411" text-anchor="middle" class="p"></text>
+  <text x="165" y="434" text-anchor="middle" class="p">Publishes artifact</text>
+  <text x="165" y="457" text-anchor="middle" class="code">delta</text>
+  <rect x="360" y="160" width="250" height="170" rx="16" fill="#fff" stroke="#c25e00" stroke-width="3"/>
+  <rect x="360" y="160" width="250" height="10" rx="5" fill="#c25e00"/>
+  <text x="485" y="206" text-anchor="middle" font-size="30">📦</text>
+  <text x="485" y="244" text-anchor="middle" class="h">Artifact: delta</text>
+  <text x="485" y="272" text-anchor="middle" class="p">package.xml</text>
+  <text x="485" y="295" text-anchor="middle" class="p">destructiveChanges.xml</text>
+  <line x1="292" y1="330" x2="356" y2="260" stroke="#6b7a92" stroke-width="3"  marker-end="url(#ar)"/>
+  <rect x="670" y="120" width="570" height="200" rx="14" fill="#2e8540" fill-opacity=".10" stroke="#2e8540" stroke-opacity=".5" stroke-dasharray="6 5"/>
+  <text x="1222" y="148" text-anchor="end" class="band" fill="#2e8540">develop</text>
+  <rect x="700" y="160" width="240" height="140" rx="16" fill="#fff" stroke="#2e8540" stroke-width="3"/>
+  <rect x="700" y="160" width="240" height="10" rx="5" fill="#2e8540"/>
+  <text x="820" y="206" text-anchor="middle" class="h">Deploy_Dev</text>
+  <text x="820" y="234" text-anchor="middle" class="code">environment: acme-dev</text>
+  <text x="820" y="257" text-anchor="middle" class="p">deploy the artifact</text>
+  <rect x="970" y="160" width="240" height="140" rx="16" fill="#fff" stroke="#0b5cab" stroke-width="3"/>
+  <rect x="970" y="160" width="240" height="10" rx="5" fill="#0b5cab"/>
+  <text x="1090" y="206" text-anchor="middle" class="h">acme-dev</text>
+  <text x="1090" y="234" text-anchor="middle" class="p">Updated</text>
+  <text x="1090" y="257" text-anchor="middle" class="p">No approval</text>
+  <rect x="670" y="345" width="570" height="250" rx="14" fill="#6f42c1" fill-opacity=".10" stroke="#6f42c1" stroke-opacity=".5" stroke-dasharray="6 5"/>
+  <text x="1222" y="373" text-anchor="end" class="band" fill="#6f42c1">main</text>
+  <rect x="700" y="385" width="160" height="180" rx="16" fill="#fff" stroke="#6f42c1" stroke-width="3"/>
+  <rect x="700" y="385" width="160" height="10" rx="5" fill="#6f42c1"/>
+  <text x="780" y="431" text-anchor="middle" class="h">Validate_Prod</text>
+  <text x="780" y="459" text-anchor="middle" class="p">Same artifact</text>
+  <text x="780" y="482" text-anchor="middle" class="p">Apex tests</text>
+  <text x="780" y="505" text-anchor="middle" class="p">job ID out</text>
+  <rect x="880" y="385" width="160" height="180" rx="16" fill="#fff" stroke="#c25e00" stroke-width="3"/>
+  <rect x="880" y="385" width="160" height="10" rx="5" fill="#c25e00"/>
+  <text x="960" y="431" text-anchor="middle" class="h">⏸ Approve</text>
+  <text x="960" y="459" text-anchor="middle" class="code">environment:</text>
+  <text x="960" y="482" text-anchor="middle" class="code">production</text>
+  <rect x="1060" y="385" width="160" height="180" rx="16" fill="#fff" stroke="#6f42c1" stroke-width="3"/>
+  <rect x="1060" y="385" width="160" height="10" rx="5" fill="#6f42c1"/>
+  <text x="1140" y="431" text-anchor="middle" class="h">Release_Prod</text>
+  <text x="1140" y="459" text-anchor="middle" class="p">Quick deploy</text>
+  <text x="1140" y="482" text-anchor="middle" class="p">Tag</text>
+  <text x="1140" y="505" text-anchor="middle" class="p">prod-…</text>
+  <line x1="612" y1="245" x2="696" y2="230" stroke="#6b7a92" stroke-width="3"  marker-end="url(#ar)"/>
+  <line x1="612" y1="280" x2="696" y2="470" stroke="#6b7a92" stroke-width="3"  marker-end="url(#ar)"/>
+  <line x1="942" y1="230" x2="966" y2="230" stroke="#6b7a92" stroke-width="3"  marker-end="url(#ar)"/>
+  <line x1="862" y1="475" x2="876" y2="475" stroke="#6b7a92" stroke-width="3"  marker-end="url(#ar)"/>
+  <line x1="1042" y1="475" x2="1056" y2="475" stroke="#6b7a92" stroke-width="3"  marker-end="url(#ar)"/>
+
+  <rect x="0" y="656" width="1280" height="64" fill="#e8eef8"/>
+  <text x="640" y="695" text-anchor="middle" class="foot">No surprises: Production gets the same package that was validated.</text>
+</svg>

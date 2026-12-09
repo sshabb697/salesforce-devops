@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title">
+  <title id="title">Anatomy of an Azure YAML pipeline</title>
+  <defs>
+    <style>
+      .title { font: 700 34px Segoe UI, Arial, sans-serif; fill: #1b2436; }
+      .sub { font: 600 18px Segoe UI, Arial, sans-serif; fill: #5d6b82; }
+      .h { font: 700 21px Segoe UI, Arial, sans-serif; fill: #1b2436; }
+      .p { font: 16px Segoe UI, Arial, sans-serif; fill: #44516a; }
+      .code { font: 600 13px Consolas, monospace; fill: #0b3d75; }
+      .lab { font: 700 15px Segoe UI, Arial, sans-serif; fill: #44516a; }
+      .band { font: 700 16px Segoe UI, Arial, sans-serif; letter-spacing: 1px; }
+      .foot { font: 600 17px Segoe UI, Arial, sans-serif; fill: #1b2436; }
+      .n { font: 700 18px Segoe UI, Arial, sans-serif; fill: #fff; }
+    </style>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7a92"/></marker>
+  </defs>
+  <rect width="1280" height="720" fill="#f5f7fb"/>
+  <text x="50" y="62" class="title">Anatomy of an Azure YAML pipeline</text>
+  <text x="50" y="96" class="sub">Trigger → stages → jobs → steps. Tasks are ready-made steps; bash runs your commands.</text>
+  <rect x="40" y="150" width="260" height="420" rx="16" fill="#fff" stroke="#c25e00" stroke-width="3"/>
+  <rect x="40" y="150" width="260" height="10" rx="5" fill="#c25e00"/>
+  <text x="170" y="196" text-anchor="middle" font-size="30">⚡</text>
+  <text x="170" y="234" text-anchor="middle" class="h">Trigger</text>
+  <text x="170" y="262" text-anchor="middle" class="code">trigger:</text>
+  <text x="170" y="285" text-anchor="middle" class="code">  branches:</text>
+  <text x="170" y="308" text-anchor="middle" class="code">    include: [develop]</text>
+  <text x="170" y="331" text-anchor="middle" class="p"></text>
+  <text x="170" y="354" text-anchor="middle" class="p">Push to develop</text>
+  <text x="170" y="377" text-anchor="middle" class="p">starts a run</text>
+  <text x="170" y="400" text-anchor="middle" class="p"></text>
+  <text x="170" y="423" text-anchor="middle" class="p">PR checks come from</text>
+  <text x="170" y="446" text-anchor="middle" class="p">branch policies</text>
+  <rect x="330" y="130" width="590" height="470" rx="14" fill="#0078d4" fill-opacity=".10" stroke="#0078d4" stroke-opacity=".5" stroke-dasharray="6 5"/>
+  <text x="348" y="158" text-anchor="start" class="band" fill="#0078d4">pipelines/deploy.yml</text>
+  <rect x="355" y="175" width="260" height="400" rx="16" fill="#fff" stroke="#0078d4" stroke-width="3"/>
+  <rect x="355" y="175" width="260" height="10" rx="5" fill="#0078d4"/>
+  <text x="485" y="221" text-anchor="middle" class="h">Stage: Deploy_Dev</text>
+  <text x="485" y="249" text-anchor="middle" class="p">Job: deploy</text>
+  <text x="485" y="272" text-anchor="middle" class="code">pool: ubuntu-latest</text>
+  <text x="485" y="295" text-anchor="middle" class="p"></text>
+  <text x="485" y="318" text-anchor="middle" class="p">Steps</text>
+  <text x="485" y="341" text-anchor="middle" class="code">- checkout: self</text>
+  <text x="485" y="364" text-anchor="middle" class="code">- task: UseNode@1</text>
+  <text x="485" y="387" text-anchor="middle" class="code">- task: DownloadSecureFile@1</text>
+  <text x="485" y="410" text-anchor="middle" class="code">- bash: sf org login jwt…</text>
+  <text x="485" y="433" text-anchor="middle" class="code">- bash: sf project deploy…</text>
+  <rect x="635" y="175" width="260" height="400" rx="16" fill="#fff" stroke="#6f42c1" stroke-width="3"/>
+  <rect x="635" y="175" width="260" height="10" rx="5" fill="#6f42c1"/>
+  <text x="765" y="221" text-anchor="middle" class="h">Stage: Release_Prod</text>
+  <text x="765" y="249" text-anchor="middle" class="p">Deployment job</text>
+  <text x="765" y="272" text-anchor="middle" class="code">environment: production</text>
+  <text x="765" y="295" text-anchor="middle" class="p"></text>
+  <text x="765" y="318" text-anchor="middle" class="p">⏸ Approval check</text>
+  <text x="765" y="341" text-anchor="middle" class="p">before it starts</text>
+  <text x="765" y="364" text-anchor="middle" class="p"></text>
+  <text x="765" y="387" text-anchor="middle" class="p">Stages run in order</text>
+  <text x="765" y="410" text-anchor="middle" class="p">unless dependsOn</text>
+  <text x="765" y="433" text-anchor="middle" class="p">says otherwise</text>
+  <rect x="950" y="150" width="290" height="420" rx="16" fill="#fff" stroke="#2e8540" stroke-width="3"/>
+  <rect x="950" y="150" width="290" height="10" rx="5" fill="#2e8540"/>
+  <text x="1095" y="196" text-anchor="middle" font-size="30">🔐</text>
+  <text x="1095" y="234" text-anchor="middle" class="h">Library</text>
+  <text x="1095" y="262" text-anchor="middle" class="p">Variable groups</text>
+  <text x="1095" y="285" text-anchor="middle" class="code">salesforce-dev</text>
+  <text x="1095" y="308" text-anchor="middle" class="code">salesforce-prod</text>
+  <text x="1095" y="331" text-anchor="middle" class="p"></text>
+  <text x="1095" y="354" text-anchor="middle" class="p">Secure files</text>
+  <text x="1095" y="377" text-anchor="middle" class="code">server.key</text>
+  <text x="1095" y="400" text-anchor="middle" class="p"></text>
+  <text x="1095" y="423" text-anchor="middle" class="p">Key Vault (optional)</text>
+  <text x="1095" y="446" text-anchor="middle" class="p"></text>
+  <text x="1095" y="469" text-anchor="middle" class="p">“Permit” on first use</text>
+  <line x1="302" y1="360" x2="351" y2="360" stroke="#6b7a92" stroke-width="3"  marker-end="url(#ar)"/>
+  <line x1="948" y1="360" x2="899" y2="360" stroke="#6b7a92" stroke-width="3"  marker-end="url(#ar)"/>
+
+  <rect x="0" y="656" width="1280" height="64" fill="#e8eef8"/>
+  <text x="640" y="695" text-anchor="middle" class="foot">Task ≈ GitHub action · Agent ≈ runner · Library ≈ secrets</text>
+</svg>

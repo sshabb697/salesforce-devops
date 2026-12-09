@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title">
+  <title id="title">Branch policies guard every pull request</title>
+  <defs>
+    <style>
+      .title { font: 700 34px Segoe UI, Arial, sans-serif; fill: #1b2436; }
+      .sub { font: 600 18px Segoe UI, Arial, sans-serif; fill: #5d6b82; }
+      .h { font: 700 21px Segoe UI, Arial, sans-serif; fill: #1b2436; }
+      .p { font: 16px Segoe UI, Arial, sans-serif; fill: #44516a; }
+      .code { font: 600 13px Consolas, monospace; fill: #0b3d75; }
+      .lab { font: 700 15px Segoe UI, Arial, sans-serif; fill: #44516a; }
+      .band { font: 700 16px Segoe UI, Arial, sans-serif; letter-spacing: 1px; }
+      .foot { font: 600 17px Segoe UI, Arial, sans-serif; fill: #1b2436; }
+      .n { font: 700 18px Segoe UI, Arial, sans-serif; fill: #fff; }
+    </style>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7a92"/></marker>
+  </defs>
+  <rect width="1280" height="720" fill="#f5f7fb"/>
+  <text x="50" y="62" class="title">Branch policies guard every pull request</text>
+  <text x="50" y="96" class="sub">In Azure Repos, PR checks are set on the branch — not in the YAML file.</text>
+  <rect x="40" y="200" width="220" height="200" rx="16" fill="#fff" stroke="#2e8540" stroke-width="3"/>
+  <rect x="40" y="200" width="220" height="10" rx="5" fill="#2e8540"/>
+  <text x="150" y="246" text-anchor="middle" font-size="30">🔀</text>
+  <text x="150" y="284" text-anchor="middle" class="h">Pull request</text>
+  <text x="150" y="312" text-anchor="middle" class="code">feature/42-rating</text>
+  <text x="150" y="335" text-anchor="middle" class="p">→ develop</text>
+  <text x="150" y="358" text-anchor="middle" class="p">Work item #42 linked</text>
+  <rect x="300" y="120" width="620" height="470" rx="14" fill="#0078d4" fill-opacity=".10" stroke="#0078d4" stroke-opacity=".5" stroke-dasharray="6 5"/>
+  <text x="318" y="148" text-anchor="start" class="band" fill="#0078d4">BRANCH POLICIES ON develop</text>
+  <rect x="325" y="160" width="280" height="125" rx="16" fill="#fff" stroke="#0078d4" stroke-width="3"/>
+  <rect x="325" y="160" width="280" height="10" rx="5" fill="#0078d4"/>
+  <text x="465" y="206" text-anchor="middle" class="h">Reviewers</text>
+  <text x="465" y="234" text-anchor="middle" class="p">Minimum 1 approval</text>
+  <text x="465" y="257" text-anchor="middle" class="p">Reset on new push</text>
+  <rect x="625" y="160" width="270" height="125" rx="16" fill="#fff" stroke="#0078d4" stroke-width="3"/>
+  <rect x="625" y="160" width="270" height="10" rx="5" fill="#0078d4"/>
+  <text x="760" y="206" text-anchor="middle" class="h">Linked work item</text>
+  <text x="760" y="234" text-anchor="middle" class="p">Every change has</text>
+  <text x="760" y="257" text-anchor="middle" class="p">a story or bug</text>
+  <rect x="325" y="305" width="280" height="125" rx="16" fill="#fff" stroke="#0078d4" stroke-width="3"/>
+  <rect x="325" y="305" width="280" height="10" rx="5" fill="#0078d4"/>
+  <text x="465" y="351" text-anchor="middle" class="h">Build validation: CI</text>
+  <text x="465" y="379" text-anchor="middle" class="p">Jest, ESLint, Prettier</text>
+  <text x="465" y="402" text-anchor="middle" class="p">Code Analyzer</text>
+  <rect x="625" y="305" width="270" height="125" rx="16" fill="#fff" stroke="#0078d4" stroke-width="3"/>
+  <rect x="625" y="305" width="270" height="10" rx="5" fill="#0078d4"/>
+  <text x="760" y="351" text-anchor="middle" class="h">Build validation: PR</text>
+  <text x="760" y="379" text-anchor="middle" class="p">Delta validate</text>
+  <text x="760" y="402" text-anchor="middle" class="p">in acme-dev</text>
+  <rect x="325" y="450" width="570" height="115" rx="16" fill="#fff" stroke="#0078d4" stroke-width="3"/>
+  <rect x="325" y="450" width="570" height="10" rx="5" fill="#0078d4"/>
+  <text x="610" y="496" text-anchor="middle" class="h">Comments resolved · Merge types limited</text>
+  <text x="610" y="524" text-anchor="middle" class="p">No-fast-forward or squash only</text>
+  <line x1="262" y1="300" x2="296" y2="300" stroke="#6b7a92" stroke-width="3"  marker-end="url(#ar)"/>
+  <rect x="960" y="150" width="280" height="190" rx="16" fill="#fff" stroke="#2e8540" stroke-width="3"/>
+  <rect x="960" y="150" width="280" height="10" rx="5" fill="#2e8540"/>
+  <text x="1100" y="196" text-anchor="middle" font-size="30">✅</text>
+  <text x="1100" y="234" text-anchor="middle" class="h">All policies met</text>
+  <text x="1100" y="262" text-anchor="middle" class="p">Complete →</text>
+  <text x="1100" y="285" text-anchor="middle" class="p">work item closes</text>
+  <rect x="960" y="370" width="280" height="190" rx="16" fill="#fff" stroke="#c62828" stroke-width="3"/>
+  <rect x="960" y="370" width="280" height="10" rx="5" fill="#c62828"/>
+  <text x="1100" y="416" text-anchor="middle" font-size="30">⛔</text>
+  <text x="1100" y="454" text-anchor="middle" class="h">Any policy fails</text>
+  <text x="1100" y="482" text-anchor="middle" class="p">Complete is blocked</text>
+  <text x="1100" y="505" text-anchor="middle" class="p">Fix, push, re-run</text>
+  <line x1="922" y1="300" x2="956" y2="245" stroke="#6b7a92" stroke-width="3"  marker-end="url(#ar)"/>
+  <line x1="922" y1="340" x2="956" y2="465" stroke="#6b7a92" stroke-width="3"  marker-end="url(#ar)"/>
+
+  <rect x="0" y="656" width="1280" height="64" fill="#e8eef8"/>
+  <text x="640" y="695" text-anchor="middle" class="foot">Build validation = run a pipeline on the PR and make it required.</text>
+</svg>
