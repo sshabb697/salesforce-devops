@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title">
+  <title id="title">AI speeds you up. The pipeline keeps you safe.</title>
+  <defs>
+    <style>
+      .title { font: 700 34px Segoe UI, Arial, sans-serif; fill: #1b2436; }
+      .sub { font: 600 18px Segoe UI, Arial, sans-serif; fill: #5d6b82; }
+      .h { font: 700 21px Segoe UI, Arial, sans-serif; fill: #1b2436; }
+      .p { font: 16px Segoe UI, Arial, sans-serif; fill: #44516a; }
+      .code { font: 600 13px Consolas, monospace; fill: #0b3d75; }
+      .lab { font: 700 15px Segoe UI, Arial, sans-serif; fill: #44516a; }
+      .band { font: 700 16px Segoe UI, Arial, sans-serif; letter-spacing: 1px; }
+      .foot { font: 600 17px Segoe UI, Arial, sans-serif; fill: #1b2436; }
+      .n { font: 700 18px Segoe UI, Arial, sans-serif; fill: #fff; }
+    </style>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7a92"/></marker>
+  </defs>
+  <rect width="1280" height="720" fill="#f5f7fb"/>
+  <text x="50" y="62" class="title">AI speeds you up. The pipeline keeps you safe.</text>
+  <text x="50" y="96" class="sub">AI writes a first draft. People and gates decide what reaches Production.</text>
+  <rect x="40" y="170" width="220" height="250" rx="16" fill="#fff" stroke="#6f42c1" stroke-width="3"/>
+  <rect x="40" y="170" width="220" height="10" rx="5" fill="#6f42c1"/>
+  <text x="150" y="216" text-anchor="middle" font-size="30">🤖</text>
+  <text x="150" y="254" text-anchor="middle" class="h">AI assistant</text>
+  <text x="150" y="282" text-anchor="middle" class="p">Agentforce Vibes,</text>
+  <text x="150" y="305" text-anchor="middle" class="p">Claude, Copilot…</text>
+  <text x="150" y="328" text-anchor="middle" class="p"></text>
+  <text x="150" y="351" text-anchor="middle" class="p">Writes code</text>
+  <text x="150" y="374" text-anchor="middle" class="p">and tests</text>
+  <rect x="300" y="170" width="220" height="250" rx="16" fill="#fff" stroke="#0b5cab" stroke-width="3"/>
+  <rect x="300" y="170" width="220" height="10" rx="5" fill="#0b5cab"/>
+  <text x="410" y="216" text-anchor="middle" font-size="30">🧑‍💻</text>
+  <text x="410" y="254" text-anchor="middle" class="h">Dev or scratch org</text>
+  <text x="410" y="282" text-anchor="middle" class="p">Never Production</text>
+  <text x="410" y="305" text-anchor="middle" class="p">No real customer</text>
+  <text x="410" y="328" text-anchor="middle" class="p">data</text>
+  <rect x="560" y="170" width="220" height="250" rx="16" fill="#fff" stroke="#c25e00" stroke-width="3"/>
+  <rect x="560" y="170" width="220" height="10" rx="5" fill="#c25e00"/>
+  <text x="670" y="216" text-anchor="middle" font-size="30">👀</text>
+  <text x="670" y="254" text-anchor="middle" class="h">You review</text>
+  <text x="670" y="282" text-anchor="middle" class="p">Read every line</text>
+  <text x="670" y="305" text-anchor="middle" class="p">Run the tests</text>
+  <text x="670" y="328" text-anchor="middle" class="p">Own the change</text>
+  <rect x="820" y="170" width="190" height="250" rx="16" fill="#fff" stroke="#2e8540" stroke-width="3"/>
+  <rect x="820" y="170" width="190" height="10" rx="5" fill="#2e8540"/>
+  <text x="915" y="216" text-anchor="middle" font-size="30">🚦</text>
+  <text x="915" y="254" text-anchor="middle" class="h">CI gates</text>
+  <text x="915" y="282" text-anchor="middle" class="p">Tests</text>
+  <text x="915" y="305" text-anchor="middle" class="p">Code Analyzer</text>
+  <text x="915" y="328" text-anchor="middle" class="p">Delta validate</text>
+  <rect x="1050" y="170" width="190" height="250" rx="16" fill="#fff" stroke="#c62828" stroke-width="3"/>
+  <rect x="1050" y="170" width="190" height="10" rx="5" fill="#c62828"/>
+  <text x="1145" y="216" text-anchor="middle" font-size="30">✋</text>
+  <text x="1145" y="254" text-anchor="middle" class="h">Approval</text>
+  <text x="1145" y="282" text-anchor="middle" class="p">A person</text>
+  <text x="1145" y="305" text-anchor="middle" class="p">releases to</text>
+  <text x="1145" y="328" text-anchor="middle" class="p">Production</text>
+  <line x1="262" y1="295" x2="296" y2="295" stroke="#6b7a92" stroke-width="3"  marker-end="url(#ar)"/>
+  <line x1="522" y1="295" x2="556" y2="295" stroke="#6b7a92" stroke-width="3"  marker-end="url(#ar)"/>
+  <line x1="782" y1="295" x2="816" y2="295" stroke="#6b7a92" stroke-width="3"  marker-end="url(#ar)"/>
+  <line x1="1012" y1="295" x2="1046" y2="295" stroke="#6b7a92" stroke-width="3"  marker-end="url(#ar)"/>
+  <rect x="40" y="460" width="1200" height="150" rx="14" fill="#c62828" fill-opacity=".10" stroke="#c62828" stroke-opacity=".5" stroke-dasharray="6 5"/>
+  <text x="58" y="488" text-anchor="start" class="band" fill="#c62828">GUARDRAILS</text>
+  <text x="70" y="530" class="p">• No secrets, keys or customer data in prompts</text>
+  <text x="660" y="530" class="p">• AI gets least-privilege org access</text>
+  <text x="70" y="570" class="p">• Same gates as human code: tests, scans, review</text>
+  <text x="660" y="570" class="p">• Say in the PR which parts AI wrote</text>
+
+  <rect x="0" y="656" width="1280" height="64" fill="#e8eef8"/>
+  <text x="640" y="695" text-anchor="middle" class="foot">DORA 2025: AI raises delivery speed and instability. Gates are how you keep the speed.</text>
+</svg>
