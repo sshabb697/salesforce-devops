@@ -61,7 +61,7 @@
       { type: 'section', kicker: 'Part 2', title: 'package.xml in Depth', sub: 'Order bill — kya pack karna hai, kitna, kaunsa version' },
       { type: 'image', title: 'package.xml = the order bill', src: 'assets/images/package-xml-bill.svg', alt: 'package.xml compared to a food order bill',
         side: [['📦', '&lt;types&gt;', 'One block per type'], ['🍛', '&lt;members&gt;', 'Each item you want'], ['🏷️', '&lt;name&gt;', 'The exact type name'], ['🔢', '&lt;version&gt;', 'API version, e.g. 62.0']] },
-      { type: 'term', title: 'Reading a package.xml', lines: '<Package xmlns="http://soap.sforce.com/2006/04/metadata">\n    <types>\n        <members>Delivery_Order__c</members>\n        <name>CustomObject</name>\n    </types>\n    <types>\n        <members>Delivery_Order__c.Delivery_Fee__c</members>\n        <members>Delivery_Order__c.Delivery_Date__c</members>\n        <name>CustomField</name>\n    </types>\n    <types>\n        <members>*</members>\n        <name>ApexClass</name>\n    </types>\n    <version>62.0</version>\n</Package>',
+      { type: 'term', title: 'Reading a package.xml', lines: '<Package xmlns="http://soap.sforce.com/2006/04/metadata">\n    <types>\n        <members>Delivery_Order__c.Delivery_Fee__c</members>\n        <members>Delivery_Order__c.Delivery_Date__c</members>\n        <name>CustomField</name>\n    </types>\n    <types>\n        <members>*</members>\n        <name>ApexClass</name>\n    </types>\n    <version>62.0</version>\n</Package>',
         note: '<code>*</code> = is type ke sab items. Ek <code>&lt;types&gt;</code> block me kai <code>&lt;members&gt;</code> ho sakte hain.' },
       { type: 'table', title: 'Wildcard * — where it works and where it does not', head: ['Type', '* works?', 'What to do'], rows: [
         ['ApexClass, ApexTrigger, Flow, LWC, PermissionSet', '✅ Yes', 'Gets all of them'], ['CustomObject', '⚠️ Custom only', 'Name standard objects: <code>Account</code>, <code>Case</code>'],
@@ -282,7 +282,7 @@ sf.prod.sessionId = paste the Access Token of acme-prod`;
       { type: 'cards', title: 'ANT in one slide', cols: 3, cards: [
         ['☕', 'Java + Apache Ant', 'Plus <code>ant-salesforce.jar</code> from Salesforce'], ['📜', 'build.xml', 'Targets: retrieve, validate, deploy'], ['🔑', 'build.properties', 'Where to log in — keep it secret'],
         ['🪦', 'Retired in Spring ’24', 'Still runs, no updates after API 59, no support'], ['🏚️', 'Why learn it?', 'Old projects and CI jobs still use it'], ['➡️', 'Move to the CLI', 'Salesforce’s advice for every team']] },
-      { type: 'term', title: 'build.xml — the recipe', lines: buildXml.split('\n').slice(0, 18).join('\n') + '\n    …',
+      { type: 'term', title: 'build.xml — the recipe', lines: buildXml.split('\n').slice(0, 14).join('\n') + '\n    …',
         note: '<code>sf:retrieve</code> aur <code>sf:deploy</code> = ANT ke Salesforce tasks. Har <code>target</code> = ek command.' },
       { type: 'term', title: 'Log in safely: use the CLI’s token', lines: '# get the access token and URL of an org you are logged in to\n$ sf org display --target-org acme-dev\nAccess Token   00Dxx0000001gPL!AQ4AQ…\nInstance Url   https://acme-dev.develop.my.salesforce.com\n# paste them into build.properties as sessionId + serverurl\n# old way: password + security token (being retired)',
         side: [['🙈', 'Secret', 'Add build.properties to .gitignore'], ['⏰', 'Tokens expire', 'Run sf org display again'], ['🚫', 'Password login', 'Salesforce retires SOAP login() in Summer ’27']] },

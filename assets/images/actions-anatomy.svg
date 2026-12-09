@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title">
+  <title id="title">Anatomy of a GitHub Actions workflow</title>
+  <defs>
+    <style>
+      .title { font: 700 34px Segoe UI, Arial, sans-serif; fill: #1b2436; }
+      .sub { font: 600 18px Segoe UI, Arial, sans-serif; fill: #5d6b82; }
+      .h { font: 700 21px Segoe UI, Arial, sans-serif; fill: #1b2436; }
+      .p { font: 16px Segoe UI, Arial, sans-serif; fill: #44516a; }
+      .code { font: 600 13px Consolas, monospace; fill: #0b3d75; }
+      .lab { font: 700 15px Segoe UI, Arial, sans-serif; fill: #44516a; }
+      .band { font: 700 16px Segoe UI, Arial, sans-serif; letter-spacing: 1px; }
+      .foot { font: 600 17px Segoe UI, Arial, sans-serif; fill: #1b2436; }
+      .n { font: 700 18px Segoe UI, Arial, sans-serif; fill: #fff; }
+    </style>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7a92"/></marker>
+  </defs>
+  <rect width="1280" height="720" fill="#f5f7fb"/>
+  <text x="50" y="62" class="title">Anatomy of a GitHub Actions workflow</text>
+  <text x="50" y="96" class="sub">Event → workflow → jobs → steps. Every job gets a brand-new runner machine.</text>
+  <rect x="50" y="170" width="250" height="330" rx="16" fill="#fff" stroke="#c25e00" stroke-width="3"/>
+  <rect x="50" y="170" width="250" height="10" rx="5" fill="#c25e00"/>
+  <text x="175" y="216" text-anchor="middle" font-size="30">⚡</text>
+  <text x="175" y="254" text-anchor="middle" class="h">Event</text>
+  <text x="175" y="282" text-anchor="middle" class="p">push</text>
+  <text x="175" y="305" text-anchor="middle" class="p">pull_request</text>
+  <text x="175" y="328" text-anchor="middle" class="p">workflow_dispatch</text>
+  <text x="175" y="351" text-anchor="middle" class="p">schedule (cron)</text>
+  <text x="175" y="374" text-anchor="middle" class="p"></text>
+  <text x="175" y="397" text-anchor="middle" class="p">Something happens</text>
+  <text x="175" y="420" text-anchor="middle" class="p">in GitHub</text>
+  <rect x="350" y="130" width="560" height="460" rx="14" fill="#0b5cab" fill-opacity=".10" stroke="#0b5cab" stroke-opacity=".5" stroke-dasharray="6 5"/>
+  <text x="368" y="158" text-anchor="start" class="band" fill="#0b5cab">.github/workflows/ci.yml</text>
+  <rect x="380" y="180" width="240" height="380" rx="16" fill="#fff" stroke="#0b5cab" stroke-width="3"/>
+  <rect x="380" y="180" width="240" height="10" rx="5" fill="#0b5cab"/>
+  <text x="500" y="226" text-anchor="middle" font-size="30">🖥️</text>
+  <text x="500" y="264" text-anchor="middle" class="h">Job: test</text>
+  <text x="500" y="292" text-anchor="middle" class="p">runs-on: ubuntu-latest</text>
+  <text x="500" y="315" text-anchor="middle" class="p"></text>
+  <text x="500" y="338" text-anchor="middle" class="p">Step 1</text>
+  <text x="500" y="361" text-anchor="middle" class="code">uses: actions/checkout@v7</text>
+  <text x="500" y="384" text-anchor="middle" class="p">Step 2</text>
+  <text x="500" y="407" text-anchor="middle" class="code">uses: actions/setup-node@v7</text>
+  <text x="500" y="430" text-anchor="middle" class="p">Step 3</text>
+  <text x="500" y="453" text-anchor="middle" class="code">run: npm ci</text>
+  <text x="500" y="476" text-anchor="middle" class="p">Step 4</text>
+  <text x="500" y="499" text-anchor="middle" class="code">run: npm run test:unit</text>
+  <rect x="640" y="180" width="240" height="380" rx="16" fill="#fff" stroke="#0b5cab" stroke-width="3"/>
+  <rect x="640" y="180" width="240" height="10" rx="5" fill="#0b5cab"/>
+  <text x="760" y="226" text-anchor="middle" font-size="30">🖥️</text>
+  <text x="760" y="264" text-anchor="middle" class="h">Job: scan</text>
+  <text x="760" y="292" text-anchor="middle" class="p">runs-on: ubuntu-latest</text>
+  <text x="760" y="315" text-anchor="middle" class="p"></text>
+  <text x="760" y="338" text-anchor="middle" class="p">A fresh machine</text>
+  <text x="760" y="361" text-anchor="middle" class="p">for every job</text>
+  <text x="760" y="384" text-anchor="middle" class="p"></text>
+  <text x="760" y="407" text-anchor="middle" class="p">Jobs run side by side</text>
+  <text x="760" y="430" text-anchor="middle" class="p">unless you add</text>
+  <text x="760" y="453" text-anchor="middle" class="code">needs: test</text>
+  <text x="760" y="476" text-anchor="middle" class="p"></text>
+  <text x="760" y="499" text-anchor="middle" class="p">Each job: own runner</text>
+  <rect x="960" y="170" width="270" height="330" rx="16" fill="#fff" stroke="#2e8540" stroke-width="3"/>
+  <rect x="960" y="170" width="270" height="10" rx="5" fill="#2e8540"/>
+  <text x="1095" y="216" text-anchor="middle" font-size="30">📋</text>
+  <text x="1095" y="254" text-anchor="middle" class="h">Result</text>
+  <text x="1095" y="282" text-anchor="middle" class="p">✅ or ❌ on the commit</text>
+  <text x="1095" y="305" text-anchor="middle" class="p">and the pull request</text>
+  <text x="1095" y="328" text-anchor="middle" class="p"></text>
+  <text x="1095" y="351" text-anchor="middle" class="p">Logs for every step</text>
+  <text x="1095" y="374" text-anchor="middle" class="p">Artifacts to download</text>
+  <text x="1095" y="397" text-anchor="middle" class="p">Job summary</text>
+  <line x1="302" y1="335" x2="376" y2="335" stroke="#6b7a92" stroke-width="3"  marker-end="url(#ar)"/>
+  <text x="339" y="322" text-anchor="middle" class="lab">triggers</text>
+  <line x1="912" y1="335" x2="956" y2="335" stroke="#6b7a92" stroke-width="3"  marker-end="url(#ar)"/>
+
+  <rect x="0" y="656" width="1280" height="64" fill="#e8eef8"/>
+  <text x="640" y="695" text-anchor="middle" class="foot">uses = run someone’s ready-made action.  run = run your own command.</text>
+</svg>

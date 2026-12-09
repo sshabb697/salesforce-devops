@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title">
+  <title id="title">Deploy on merge, with approval for Production</title>
+  <defs>
+    <style>
+      .title { font: 700 34px Segoe UI, Arial, sans-serif; fill: #1b2436; }
+      .sub { font: 600 18px Segoe UI, Arial, sans-serif; fill: #5d6b82; }
+      .h { font: 700 21px Segoe UI, Arial, sans-serif; fill: #1b2436; }
+      .p { font: 16px Segoe UI, Arial, sans-serif; fill: #44516a; }
+      .code { font: 600 13px Consolas, monospace; fill: #0b3d75; }
+      .lab { font: 700 15px Segoe UI, Arial, sans-serif; fill: #44516a; }
+      .band { font: 700 16px Segoe UI, Arial, sans-serif; letter-spacing: 1px; }
+      .foot { font: 600 17px Segoe UI, Arial, sans-serif; fill: #1b2436; }
+      .n { font: 700 18px Segoe UI, Arial, sans-serif; fill: #fff; }
+    </style>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7a92"/></marker>
+  </defs>
+  <rect width="1280" height="720" fill="#f5f7fb"/>
+  <text x="50" y="62" class="title">Deploy on merge, with approval for Production</text>
+  <text x="50" y="96" class="sub">Environments hold each org’s secrets — and can pause a job until a person approves.</text>
+  <rect x="40" y="120" width="1200" height="200" rx="14" fill="#2e8540" fill-opacity=".10" stroke="#2e8540" stroke-opacity=".5" stroke-dasharray="6 5"/>
+  <text x="1222" y="148" text-anchor="end" class="band" fill="#2e8540">MERGE TO develop</text>
+  <rect x="40" y="345" width="1200" height="240" rx="14" fill="#6f42c1" fill-opacity=".10" stroke="#6f42c1" stroke-opacity=".5" stroke-dasharray="6 5"/>
+  <text x="1222" y="373" text-anchor="end" class="band" fill="#6f42c1">MERGE TO main (release)</text>
+  <rect x="70" y="160" width="230" height="140" rx="16" fill="#fff" stroke="#2e8540" stroke-width="3"/>
+  <rect x="70" y="160" width="230" height="10" rx="5" fill="#2e8540"/>
+  <text x="185" y="206" text-anchor="middle" class="h">Push to develop</text>
+  <text x="185" y="234" text-anchor="middle" class="p">PR merged</text>
+  <text x="185" y="257" text-anchor="middle" class="code">on: push</text>
+  <rect x="370" y="160" width="300" height="140" rx="16" fill="#fff" stroke="#2e8540" stroke-width="3"/>
+  <rect x="370" y="160" width="300" height="10" rx="5" fill="#2e8540"/>
+  <text x="520" y="206" text-anchor="middle" class="h">Job: deploy-dev</text>
+  <text x="520" y="234" text-anchor="middle" class="code">environment: dev</text>
+  <text x="520" y="257" text-anchor="middle" class="p">JWT login, deploy</text>
+  <rect x="740" y="160" width="230" height="140" rx="16" fill="#fff" stroke="#0b5cab" stroke-width="3"/>
+  <rect x="740" y="160" width="230" height="10" rx="5" fill="#0b5cab"/>
+  <text x="855" y="206" text-anchor="middle" class="h">acme-dev</text>
+  <text x="855" y="234" text-anchor="middle" class="p">Updated in minutes</text>
+  <text x="855" y="257" text-anchor="middle" class="p">No approval needed</text>
+  <line x1="302" y1="230" x2="366" y2="230" stroke="#6b7a92" stroke-width="3"  marker-end="url(#ar)"/>
+  <line x1="672" y1="230" x2="736" y2="230" stroke="#6b7a92" stroke-width="3"  marker-end="url(#ar)"/>
+  <rect x="70" y="395" width="200" height="160" rx="16" fill="#fff" stroke="#6f42c1" stroke-width="3"/>
+  <rect x="70" y="395" width="200" height="10" rx="5" fill="#6f42c1"/>
+  <text x="170" y="441" text-anchor="middle" class="h">Push to main</text>
+  <text x="170" y="469" text-anchor="middle" class="p">release PR</text>
+  <text x="170" y="492" text-anchor="middle" class="p">merged</text>
+  <rect x="320" y="395" width="230" height="160" rx="16" fill="#fff" stroke="#6f42c1" stroke-width="3"/>
+  <rect x="320" y="395" width="230" height="10" rx="5" fill="#6f42c1"/>
+  <text x="435" y="441" text-anchor="middle" class="h">Job: validate</text>
+  <text x="435" y="469" text-anchor="middle" class="code">deploy validate</text>
+  <text x="435" y="492" text-anchor="middle" class="p">RunLocalTests</text>
+  <text x="435" y="515" text-anchor="middle" class="p">output: job ID</text>
+  <rect x="600" y="395" width="230" height="160" rx="16" fill="#fff" stroke="#c25e00" stroke-width="3"/>
+  <rect x="600" y="395" width="230" height="10" rx="5" fill="#c25e00"/>
+  <text x="715" y="441" text-anchor="middle" class="h">⏸ Approval</text>
+  <text x="715" y="469" text-anchor="middle" class="code">environment: production</text>
+  <text x="715" y="492" text-anchor="middle" class="p">Reviewer clicks</text>
+  <text x="715" y="515" text-anchor="middle" class="p">Approve and deploy</text>
+  <rect x="880" y="395" width="160" height="160" rx="16" fill="#fff" stroke="#6f42c1" stroke-width="3"/>
+  <rect x="880" y="395" width="160" height="10" rx="5" fill="#6f42c1"/>
+  <text x="960" y="441" text-anchor="middle" class="h">Job: release</text>
+  <text x="960" y="469" text-anchor="middle" class="code">deploy quick</text>
+  <text x="960" y="492" text-anchor="middle" class="p">seconds</text>
+  <rect x="1080" y="395" width="140" height="160" rx="16" fill="#fff" stroke="#0b5cab" stroke-width="3"/>
+  <rect x="1080" y="395" width="140" height="10" rx="5" fill="#0b5cab"/>
+  <text x="1150" y="441" text-anchor="middle" class="h">acme-prod</text>
+  <text x="1150" y="469" text-anchor="middle" class="p">Live</text>
+  <text x="1150" y="492" text-anchor="middle" class="p">Tag + release</text>
+  <text x="1150" y="515" text-anchor="middle" class="p">notes</text>
+  <line x1="272" y1="475" x2="316" y2="475" stroke="#6b7a92" stroke-width="3"  marker-end="url(#ar)"/>
+  <line x1="552" y1="475" x2="596" y2="475" stroke="#6b7a92" stroke-width="3"  marker-end="url(#ar)"/>
+  <line x1="832" y1="475" x2="876" y2="475" stroke="#6b7a92" stroke-width="3"  marker-end="url(#ar)"/>
+  <line x1="1042" y1="475" x2="1076" y2="475" stroke="#6b7a92" stroke-width="3"  marker-end="url(#ar)"/>
+
+  <rect x="0" y="656" width="1280" height="64" fill="#e8eef8"/>
+  <text x="640" y="695" text-anchor="middle" class="foot">Validate first, approve, then quick deploy: Production gets exactly what was tested.</text>
+</svg>

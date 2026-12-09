@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title">
+  <title id="title">Pull request checks</title>
+  <defs>
+    <style>
+      .title { font: 700 34px Segoe UI, Arial, sans-serif; fill: #1b2436; }
+      .sub { font: 600 18px Segoe UI, Arial, sans-serif; fill: #5d6b82; }
+      .h { font: 700 21px Segoe UI, Arial, sans-serif; fill: #1b2436; }
+      .p { font: 16px Segoe UI, Arial, sans-serif; fill: #44516a; }
+      .code { font: 600 13px Consolas, monospace; fill: #0b3d75; }
+      .lab { font: 700 15px Segoe UI, Arial, sans-serif; fill: #44516a; }
+      .band { font: 700 16px Segoe UI, Arial, sans-serif; letter-spacing: 1px; }
+      .foot { font: 600 17px Segoe UI, Arial, sans-serif; fill: #1b2436; }
+      .n { font: 700 18px Segoe UI, Arial, sans-serif; fill: #fff; }
+    </style>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7a92"/></marker>
+  </defs>
+  <rect width="1280" height="720" fill="#f5f7fb"/>
+  <text x="50" y="62" class="title">Pull request checks</text>
+  <text x="50" y="96" class="sub">Every pull request is tested before anyone can merge it.</text>
+  <rect x="40" y="200" width="200" height="200" rx="16" fill="#fff" stroke="#2e8540" stroke-width="3"/>
+  <rect x="40" y="200" width="200" height="10" rx="5" fill="#2e8540"/>
+  <text x="140" y="246" text-anchor="middle" font-size="30">🌿</text>
+  <text x="140" y="284" text-anchor="middle" class="h">Push branch</text>
+  <text x="140" y="312" text-anchor="middle" class="code">feature/JIRA-201</text>
+  <text x="140" y="335" text-anchor="middle" class="p">from VS Code</text>
+  <rect x="280" y="200" width="200" height="200" rx="16" fill="#fff" stroke="#c25e00" stroke-width="3"/>
+  <rect x="280" y="200" width="200" height="10" rx="5" fill="#c25e00"/>
+  <text x="380" y="246" text-anchor="middle" font-size="30">🔀</text>
+  <text x="380" y="284" text-anchor="middle" class="h">Open PR</text>
+  <text x="380" y="312" text-anchor="middle" class="p">into develop</text>
+  <text x="380" y="335" text-anchor="middle" class="p">workflow starts</text>
+  <line x1="242" y1="300" x2="276" y2="300" stroke="#6b7a92" stroke-width="3"  marker-end="url(#ar)"/>
+  <rect x="520" y="120" width="420" height="470" rx="14" fill="#0b5cab" fill-opacity=".10" stroke="#0b5cab" stroke-opacity=".5" stroke-dasharray="6 5"/>
+  <text x="538" y="148" text-anchor="start" class="band" fill="#0b5cab">CHECKS (run in parallel)</text>
+  <rect x="545" y="160" width="370" height="120" rx="16" fill="#fff" stroke="#0b5cab" stroke-width="3"/>
+  <rect x="545" y="160" width="370" height="10" rx="5" fill="#0b5cab"/>
+  <text x="730" y="206" text-anchor="middle" class="h">Jest · ESLint · Prettier</text>
+  <text x="730" y="234" text-anchor="middle" class="p">No org needed</text>
+  <text x="730" y="257" text-anchor="middle" class="code">npm run test:unit</text>
+  <rect x="545" y="300" width="370" height="120" rx="16" fill="#fff" stroke="#0b5cab" stroke-width="3"/>
+  <rect x="545" y="300" width="370" height="10" rx="5" fill="#0b5cab"/>
+  <text x="730" y="346" text-anchor="middle" class="h">Code Analyzer</text>
+  <text x="730" y="374" text-anchor="middle" class="p">Fail on Critical / High</text>
+  <text x="730" y="397" text-anchor="middle" class="code">--severity-threshold 2</text>
+  <rect x="545" y="440" width="370" height="130" rx="16" fill="#fff" stroke="#0b5cab" stroke-width="3"/>
+  <rect x="545" y="440" width="370" height="10" rx="5" fill="#0b5cab"/>
+  <text x="730" y="486" text-anchor="middle" class="h">Validate in acme-dev</text>
+  <text x="730" y="514" text-anchor="middle" class="p">JWT login from secrets</text>
+  <text x="730" y="537" text-anchor="middle" class="code">sf project deploy validate</text>
+  <text x="730" y="560" text-anchor="middle" class="p">Apex tests run</text>
+  <line x1="482" y1="300" x2="541" y2="220" stroke="#6b7a92" stroke-width="3"  marker-end="url(#ar)"/>
+  <line x1="482" y1="300" x2="541" y2="360" stroke="#6b7a92" stroke-width="3"  marker-end="url(#ar)"/>
+  <line x1="482" y1="300" x2="541" y2="505" stroke="#6b7a92" stroke-width="3"  marker-end="url(#ar)"/>
+  <rect x="990" y="150" width="250" height="180" rx="16" fill="#fff" stroke="#2e8540" stroke-width="3"/>
+  <rect x="990" y="150" width="250" height="10" rx="5" fill="#2e8540"/>
+  <text x="1115" y="196" text-anchor="middle" font-size="30">🟢</text>
+  <text x="1115" y="234" text-anchor="middle" class="h">All green ✅</text>
+  <text x="1115" y="262" text-anchor="middle" class="p">Merge button</text>
+  <text x="1115" y="285" text-anchor="middle" class="p">turns on</text>
+  <rect x="990" y="370" width="250" height="190" rx="16" fill="#fff" stroke="#c62828" stroke-width="3"/>
+  <rect x="990" y="370" width="250" height="10" rx="5" fill="#c62828"/>
+  <text x="1115" y="416" text-anchor="middle" font-size="30">🔴</text>
+  <text x="1115" y="454" text-anchor="middle" class="h">Any red ❌</text>
+  <text x="1115" y="482" text-anchor="middle" class="p">Merge blocked</text>
+  <text x="1115" y="505" text-anchor="middle" class="p">Fix, push again,</text>
+  <text x="1115" y="528" text-anchor="middle" class="p">checks re-run</text>
+  <line x1="942" y1="330" x2="986" y2="245" stroke="#6b7a92" stroke-width="3"  marker-end="url(#ar)"/>
+  <line x1="942" y1="380" x2="986" y2="460" stroke="#6b7a92" stroke-width="3"  marker-end="url(#ar)"/>
+
+  <rect x="0" y="656" width="1280" height="64" fill="#e8eef8"/>
+  <text x="640" y="695" text-anchor="middle" class="foot">Branch protection “Require status checks” makes these checks mandatory.</text>
+</svg>
