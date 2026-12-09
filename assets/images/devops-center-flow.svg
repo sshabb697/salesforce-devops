@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title">
+  <title id="title">DevOps Center: Git for admins, with clicks</title>
+  <defs>
+    <style>
+      .title { font: 700 34px Segoe UI, Arial, sans-serif; fill: #1b2436; }
+      .sub { font: 600 18px Segoe UI, Arial, sans-serif; fill: #5d6b82; }
+      .h { font: 700 21px Segoe UI, Arial, sans-serif; fill: #1b2436; }
+      .p { font: 16px Segoe UI, Arial, sans-serif; fill: #44516a; }
+      .code { font: 600 13px Consolas, monospace; fill: #0b3d75; }
+      .lab { font: 700 15px Segoe UI, Arial, sans-serif; fill: #44516a; }
+      .band { font: 700 16px Segoe UI, Arial, sans-serif; letter-spacing: 1px; }
+      .foot { font: 600 17px Segoe UI, Arial, sans-serif; fill: #1b2436; }
+      .n { font: 700 18px Segoe UI, Arial, sans-serif; fill: #fff; }
+    </style>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7a92"/></marker>
+  </defs>
+  <rect width="1280" height="720" fill="#f5f7fb"/>
+  <text x="50" y="62" class="title">DevOps Center: Git for admins, with clicks</text>
+  <text x="50" y="96" class="sub">A work item gets its own branch. Promoting merges it and deploys it to the next stage.</text>
+  <rect x="40" y="150" width="250" height="230" rx="16" fill="#fff" stroke="#0b5cab" stroke-width="3"/>
+  <rect x="40" y="150" width="250" height="10" rx="5" fill="#0b5cab"/>
+  <text x="165" y="196" text-anchor="middle" font-size="30">📝</text>
+  <text x="165" y="234" text-anchor="middle" class="h">Work item</text>
+  <text x="165" y="262" text-anchor="middle" class="code">WI-000001</text>
+  <text x="165" y="285" text-anchor="middle" class="p">Add Customer Tier</text>
+  <text x="165" y="308" text-anchor="middle" class="p"></text>
+  <text x="165" y="331" text-anchor="middle" class="p">Start development</text>
+  <rect x="330" y="150" width="270" height="230" rx="16" fill="#fff" stroke="#0b5cab" stroke-width="3"/>
+  <rect x="330" y="150" width="270" height="10" rx="5" fill="#0b5cab"/>
+  <text x="465" y="196" text-anchor="middle" font-size="30">🧑‍💻</text>
+  <text x="465" y="234" text-anchor="middle" class="h">Development env</text>
+  <text x="465" y="262" text-anchor="middle" class="code">acme-dc-dev</text>
+  <text x="465" y="285" text-anchor="middle" class="p">Build with clicks</text>
+  <text x="465" y="308" text-anchor="middle" class="p">Pull changes</text>
+  <text x="465" y="331" text-anchor="middle" class="p">Commit</text>
+  <rect x="640" y="150" width="270" height="230" rx="16" fill="#fff" stroke="#2e8540" stroke-width="3"/>
+  <rect x="640" y="150" width="270" height="10" rx="5" fill="#2e8540"/>
+  <text x="775" y="196" text-anchor="middle" font-size="30">🌿</text>
+  <text x="775" y="234" text-anchor="middle" class="h">GitHub</text>
+  <text x="775" y="262" text-anchor="middle" class="code">feature/WI-000001</text>
+  <text x="775" y="285" text-anchor="middle" class="p">Review = pull request</text>
+  <line x1="292" y1="265" x2="326" y2="265" stroke="#6b7a92" stroke-width="3"  marker-end="url(#ar)"/>
+  <line x1="602" y1="265" x2="636" y2="265" stroke="#6b7a92" stroke-width="3"  marker-end="url(#ar)"/>
+  <rect x="40" y="420" width="1200" height="200" rx="14" fill="#c25e00" fill-opacity=".10" stroke="#c25e00" stroke-opacity=".5" stroke-dasharray="6 5"/>
+  <text x="58" y="448" text-anchor="start" class="band" fill="#c25e00">PIPELINE  (promote = merge + deploy)</text>
+  <rect x="80" y="460" width="300" height="140" rx="16" fill="#fff" stroke="#c25e00" stroke-width="3"/>
+  <rect x="80" y="460" width="300" height="10" rx="5" fill="#c25e00"/>
+  <text x="230" y="506" text-anchor="middle" class="h">Integration</text>
+  <text x="230" y="534" text-anchor="middle" class="code">acme-dev</text>
+  <text x="230" y="557" text-anchor="middle" class="code">integration branch</text>
+  <rect x="480" y="460" width="300" height="140" rx="16" fill="#fff" stroke="#c62828" stroke-width="3"/>
+  <rect x="480" y="460" width="300" height="10" rx="5" fill="#c62828"/>
+  <text x="630" y="506" text-anchor="middle" class="h">Production</text>
+  <text x="630" y="534" text-anchor="middle" class="code">acme-prod</text>
+  <text x="630" y="557" text-anchor="middle" class="code">main branch</text>
+  <rect x="880" y="460" width="320" height="140" rx="16" fill="#fff" stroke="#8a99b0" stroke-width="3"/>
+  <rect x="880" y="460" width="320" height="10" rx="5" fill="#8a99b0"/>
+  <text x="1040" y="506" text-anchor="middle" class="h">History</text>
+  <text x="1040" y="534" text-anchor="middle" class="p">Who promoted what, when</text>
+  <text x="1040" y="557" text-anchor="middle" class="p">Conflicts flagged early</text>
+  <line x1="382" y1="530" x2="476" y2="530" stroke="#6b7a92" stroke-width="3"  marker-end="url(#ar)"/>
+  <text x="429" y="520" text-anchor="middle" class="lab">Promote</text>
+  <rect x="950" y="150" width="280" height="230" rx="16" fill="#fff" stroke="#6f42c1" stroke-width="3"/>
+  <rect x="950" y="150" width="280" height="10" rx="5" fill="#6f42c1"/>
+  <text x="1090" y="196" text-anchor="middle" font-size="30">🎁</text>
+  <text x="1090" y="234" text-anchor="middle" class="h">Free</text>
+  <text x="1090" y="262" text-anchor="middle" class="p">Built into Salesforce</text>
+  <text x="1090" y="285" text-anchor="middle" class="p">Enable in Setup</text>
+  <text x="1090" y="308" text-anchor="middle" class="p">Clicks, not YAML</text>
+
+  <rect x="0" y="656" width="1280" height="64" fill="#e8eef8"/>
+  <text x="640" y="695" text-anchor="middle" class="foot">The same Git ideas as Classes 15–22, without writing a single line of YAML.</text>
+</svg>

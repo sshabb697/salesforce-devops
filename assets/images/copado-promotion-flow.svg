@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title">
+  <title id="title">Promote forward, back-promote sideways</title>
+  <defs>
+    <style>
+      .title { font: 700 34px Segoe UI, Arial, sans-serif; fill: #1b2436; }
+      .sub { font: 600 18px Segoe UI, Arial, sans-serif; fill: #5d6b82; }
+      .h { font: 700 21px Segoe UI, Arial, sans-serif; fill: #1b2436; }
+      .p { font: 16px Segoe UI, Arial, sans-serif; fill: #44516a; }
+      .code { font: 600 13px Consolas, monospace; fill: #0b3d75; }
+      .lab { font: 700 15px Segoe UI, Arial, sans-serif; fill: #44516a; }
+      .band { font: 700 16px Segoe UI, Arial, sans-serif; letter-spacing: 1px; }
+      .foot { font: 600 17px Segoe UI, Arial, sans-serif; fill: #1b2436; }
+      .n { font: 700 18px Segoe UI, Arial, sans-serif; fill: #fff; }
+    </style>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7a92"/></marker>
+  </defs>
+  <rect width="1280" height="720" fill="#f5f7fb"/>
+  <text x="50" y="62" class="title">Promote forward, back-promote sideways</text>
+  <text x="50" y="96" class="sub">Each promotion merges branches in Git and deploys the stories to the next org.</text>
+  <rect x="40" y="150" width="230" height="150" rx="16" fill="#fff" stroke="#0b5cab" stroke-width="3"/>
+  <rect x="40" y="150" width="230" height="10" rx="5" fill="#0b5cab"/>
+  <text x="155" y="196" text-anchor="middle" font-size="30">🧑‍💻</text>
+  <text x="155" y="234" text-anchor="middle" class="h">Dev1</text>
+  <text x="155" y="262" text-anchor="middle" class="code">dev1 branch</text>
+  <text x="155" y="285" text-anchor="middle" class="p">You build here</text>
+  <rect x="40" y="410" width="230" height="150" rx="16" fill="#fff" stroke="#0b5cab" stroke-width="3"/>
+  <rect x="40" y="410" width="230" height="10" rx="5" fill="#0b5cab"/>
+  <text x="155" y="456" text-anchor="middle" font-size="30">🧑‍💻</text>
+  <text x="155" y="494" text-anchor="middle" class="h">Dev2</text>
+  <text x="155" y="522" text-anchor="middle" class="code">dev2 branch</text>
+  <text x="155" y="545" text-anchor="middle" class="p">A teammate builds here</text>
+  <rect x="480" y="270" width="260" height="170" rx="16" fill="#fff" stroke="#c25e00" stroke-width="3"/>
+  <rect x="480" y="270" width="260" height="10" rx="5" fill="#c25e00"/>
+  <text x="610" y="316" text-anchor="middle" font-size="30">🧪</text>
+  <text x="610" y="354" text-anchor="middle" class="h">UAT</text>
+  <text x="610" y="382" text-anchor="middle" class="code">uat branch</text>
+  <text x="610" y="405" text-anchor="middle" class="p">Testers check here</text>
+  <rect x="950" y="270" width="280" height="170" rx="16" fill="#fff" stroke="#c62828" stroke-width="3"/>
+  <rect x="950" y="270" width="280" height="10" rx="5" fill="#c62828"/>
+  <text x="1090" y="316" text-anchor="middle" font-size="30">🏭</text>
+  <text x="1090" y="354" text-anchor="middle" class="h">Production</text>
+  <text x="1090" y="382" text-anchor="middle" class="code">main branch</text>
+  <text x="1090" y="405" text-anchor="middle" class="p">Quality gates first</text>
+  <line x1="272" y1="225" x2="476" y2="320" stroke="#6b7a92" stroke-width="3"  marker-end="url(#ar)"/>
+  <text x="370" y="240" text-anchor="middle" class="lab">promote US-101</text>
+  <line x1="272" y1="485" x2="476" y2="400" stroke="#6b7a92" stroke-width="3"  marker-end="url(#ar)"/>
+  <text x="370" y="480" text-anchor="middle" class="lab">promote US-102</text>
+  <line x1="742" y1="355" x2="946" y2="355" stroke="#6b7a92" stroke-width="3"  marker-end="url(#ar)"/>
+  <text x="845" y="340" text-anchor="middle" class="lab">promote US-101 + US-102</text>
+  <path d="M610 442 C 600 560, 420 600, 274 540" fill="none" stroke="#2e8540" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#ar)"/>
+  <text x="470" y="600" text-anchor="middle" class="lab" fill="#2e8540">back-promote US-101 into Dev2</text>
+  <rect x="950" y="120" width="280" height="120" rx="16" fill="#fff" stroke="#6f42c1" stroke-width="3"/>
+  <rect x="950" y="120" width="280" height="10" rx="5" fill="#6f42c1"/>
+  <text x="1090" y="166" text-anchor="middle" class="h">Promotion record</text>
+  <text x="1090" y="194" text-anchor="middle" class="p">Source → destination</text>
+  <text x="1090" y="217" text-anchor="middle" class="p">Stories · branch · deploy</text>
+
+  <rect x="0" y="656" width="1280" height="64" fill="#e8eef8"/>
+  <text x="640" y="695" text-anchor="middle" class="foot">Back-promotion keeps lower orgs in step, so Dev2 is not working on old metadata.</text>
+</svg>

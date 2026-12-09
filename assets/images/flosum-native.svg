@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title">
+  <title id="title">Flosum: DevOps that lives inside Salesforce</title>
+  <defs>
+    <style>
+      .title { font: 700 34px Segoe UI, Arial, sans-serif; fill: #1b2436; }
+      .sub { font: 600 18px Segoe UI, Arial, sans-serif; fill: #5d6b82; }
+      .h { font: 700 21px Segoe UI, Arial, sans-serif; fill: #1b2436; }
+      .p { font: 16px Segoe UI, Arial, sans-serif; fill: #44516a; }
+      .code { font: 600 13px Consolas, monospace; fill: #0b3d75; }
+      .lab { font: 700 15px Segoe UI, Arial, sans-serif; fill: #44516a; }
+      .band { font: 700 16px Segoe UI, Arial, sans-serif; letter-spacing: 1px; }
+      .foot { font: 600 17px Segoe UI, Arial, sans-serif; fill: #1b2436; }
+      .n { font: 700 18px Segoe UI, Arial, sans-serif; fill: #fff; }
+    </style>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7a92"/></marker>
+  </defs>
+  <rect width="1280" height="720" fill="#f5f7fb"/>
+  <text x="50" y="62" class="title">Flosum: DevOps that lives inside Salesforce</text>
+  <text x="50" y="96" class="sub">Source, history, deploys and approvals are all records in one Salesforce org.</text>
+  <rect x="40" y="120" width="760" height="500" rx="14" fill="#0a8a7a" fill-opacity=".10" stroke="#0a8a7a" stroke-opacity=".5" stroke-dasharray="6 5"/>
+  <text x="58" y="148" text-anchor="start" class="band" fill="#0a8a7a">YOUR FLOSUM ORG  (a Salesforce org)</text>
+  <rect x="70" y="165" width="220" height="175" rx="16" fill="#fff" stroke="#0a8a7a" stroke-width="3"/>
+  <rect x="70" y="165" width="220" height="10" rx="5" fill="#0a8a7a"/>
+  <text x="180" y="211" text-anchor="middle" font-size="30">🗄️</text>
+  <text x="180" y="249" text-anchor="middle" class="h">Repository</text>
+  <text x="180" y="277" text-anchor="middle" class="p">Branches</text>
+  <text x="180" y="300" text-anchor="middle" class="p">Commits</text>
+  <text x="180" y="323" text-anchor="middle" class="p">Version history</text>
+  <rect x="310" y="165" width="220" height="175" rx="16" fill="#fff" stroke="#0a8a7a" stroke-width="3"/>
+  <rect x="310" y="165" width="220" height="10" rx="5" fill="#0a8a7a"/>
+  <text x="420" y="211" text-anchor="middle" font-size="30">📸</text>
+  <text x="420" y="249" text-anchor="middle" class="h">Snapshots</text>
+  <text x="420" y="277" text-anchor="middle" class="p">Copy of an org’s</text>
+  <text x="420" y="300" text-anchor="middle" class="p">metadata at a time</text>
+  <rect x="550" y="165" width="220" height="175" rx="16" fill="#fff" stroke="#0a8a7a" stroke-width="3"/>
+  <rect x="550" y="165" width="220" height="10" rx="5" fill="#0a8a7a"/>
+  <text x="660" y="211" text-anchor="middle" font-size="30">🧩</text>
+  <text x="660" y="249" text-anchor="middle" class="h">Patches</text>
+  <text x="660" y="277" text-anchor="middle" class="p">The components</text>
+  <text x="660" y="300" text-anchor="middle" class="p">to deploy</text>
+  <rect x="70" y="380" width="220" height="210" rx="16" fill="#fff" stroke="#0a8a7a" stroke-width="3"/>
+  <rect x="70" y="380" width="220" height="10" rx="5" fill="#0a8a7a"/>
+  <text x="180" y="426" text-anchor="middle" font-size="30">🚀</text>
+  <text x="180" y="464" text-anchor="middle" class="h">Deployments</text>
+  <text x="180" y="492" text-anchor="middle" class="p">Validate, deploy</text>
+  <text x="180" y="515" text-anchor="middle" class="p">Logs and history</text>
+  <rect x="310" y="380" width="220" height="210" rx="16" fill="#fff" stroke="#c62828" stroke-width="3"/>
+  <rect x="310" y="380" width="220" height="10" rx="5" fill="#c62828"/>
+  <text x="420" y="426" text-anchor="middle" font-size="30">↩️</text>
+  <text x="420" y="464" text-anchor="middle" class="h">Rollback</text>
+  <text x="420" y="492" text-anchor="middle" class="p">Undo a deploy</text>
+  <text x="420" y="515" text-anchor="middle" class="p">from its backup</text>
+  <rect x="550" y="380" width="220" height="210" rx="16" fill="#fff" stroke="#6f42c1" stroke-width="3"/>
+  <rect x="550" y="380" width="220" height="10" rx="5" fill="#6f42c1"/>
+  <text x="660" y="426" text-anchor="middle" font-size="30">🛡️</text>
+  <text x="660" y="464" text-anchor="middle" class="h">Governance</text>
+  <text x="660" y="492" text-anchor="middle" class="p">Approvals</text>
+  <text x="660" y="515" text-anchor="middle" class="p">Audit trail</text>
+  <text x="660" y="538" text-anchor="middle" class="p">Salesforce security</text>
+  <rect x="880" y="150" width="350" height="150" rx="16" fill="#fff" stroke="#0b5cab" stroke-width="3"/>
+  <rect x="880" y="150" width="350" height="10" rx="5" fill="#0b5cab"/>
+  <text x="1055" y="196" text-anchor="middle" font-size="30">🧑‍💻</text>
+  <text x="1055" y="234" text-anchor="middle" class="h">Dev / sandbox orgs</text>
+  <text x="1055" y="262" text-anchor="middle" class="p">Connected as org records</text>
+  <rect x="880" y="450" width="350" height="150" rx="16" fill="#fff" stroke="#c62828" stroke-width="3"/>
+  <rect x="880" y="450" width="350" height="10" rx="5" fill="#c62828"/>
+  <text x="1055" y="496" text-anchor="middle" font-size="30">🏭</text>
+  <text x="1055" y="534" text-anchor="middle" class="h">Production</text>
+  <text x="1055" y="562" text-anchor="middle" class="p">Deployed to by Flosum</text>
+  <rect x="880" y="320" width="350" height="100" rx="16" fill="#fff" stroke="#8a99b0" stroke-width="3"/>
+  <rect x="880" y="320" width="350" height="10" rx="5" fill="#8a99b0"/>
+  <text x="1055" y="366" text-anchor="middle" class="h">External Git (optional)</text>
+  <text x="1055" y="394" text-anchor="middle" class="p">Sync with GitHub, Azure…</text>
+  <line x1="876" y1="225" x2="806" y2="250" stroke="#6b7a92" stroke-width="3"  marker-end="url(#ar)"/>
+  <line x1="806" y1="500" x2="876" y2="525" stroke="#6b7a92" stroke-width="3"  marker-end="url(#ar)"/>
+
+  <rect x="0" y="656" width="1280" height="64" fill="#e8eef8"/>
+  <text x="640" y="695" text-anchor="middle" class="foot">No outside server holds your code: useful for banks, healthcare and government.</text>
+</svg>

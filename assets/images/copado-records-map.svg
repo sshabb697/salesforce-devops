@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title">
+  <title id="title">Copado is built from Salesforce records</title>
+  <defs>
+    <style>
+      .title { font: 700 34px Segoe UI, Arial, sans-serif; fill: #1b2436; }
+      .sub { font: 600 18px Segoe UI, Arial, sans-serif; fill: #5d6b82; }
+      .h { font: 700 21px Segoe UI, Arial, sans-serif; fill: #1b2436; }
+      .p { font: 16px Segoe UI, Arial, sans-serif; fill: #44516a; }
+      .code { font: 600 13px Consolas, monospace; fill: #0b3d75; }
+      .lab { font: 700 15px Segoe UI, Arial, sans-serif; fill: #44516a; }
+      .band { font: 700 16px Segoe UI, Arial, sans-serif; letter-spacing: 1px; }
+      .foot { font: 600 17px Segoe UI, Arial, sans-serif; fill: #1b2436; }
+      .n { font: 700 18px Segoe UI, Arial, sans-serif; fill: #fff; }
+    </style>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7a92"/></marker>
+  </defs>
+  <rect width="1280" height="720" fill="#f5f7fb"/>
+  <text x="50" y="62" class="title">Copado is built from Salesforce records</text>
+  <text x="50" y="96" class="sub">Set up the connections once. Then every change is a user story that gets promoted.</text>
+  <rect x="40" y="120" width="1200" height="205" rx="14" fill="#1d6fb8" fill-opacity=".10" stroke="#1d6fb8" stroke-opacity=".5" stroke-dasharray="6 5"/>
+  <text x="58" y="148" text-anchor="start" class="band" fill="#1d6fb8">CONNECTIONS  (set up once)</text>
+  <rect x="70" y="160" width="260" height="145" rx="16" fill="#fff" stroke="#1d6fb8" stroke-width="3"/>
+  <rect x="70" y="160" width="260" height="10" rx="5" fill="#1d6fb8"/>
+  <text x="200" y="206" text-anchor="middle" font-size="30">🔑</text>
+  <text x="200" y="244" text-anchor="middle" class="h">Org Credential</text>
+  <text x="200" y="272" text-anchor="middle" class="p">OAuth sign-in to one org</text>
+  <text x="200" y="295" text-anchor="middle" class="p">for one user</text>
+  <rect x="370" y="160" width="240" height="145" rx="16" fill="#fff" stroke="#1d6fb8" stroke-width="3"/>
+  <rect x="370" y="160" width="240" height="10" rx="5" fill="#1d6fb8"/>
+  <text x="490" y="206" text-anchor="middle" font-size="30">🏠</text>
+  <text x="490" y="244" text-anchor="middle" class="h">Environment</text>
+  <text x="490" y="272" text-anchor="middle" class="p">One per org (Org ID)</text>
+  <text x="490" y="295" text-anchor="middle" class="p">Dev1, UAT, Production</text>
+  <rect x="650" y="160" width="250" height="145" rx="16" fill="#fff" stroke="#2e8540" stroke-width="3"/>
+  <rect x="650" y="160" width="250" height="10" rx="5" fill="#2e8540"/>
+  <text x="775" y="206" text-anchor="middle" font-size="30">🌿</text>
+  <text x="775" y="244" text-anchor="middle" class="h">Git Repository</text>
+  <text x="775" y="272" text-anchor="middle" class="p">URL + login</text>
+  <text x="775" y="295" text-anchor="middle" class="p">Branch per environment</text>
+  <rect x="940" y="160" width="270" height="145" rx="16" fill="#fff" stroke="#c25e00" stroke-width="3"/>
+  <rect x="940" y="160" width="270" height="10" rx="5" fill="#c25e00"/>
+  <text x="1075" y="206" text-anchor="middle" font-size="30">🛤️</text>
+  <text x="1075" y="244" text-anchor="middle" class="h">Pipeline</text>
+  <text x="1075" y="272" text-anchor="middle" class="p">Connections: Dev1 → UAT</text>
+  <text x="1075" y="295" text-anchor="middle" class="p">UAT → Production</text>
+  <line x1="332" y1="232" x2="366" y2="232" stroke="#6b7a92" stroke-width="3"  marker-end="url(#ar)"/>
+  <line x1="902" y1="232" x2="936" y2="232" stroke="#6b7a92" stroke-width="3"  marker-end="url(#ar)"/>
+  <rect x="40" y="355" width="1200" height="270" rx="14" fill="#6f42c1" fill-opacity=".10" stroke="#6f42c1" stroke-opacity=".5" stroke-dasharray="6 5"/>
+  <text x="58" y="383" text-anchor="start" class="band" fill="#6f42c1">DAILY WORK  (every change)</text>
+  <rect x="70" y="395" width="270" height="205" rx="16" fill="#fff" stroke="#6f42c1" stroke-width="3"/>
+  <rect x="70" y="395" width="270" height="10" rx="5" fill="#6f42c1"/>
+  <text x="205" y="441" text-anchor="middle" font-size="30">📁</text>
+  <text x="205" y="479" text-anchor="middle" class="h">Project</text>
+  <text x="205" y="507" text-anchor="middle" class="p">Uses one pipeline</text>
+  <text x="205" y="530" text-anchor="middle" class="p">Holds sprints</text>
+  <text x="205" y="553" text-anchor="middle" class="p">and releases</text>
+  <rect x="380" y="395" width="270" height="205" rx="16" fill="#fff" stroke="#6f42c1" stroke-width="3"/>
+  <rect x="380" y="395" width="270" height="10" rx="5" fill="#6f42c1"/>
+  <text x="515" y="441" text-anchor="middle" font-size="30">📝</text>
+  <text x="515" y="479" text-anchor="middle" class="h">User Story</text>
+  <text x="515" y="507" text-anchor="middle" class="p">One change</text>
+  <text x="515" y="530" text-anchor="middle" class="p">Commit → feature branch</text>
+  <text x="515" y="553" text-anchor="middle" class="code">feature/US-0000101</text>
+  <rect x="690" y="395" width="250" height="205" rx="16" fill="#fff" stroke="#6f42c1" stroke-width="3"/>
+  <rect x="690" y="395" width="250" height="10" rx="5" fill="#6f42c1"/>
+  <text x="815" y="441" text-anchor="middle" font-size="30">⏫</text>
+  <text x="815" y="479" text-anchor="middle" class="h">Promotion</text>
+  <text x="815" y="507" text-anchor="middle" class="p">Stories moving</text>
+  <text x="815" y="530" text-anchor="middle" class="p">to the next env</text>
+  <text x="815" y="553" text-anchor="middle" class="p">Merge + deploy</text>
+  <rect x="980" y="395" width="230" height="205" rx="16" fill="#fff" stroke="#6f42c1" stroke-width="3"/>
+  <rect x="980" y="395" width="230" height="10" rx="5" fill="#6f42c1"/>
+  <text x="1095" y="441" text-anchor="middle" font-size="30">🚀</text>
+  <text x="1095" y="479" text-anchor="middle" class="h">Deployment</text>
+  <text x="1095" y="507" text-anchor="middle" class="p">The actual deploy</text>
+  <text x="1095" y="530" text-anchor="middle" class="p">with job steps</text>
+  <text x="1095" y="553" text-anchor="middle" class="p">and logs</text>
+  <line x1="342" y1="497" x2="376" y2="497" stroke="#6b7a92" stroke-width="3"  marker-end="url(#ar)"/>
+  <line x1="652" y1="497" x2="686" y2="497" stroke="#6b7a92" stroke-width="3"  marker-end="url(#ar)"/>
+  <line x1="942" y1="497" x2="976" y2="497" stroke="#6b7a92" stroke-width="3"  marker-end="url(#ar)"/>
+
+  <rect x="0" y="656" width="1280" height="64" fill="#e8eef8"/>
+  <text x="640" y="695" text-anchor="middle" class="foot">Everything is a record in your Copado org: reports, list views and approvals all work.</text>
+</svg>
