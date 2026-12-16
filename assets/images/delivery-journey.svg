@@ -66,8 +66,8 @@
   </g>
 
   <rect x="40" y="360" width="1020" height="120" rx="14" fill="#fff" stroke="#0b5cab" stroke-width="2"/>
-  <text x="70" y="405" class="h">ENGLISH</text>
-  <text x="70" y="430" class="p">DevOps picks the package and drops it in each environment in order. No stop is skipped.</text>
-  <text x="70" y="465" class="h">ROMAN HINDI</text>
-  <text x="70" y="490" class="p">Jaise delivery boy packet uthata hai, waise DevOps package.xml uthata hai aur sequence me har environment me deploy karta hai.</text>
+  <text x="70" y="390" class="h">ENGLISH</text>
+  <text x="70" y="413" class="p">DevOps picks the package and drops it in each environment in order. No stop is skipped.</text>
+  <text x="70" y="443" class="h">ROMAN TELUGU</text>
+  <text x="70" y="466" class="p">Delivery boy packet teesukunnattu, DevOps package.xml teesukoni varusaga prati environment lo deploy chestundi.</text>
 </svg>

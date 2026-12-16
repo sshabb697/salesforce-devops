@@ -16,7 +16,7 @@ COURSE.modules.push({
       analogy: {
         icon: '📸',
         text: 'Git is a photo album on your laptop — and in the Swiggy story, it is also the sealed order history. The working folder is your desk (messy drafts). Staging is choosing which photos go on the next page. A commit is gluing that page into the album with a caption (packing & sealing the packet). Nothing has been shared with the team yet — the album is still only on your laptop.',
-        hinglish: 'Git = order history + sealed packets. Commit = packet seal with label. Abhi sirf aapke laptop pe hai — team ko baad me push se milta hai.'
+        hinglish: 'Git = order history + sealed packets. Commit = packet seal with label. Ippudu idi mee laptop lo matrame undi — team ki tarvata push tho andutundi.'
       },
       diagramTitle: 'Picture 1 — The three areas (still on YOUR laptop only)',
       diagram: `

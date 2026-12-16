@@ -16,7 +16,7 @@ COURSE.modules.push({
       analogy: {
         icon: '🎮',
         text: 'Setup menus in Salesforce are like using a TV with its buttons. VS Code is your workbench, and the CLI is the universal remote: one editor + short commands that can control every org you own, generate files, and deploy them repeatably.',
-        hinglish: 'VS Code = workbench. CLI = universal remote. sf v2 only — purana sfdx mat seekho. Project folder kholo, org authorize karo, phir deploy.'
+        hinglish: 'VS Code = workbench. CLI = universal remote. sf v2 only — paatha sfdx nerchukokandi. Project folder open cheyyandi, org authorize cheyyandi, tarvata deploy.'
       },
       diagramTitle: 'Your workbench: VS Code + sf CLI + DX project + orgs',
       diagram: `
@@ -156,6 +156,34 @@ sf project retrieve start --metadata CustomObject:Initiative__c --target-org acm
 sf project retrieve start --metadata ApexClass:InitiativeService --target-org acme-dev`,
           tip: 'Success shows <b>Status: Succeeded</b> and a table of files. <b>Created</b> means new in the org. <b>Changed</b> means the files were updated.',
           warn: 'The photo also shows three wrong tries: <code>deploy retrive</code>, <code>deploy retrieve</code>, and <code>--metadata</code> with no name after it. Remember: deploy is <code>sf project deploy start</code>, and retrieve is <code>sf project retrieve start</code>.'
+        },
+        {
+          title: '11 · Everyday org commands (keep this list open)',
+          text: 'These answer the daily questions: which orgs do I have, which one am I using, what is inside it, how close am I to a limit?<br><b>Roman Telugu:</b> Nenu ye org lo unnanu? Andulo em undi? Ee commands ade cheptayi.',
+          code: `# Which orgs am I logged in to? (--all also shows expired and deleted scratch orgs)
+sf org list --all
+
+# Details of one org: username, org ID, instance URL, API version
+sf org display --target-org acme-dev
+
+# Open one page directly, or print only the link
+sf org open --path /lightning/setup/DeployStatus/home --target-org acme-dev
+sf org open --url-only --target-org acme-dev
+
+# Limits: API calls left today, storage, scratch orgs left
+sf org list limits --target-org acme-dev
+
+# Every metadata type, then every component of one type
+sf org list metadata-types --target-org acme-dev
+sf org list metadata --metadata-type ApexClass --target-org acme-dev
+
+# Short names for usernames
+sf alias list
+
+# Log out of one org
+sf org logout --target-org acme-dev`,
+          tip: 'After <code>org logout</code>, log in again with <code>sf org login web --alias acme-dev</code>. Logging out removes only the saved login on your laptop. The org and its data stay.',
+          warn: 'The link from <code>--url-only</code> can log in whoever opens it, so never paste it in chat. <code>sf org display</code> can also show an access token: hide it in screenshots.'
         }
       ],
       concepts: [
@@ -206,7 +234,8 @@ sf project deploy start --source-dir force-app --target-org acme-dev --test-leve
           ['Deploy them to acme-dev.', 'sf project deploy start --source-dir force-app --target-org acme-dev'],
           'In acme-dev, open <b>Setup → Object Manager → Initiative</b> and find the Start Date field. Then open <b>Setup → Apex Classes</b> and find InitiativeService.',
           'Go further on the <a href="#generate">Generate with the CLI</a> page: add a tab, permission set, test class, trigger and component, then deploy and run the tests.',
-          ['Retrieve the object and the class back into your files.', 'sf project retrieve start --metadata CustomObject:Initiative__c --target-org acme-dev\nsf project retrieve start --metadata ApexClass:InitiativeService --target-org acme-dev']
+          ['Retrieve the object and the class back into your files.', 'sf project retrieve start --metadata CustomObject:Initiative__c --target-org acme-dev\nsf project retrieve start --metadata ApexClass:InitiativeService --target-org acme-dev'],
+          ['Practice the everyday org commands (walkthrough 11). Find two things: how many API calls are left today (<b>DailyApiRequests</b>), and whether InitiativeService is in the class list.', 'sf org list --all\nsf org display --target-org acme-dev\nsf org list limits --target-org acme-dev\nsf org list metadata --metadata-type ApexClass --target-org acme-dev']
         ],
         verify: '<code>sf org list</code> shows both aliases as Connected, VS Code status bar shows acme-dev, and App Launcher shows <b>Acme Projects</b>. The Initiative object, its Start Date field and InitiativeService are in acme-dev, and the retrieve says <b>Succeeded</b>.',
         challenge: 'Try Command Palette → SFDX: Authorize an Org, SFDX: Open Default Org, and right-click Deploy/Retrieve on one file in your Dev org.'
@@ -225,7 +254,7 @@ sf project deploy start --source-dir force-app --target-org acme-dev --test-leve
       analogy: {
         icon: '🧾',
         text: 'Retrieving is grocery shopping from your org — and package.xml is the order bill from Class 1. You can grab one item ("just the Account Rating field"), use a shopping list / bill (package.xml), or, with source tracking, have the shop remember what changed since your last visit and bag only that. Only billed items go in the packet.',
-        hinglish: 'package.xml = order bill. Sirf listed components retrieve/deploy hote hain — extra dishes accident se nahi aate.'
+        hinglish: 'package.xml = order bill. List lo unna components matrame retrieve/deploy avutayi — extra dishes porapaatuna raavu.'
       },
       diagram: `
 flowchart LR
@@ -239,7 +268,103 @@ flowchart LR
           text: 'Same Class 1 poster: only listed components are retrieved or deployed. Write the bill carefully before you call the rider (CLI).',
           src: 'assets/images/package-xml-bill.svg',
           alt: 'package.xml compared to a food order bill',
-          caption: 'Ye list batati hai kaunse components deploy/retrieve honge.'
+          caption: 'Ye components deploy/retrieve avutayo ee list cheptundi.'
+        }
+      ],
+      walkthrough: [
+        {
+          title: '1 · Preview before you retrieve',
+          text: 'A retrieve overwrites your local files. Preview shows what would come down, and any conflicts, without changing anything. It works in scratch orgs and in sandboxes with source tracking turned on.<br><b>Roman Telugu:</b> Retrieve cheste local files overwrite avutayi. Anduke mundu preview chudandi.',
+          code: `sf project retrieve preview --target-org acme-scratch
+
+# Happy with the list? Now bring it down
+sf project retrieve start --target-org acme-scratch`,
+          tip: 'A <b>conflict</b> in the list means the same item changed in the org and on your laptop.',
+          warn: 'A free Developer Edition org such as <code>acme-dev</code> has no source tracking, so preview fails there with <code>NonSourceTrackedOrgError</code>. Use step 2 for those orgs.'
+        },
+        {
+          title: '2 · No source tracking? Let Git show you the changes',
+          text: 'Commit first, then retrieve. Git compares the org’s version with your last commit, so you can keep or undo each file.',
+          code: `# 1) Start clean: commit your own work first
+git status
+
+# 2) Retrieve what you want to check
+sf project retrieve start --metadata CustomObject:Project__c --target-org acme-dev
+
+# 3) What is different in the org?
+git diff --stat
+git diff
+
+# 4) Keep it (commit), or undo one file
+git restore force-app/main/default/objects/Project__c/Project__c.object-meta.xml`,
+          warn: 'If you skip step 1, your uncommitted work can be overwritten. Git cannot bring back what was never committed.'
+        },
+        {
+          title: '3 · Retrieve everything from an org with one script',
+          text: 'Useful for a backup, or the first time an old org goes into Git. The script makes a separate project, writes a manifest of everything in the org, retrieves it, and commits only if something changed. Save it in a folder that is <b>not</b> a Git repo, for example Documents.',
+          code: { title: 'retrieve-all.sh (Mac, Linux, Git Bash)', src: `
+#!/usr/bin/env bash
+set -euo pipefail
+ORG=\${1:-acme-dev}
+FOLDER=\${2:-org-backup}
+
+[ -f "$FOLDER/sfdx-project.json" ] || sf project generate --name "$FOLDER"
+cd "$FOLDER"
+[ -d .git ] || git init -b main
+
+echo "1/3 Listing everything in $ORG"
+sf project generate manifest --from-org "$ORG" --output-dir manifest --name full-org.xml
+
+echo "2/3 Retrieving (this can take several minutes)"
+sf project retrieve start --manifest manifest/full-org.xml --target-org "$ORG" --wait 60
+
+echo "3/3 Saving to Git"
+git add .
+if git diff --cached --quiet; then
+  echo "Nothing changed since the last backup"
+else
+  git commit -m "Backup of $ORG on $(date +%F)"
+fi` },
+          tip: 'Run it: <code>bash retrieve-all.sh acme-dev</code>. After the first run, each new commit shows exactly what changed in the org since the last one.'
+        },
+        {
+          title: '4 · The same script for Windows PowerShell',
+          text: 'PowerShell does not stop when <code>sf</code> fails, so the script checks <code>$LASTEXITCODE</code> after each important command.',
+          code: { title: 'retrieve-all.ps1', src: `
+param([string]$Org = "acme-dev", [string]$Folder = "org-backup")
+
+function Stop-IfFailed($Step) {
+  if ($LASTEXITCODE -ne 0) { Write-Host "Failed: $Step"; exit 1 }
+}
+
+if (-not (Test-Path "$Folder/sfdx-project.json")) {
+  sf project generate --name $Folder
+  Stop-IfFailed "create project"
+}
+Push-Location $Folder
+try {
+  if (-not (Test-Path .git)) { git init -b main }
+
+  Write-Host "1/3 Listing everything in $Org"
+  sf project generate manifest --from-org $Org --output-dir manifest --name full-org.xml
+  Stop-IfFailed "manifest"
+
+  Write-Host "2/3 Retrieving (this can take several minutes)"
+  sf project retrieve start --manifest manifest/full-org.xml --target-org $Org --wait 60
+  Stop-IfFailed "retrieve"
+
+  Write-Host "3/3 Saving to Git"
+  git add .
+  git diff --cached --quiet
+  if ($LASTEXITCODE -eq 0) {
+    Write-Host "Nothing changed since the last backup"
+  } else {
+    git commit -m "Backup of $Org on $(Get-Date -Format yyyy-MM-dd)"
+    Stop-IfFailed "commit"
+  }
+} finally { Pop-Location }` },
+          tip: 'Run it: <code>powershell -ExecutionPolicy Bypass -File retrieve-all.ps1 -Org acme-dev</code>',
+          warn: 'One retrieve can hold at most 10,000 files. For a big org, leave types out by adding <code>--excluded-metadata Report --excluded-metadata Dashboard</code> to the manifest command, and retrieve those separately. This is a backup of metadata only: records are not included.'
         }
       ],
       concepts: [
@@ -274,7 +399,9 @@ sf project retrieve start            # retrieve tracked changes` }],
     <version>62.0</version>
 </Package>`],
           'Generate a full manifest from the org with <code>manifest generate --from-org</code> and note how many types it contains.',
-          'Commit the metadata on <code>feature/PROJ-10-project-object</code> and open a PR.'
+          'Commit the metadata on <code>feature/PROJ-10-project-object</code> and open a PR.',
+          ['Extra: in acme-dev, edit the description of the Project object in Setup. Retrieve it and read what changed in Git (walkthrough 2).', 'sf project retrieve start --metadata CustomObject:Project__c --target-org acme-dev\ngit diff'],
+          ['Extra: outside this project, save <code>retrieve-all.sh</code> or <code>retrieve-all.ps1</code> (walkthrough 3 and 4) and run it twice. The second run should say nothing changed, or commit only what did.', '# Mac, Linux, Git Bash\nbash retrieve-all.sh acme-dev\n\n# Windows PowerShell\npowershell -ExecutionPolicy Bypass -File retrieve-all.ps1 -Org acme-dev']
         ],
         verify: 'The PR shows Project__c files in source format.',
         challenge: 'Enable source tracking on a Developer sandbox (Setup → Dev Hub → Enable Source Tracking in Developer and Developer Pro Sandboxes) and try <code>retrieve preview</code>.'
@@ -312,6 +439,31 @@ flowchart TB
   JOB -- "sf project deploy quick" --> PROD["🚀 Production in minutes"]
   OK -- no --> FIX["🔧 Fix & retry"]
   V -- "sf project deploy start" --> FULL["Deploy + tests in one go"]`,
+      walkthrough: [
+        {
+          title: 'After the deploy · Give people access',
+          text: 'A new object or field is often invisible after a successful deploy, because nobody has permission to see it yet. Deploy the permission set, then assign it.<br><b>Roman Telugu:</b> Deploy ayindi kaani kanipinchatledu? Permission set assign cheyyandi.',
+          code: `# To yourself (the user logged in as acme-dev)
+sf org assign permset --name Project_User --target-org acme-dev
+
+# To another user in the same org (use their username)
+sf org assign permset --name Project_User --on-behalf-of maya@acme.com.dev --target-org acme-dev
+
+# Two permission sets at once (Project_Admin is an example name)
+sf org assign permset --name Project_User --name Project_Admin --target-org acme-dev
+
+# Some features need a permission set license first. See which ones your org has, then assign one
+sf data query --query "SELECT DeveloperName, TotalLicenses, UsedLicenses FROM PermissionSetLicense" --target-org acme-dev
+sf org assign permsetlicense --name <DeveloperName> --target-org acme-dev`,
+          tip: 'Use the API name (<code>Project_User</code>), not the label you see in Setup.'
+        },
+        {
+          title: 'Check who has the permission set',
+          text: 'Ask the org instead of guessing. This lists every user who has Project_User.',
+          code: `sf data query --query "SELECT Assignee.Username, PermissionSet.Name FROM PermissionSetAssignment WHERE PermissionSet.Name = 'Project_User'" --target-org acme-dev`,
+          tip: 'Who has a permission set is data, not metadata, so a deploy never does it for you. Put the assign command in your script or pipeline, after the deploy step.'
+        }
+      ],
       concepts: [
         ['Test levels', '<code>NoTestRun</code> (not allowed in production for Apex), <code>RunSpecifiedTests</code>, <code>RunLocalTests</code> (the production default) and <code>RunAllTestsInOrg</code>.'],
         ['RunSpecifiedTests coverage', 'Each Apex class and trigger in the package needs at least 75% coverage from the specified tests. This is stricter per class than RunLocalTests.'],
@@ -355,7 +507,8 @@ private class ProjectServiceTest {
 }`],
           'Deploy to acme-dev and run the test there.',
           'Validate against acme-prod with RunSpecifiedTests, and note the Job ID.',
-          'Quick deploy using the Job ID, then check Setup → Deployment Status in acme-prod.'
+          'Quick deploy using the Job ID, then check Setup → Deployment Status in acme-prod.',
+          ['Extra: assign Project_User in acme-dev, then prove it with a query.', 'sf org assign permset --name Project_User --target-org acme-dev\nsf data query --query "SELECT Assignee.Username, PermissionSet.Name FROM PermissionSetAssignment WHERE PermissionSet.Name = \'Project_User\'" --target-org acme-dev']
         ],
         verify: 'Deployment Status in acme-prod shows a validation and a quick deploy that both succeeded.',
         challenge: 'Make the validation fail deliberately (remove the test) and read the coverage error.'
@@ -371,6 +524,110 @@ private class ProjectServiceTest {
       diagram: `
 flowchart LR
   PRE["🗑️ destructiveChangesPre.xml<br/>delete first"] --> DEP["📦 package.xml<br/>add / update"] --> POST["🗑️ destructiveChangesPost.xml<br/>delete after"]`,
+      walkthrough: [
+        {
+          title: 'String replacement 1 · The problem it solves',
+          text: 'Some values must differ per org: a support email, a banner text, an endpoint URL. Editing the file before every deploy is slow and easy to get wrong. Instead, keep a <b>placeholder</b> in Git and let the CLI swap in the right value while it deploys. Your file on disk does not change.<br><b>Roman Telugu:</b> Ade recipe, prati kitchen ki veru label. Git lo placeholder untundi; deploy chesetappudu CLI correct value pedutundi.',
+          diagram: `
+flowchart LR
+  GIT["📁 Git<br/>placeholder"] --> CLI["⌨️ sf project deploy start<br/>replaces while deploying"]
+  CLI -- "dev values" --> DEV["🧪 acme-dev"]
+  CLI -- "prod values" --> PROD["🌍 acme-prod"]`
+        },
+        {
+          title: 'String replacement 2 · Make a small project with placeholders',
+          text: 'Use a new project for this, so the Acme project keeps deploying without extra settings. Run <code>sf project generate --name replace-demo</code>, then <code>cd replace-demo</code>, and create this labels file.',
+          code: { title: 'force-app/main/default/labels/CustomLabels.labels-meta.xml', src: `
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Support_Email</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Support Email</shortDescription>
+        <value>__SUPPORT_EMAIL__</value>
+    </labels>
+    <labels>
+        <fullName>Banner_Text</fullName>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Banner Text</shortDescription>
+        <value>__BANNER_TEXT__</value>
+    </labels>
+</CustomLabels>` },
+          tip: 'The two underscores on each side are only a habit. They make the placeholder easy to find and hard to match by accident.'
+        },
+        {
+          title: 'String replacement 3 · Tell the CLI what to replace',
+          text: 'Add <code>replacements</code> to <code>sfdx-project.json</code>. The first rule takes the value from an environment variable. The other two take it from a file, and <code>replaceWhenEnv</code> decides which file. Create those files too: <code>config/values/banner-dev.txt</code> with the text <code>Acme DEV - test data only</code>, and <code>config/values/banner-prod.txt</code> with <code>Acme Projects</code>.',
+          code: { title: 'sfdx-project.json', src: `
+{
+  "packageDirectories": [{ "path": "force-app", "default": true }],
+  "sourceApiVersion": "62.0",
+  "replacements": [
+    {
+      "filename": "force-app/main/default/labels/CustomLabels.labels-meta.xml",
+      "stringToReplace": "__SUPPORT_EMAIL__",
+      "replaceWithEnv": "SUPPORT_EMAIL"
+    },
+    {
+      "filename": "force-app/main/default/labels/CustomLabels.labels-meta.xml",
+      "stringToReplace": "__BANNER_TEXT__",
+      "replaceWithFile": "config/values/banner-dev.txt",
+      "replaceWhenEnv": [{ "env": "DEPLOY_ENV", "value": "dev" }]
+    },
+    {
+      "filename": "force-app/main/default/labels/CustomLabels.labels-meta.xml",
+      "stringToReplace": "__BANNER_TEXT__",
+      "replaceWithFile": "config/values/banner-prod.txt",
+      "replaceWhenEnv": [{ "env": "DEPLOY_ENV", "value": "prod" }]
+    }
+  ]
+}` },
+          tip: 'To cover many files, use <code>glob</code> instead of <code>filename</code>. To match a pattern instead of fixed text, use <code>regexToReplace</code> instead of <code>stringToReplace</code>.'
+        },
+        {
+          title: 'String replacement 4 · Preview the result on your laptop',
+          text: 'You can see the final file without any org. Setting <code>SF_APPLY_REPLACEMENTS_ON_CONVERT</code> makes the convert command do the same swap that a deploy does.',
+          code: `# Git Bash, Mac, Linux
+export SUPPORT_EMAIL="dev-support@acme.example" DEPLOY_ENV="dev"
+SF_APPLY_REPLACEMENTS_ON_CONVERT=true sf project convert source --output-dir preview-dev
+cat preview-dev/labels/CustomLabels.labels
+
+# Windows PowerShell
+$env:SUPPORT_EMAIL = "dev-support@acme.example"; $env:DEPLOY_ENV = "dev"
+$env:SF_APPLY_REPLACEMENTS_ON_CONVERT = "true"
+sf project convert source --output-dir preview-dev
+Get-Content preview-dev/labels/CustomLabels.labels`,
+          tip: 'Forgot <code>SUPPORT_EMAIL</code>? The CLI stops and tells you it is “not set in your environment”. That is good: a half-filled file never reaches the org.',
+          warn: 'A missing or misspelled <code>DEPLOY_ENV</code> gives <b>no</b> error. No rule matches, so the label keeps the text <code>__BANNER_TEXT__</code>. This is why you preview first.'
+        },
+        {
+          title: 'String replacement 5 · Same code, two orgs',
+          text: 'Now deploy. Only the variables change between orgs. The files in Git stay the same.',
+          code: `# Git Bash, Mac, Linux
+SUPPORT_EMAIL="dev-support@acme.example" DEPLOY_ENV=dev sf project deploy start --source-dir force-app --target-org acme-dev
+SUPPORT_EMAIL="prod-support@acme.example" DEPLOY_ENV=prod sf project deploy start --source-dir force-app --target-org acme-prod
+
+# Windows PowerShell
+$env:SUPPORT_EMAIL = "dev-support@acme.example"; $env:DEPLOY_ENV = "dev"
+sf project deploy start --source-dir force-app --target-org acme-dev
+$env:SUPPORT_EMAIL = "prod-support@acme.example"; $env:DEPLOY_ENV = "prod"
+sf project deploy start --source-dir force-app --target-org acme-prod`,
+          tip: 'Check it: <b>Setup → Custom Labels → Support_Email</b> shows a different value in each org.',
+          warn: 'Two traps. (1) Retrieving the file later brings the <b>real value</b> back and overwrites your placeholder: read <code>git diff</code> and restore it. (2) Do not put passwords or keys in labels this way, because people in the org can read labels. Use Named Credentials for secrets.'
+        },
+        {
+          title: 'String replacement 6 · In a pipeline',
+          text: 'In CI, give each environment its own variables. The same job then deploys the right values everywhere. This is one step of a GitHub Actions file (Module 5 explains the rest).',
+          code: { title: 'One step in a GitHub Actions workflow', src: `
+- name: Deploy
+  env:
+    SUPPORT_EMAIL: \${{ vars.SUPPORT_EMAIL }}
+    DEPLOY_ENV: prod
+  run: sf project deploy start --source-dir force-app --target-org acme-prod` }
+        }
+      ],
       concepts: [
         ['When to use pre vs post', 'Use <b>Pre</b> when the new version conflicts with the old component (for example, deleting a field that a replacement depends on being gone). Use <b>Post</b> when you remove references first and then delete, which is the most common case (for example, removing a field after updating the Apex that used it).'],
         ['CLI flags', '<code>--pre-destructive-changes</code> and <code>--post-destructive-changes</code> alongside <code>--manifest</code>. You can also use <code>sf project delete source</code>.'],
@@ -400,7 +657,10 @@ sf project deploy start --manifest manifest/package.xml \\
           'Remove the reference from Apex.',
           'Create <code>destructiveChangesPost.xml</code> that lists the field.',
           'Validate, then deploy to acme-prod with the post-destructive manifest.',
-          'Time the whole flow and compare it with your Day 11 change set timing.'
+          'Time the whole flow and compare it with your Day 11 change set timing.',
+          ['Extra: try string replacement in a separate project. Create the labels file, the two banner files and the <code>replacements</code> settings from the walkthrough.', 'sf project generate --name replace-demo\ncd replace-demo'],
+          ['Extra: preview the result for dev. Change the two variables and preview again into <code>preview-prod</code>. The two outputs should differ, and your own labels file should still show the placeholders.', '# Git Bash, Mac, Linux (the PowerShell version is in the walkthrough)\nexport SUPPORT_EMAIL="dev-support@acme.example" DEPLOY_ENV="dev"\nSF_APPLY_REPLACEMENTS_ON_CONVERT=true sf project convert source --output-dir preview-dev\ncat preview-dev/labels/CustomLabels.labels'],
+          ['Extra: set the variables back to the dev values, deploy to acme-dev, then open <b>Setup → Custom Labels</b> and check both values.', 'sf project deploy start --source-dir force-app --target-org acme-dev']
         ],
         verify: 'The field is gone from acme-prod (check the Object Manager and Deleted Fields).',
         challenge: 'Try the same with pre-destructive and explain the error you get.'
@@ -420,6 +680,55 @@ flowchart LR
   REPO["📁 Git source"] -- "deploy start (tracked)" --> SO
   SO -- "retrieve start (tracked)" --> REPO
   SO -- "org delete scratch" --> BIN["🗑️"]`,
+      walkthrough: [
+        {
+          title: '1 · Connect your Dev Hub',
+          text: 'Turn it on once in acme-prod: <b>Setup → Dev Hub → Enable Dev Hub</b>. You cannot turn it off later, but it does not change your data. Then log in and make it the default hub.',
+          code: `sf org login web --alias acme-prod --set-default-dev-hub
+sf org list
+
+# How many scratch orgs may I still create?
+sf org list limits --target-org acme-prod`,
+          tip: 'In the limits list, read <b>ActiveScratchOrgs</b> (how many can exist at once) and <b>DailyScratchOrgs</b> (how many you can create per day).'
+        },
+        {
+          title: '2 · Create a scratch org without waiting',
+          text: 'Creating one takes a few minutes. With <code>--async</code> you get a job ID and your terminal back. Come back later with <code>resume</code>.<br><b>Roman Telugu:</b> Order petti vere pani chesukondi. Tarvata <code>resume</code> tho status chudandi.',
+          code: `sf org create scratch --definition-file config/project-scratch-def.json --alias acme-scratch --duration-days 7 --set-default --target-dev-hub acme-prod --async
+
+# Later: continue the last one you started
+sf org resume scratch --use-most-recent --wait 10`
+        },
+        {
+          title: '3 · Use it every day',
+          text: 'Scratch orgs track changes, so deploy and retrieve need no file names: they send or bring only what changed.',
+          code: `# Laptop to org, changes only
+sf project deploy start --target-org acme-scratch
+
+# Work in the browser
+sf org open --target-org acme-scratch
+
+# What did I change there? Then bring it to the laptop
+sf project retrieve preview --target-org acme-scratch
+sf project retrieve start --target-org acme-scratch
+
+# Need a password, for example to log in on a phone?
+sf org generate password --target-org acme-scratch
+sf org display user --target-org acme-scratch`,
+          warn: 'A scratch org disappears on its expiry date with everything in it. Retrieve and commit your work every day.'
+        },
+        {
+          title: '4 · Delete it, or let one script do everything',
+          text: 'Delete scratch orgs you no longer need, to free a place in your limit. The Acme project already has the full setup in one script.',
+          code: `sf org delete scratch --target-org acme-scratch --no-prompt
+
+# Mac, Linux, Git Bash
+bash scripts/setup-scratch.sh
+
+# Windows PowerShell
+powershell -ExecutionPolicy Bypass -File scripts/setup-scratch.ps1`
+        }
+      ],
       concepts: [
         ['Definition file', 'Sets the edition, features (e.g., <code>Communities</code>, <code>PersonAccounts</code>) and settings (e.g., <code>lightningExperienceSettings</code>).'],
         ['Limits', 'Active and daily scratch org limits depend on your Dev Hub edition. Delete orgs you no longer need.'],
@@ -459,7 +768,8 @@ sf org open --target-org "$ALIAS"` }
           'Create <code>config/project-scratch-def.json</code>.',
           'Create <code>scripts/setup-scratch.sh</code> (or a .ps1 equivalent) and run it.',
           'Create a field in the scratch org by clicks, then run <code>sf project retrieve preview</code> and <code>retrieve start</code>.',
-          'Commit, then delete the scratch org with <code>sf org delete scratch</code>.'
+          'Commit, then delete the scratch org with <code>sf org delete scratch</code>.',
+          ['Extra: create one more scratch org with <code>--async</code>, finish it with <code>resume</code>, then delete it. Check the scratch org limits before and after.', 'sf org list limits --target-org acme-prod\nsf org create scratch --definition-file config/project-scratch-def.json --alias acme-scratch --duration-days 1 --target-dev-hub acme-prod --async\nsf org resume scratch --use-most-recent --wait 10\nsf org delete scratch --target-org acme-scratch --no-prompt']
         ],
         verify: 'Running the script on a clean machine gives a working org with Project__c and the permission set assigned.',
         challenge: 'Write the PowerShell version for Windows users.'
@@ -482,6 +792,43 @@ sequenceDiagram
   SF->>SF: Verify signature with uploaded server.crt
   SF-->>P: Access token
   P->>SF: sf project deploy ... (uses token)`,
+      walkthrough: [
+        {
+          title: '1 · Create the External Client App for JWT',
+          text: 'New Connected Apps are turned off by default since Spring ’26, so make an External Client App. First create <code>server.key</code> and <code>server.crt</code> (commands under Key concepts). Then, in the org you want to log in to:<ol><li><b>Setup → External Client App Manager → New External Client App</b>.</li><li>Name <code>Acme CI</code>, your email, Distribution State <b>Local</b>.</li><li>Open <b>API (Enable OAuth Settings)</b> and tick <b>Enable OAuth</b>. Callback URL: <code>http://localhost:1717/OauthRedirect</code>.</li><li>Scopes: <b>Manage user data via APIs (api)</b> and <b>Perform requests at any time (refresh_token, offline_access)</b>.</li><li>Under Flow Enablement, tick <b>Enable JWT Bearer Flow</b>, upload <code>server.crt</code>, and create the app.</li><li>On the <b>Policies</b> tab, click Edit. Set Permitted Users to <b>Admin approved users are pre-authorized</b>, and add the profile or permission set of your CI user.</li><li>On the <b>Settings</b> tab, under OAuth Settings, open <b>Consumer Key and Secret</b> and copy the <b>Consumer Key</b>. JWT does not need the secret.</li></ol>',
+          tip: 'Wait 2–10 minutes before the first login, because a new app needs time to become ready.'
+        },
+        {
+          title: '2 · Log in with JWT and check it',
+          text: 'No browser opens. That is the point: a pipeline can do the same.',
+          code: `sf org login jwt --client-id <CONSUMER_KEY> --jwt-key-file server.key --username ci.user@acme.com.prod --alias acme-prod-ci --instance-url https://login.salesforce.com
+sf org display --target-org acme-prod-ci`
+        },
+        {
+          title: '3 · The other headless way: an SFDX auth URL',
+          text: 'You log in once in the browser, then copy that login as one line of text (<code>force://…</code>). Another machine can use the line to log in. You do not create an app or a certificate.<br><b>Roman Telugu:</b> Auth URL ante inti duplicate key laantidi. Adi evari daggara unte vaallu lopaliki raagalaru.',
+          code: `# 1) Log in normally, once
+sf org login web --alias acme-dev
+
+# 2) Save the auth URL to a file. Git Bash, Mac, Linux:
+sf org auth show-sfdx-auth-url --target-org acme-dev --json > authFile.json
+#    Windows PowerShell:
+sf org auth show-sfdx-auth-url --target-org acme-dev --json | Out-File -Encoding ascii authFile.json
+
+# 3) On the other machine: log in with the file
+sf org login sfdx-url --sfdx-url-file authFile.json --alias acme-dev-url
+sf org display --target-org acme-dev-url
+
+# 4) Delete the file
+rm authFile.json`,
+          tip: 'The command works only for an org you logged in to with the browser. A JWT login has no refresh token, so it has no auth URL.',
+          warn: 'The auth URL contains a refresh token. Anyone who has it can enter the org as you, with no password. Add <code>authFile.json</code> to <code>.gitignore</code>, store the value only in a secret store, and never show it on screen in class. To cancel it, revoke it in <b>Setup → Connected Apps OAuth Usage</b>.'
+        },
+        {
+          title: '4 · Which login should I use?',
+          text: '<b>Your laptop:</b> <code>sf org login web</code>. A person clicks Allow.<br><b>A company pipeline:</b> <code>sf org login jwt</code>. Best choice: the key stays in your secret store, and an admin controls which users may use it.<br><b>A small practice pipeline or a demo:</b> <code>sf org login sfdx-url</code>. Quick to set up, but the URL is a full login for one person, and it stops working if that login is revoked.'
+        }
+      ],
       concepts: [
         ['Web login (Auth URL) vs JWT', '<b>Web login</b> (<code>sf org login web</code>): a human opens a browser — perfect for laptops. <b>JWT</b> (<code>sf org login jwt</code>): a robot signs a token with <code>server.key</code> — required for CI because pipelines cannot click "Allow". (Tracker Week 7.)'],
         ['Pieces you need for JWT', 'A private key (<code>server.key</code>, which stays secret), a certificate (<code>server.crt</code>, uploaded to the app), the consumer key (client ID) and an integration username.'],
@@ -514,11 +861,12 @@ sf org login jwt --client-id <CONSUMER_KEY> --jwt-key-file server.key \\
         goal: 'Authenticate with JWT, exactly as CI will from Day 39 onward.',
         steps: [
           'Generate server.key and server.crt with OpenSSL (outside your repo folder).',
-          'Create the app: Setup → App Manager → New Connected App (or External Client App). Enable OAuth with callback <code>http://localhost:1717/OauthRedirect</code>, select "Use digital signatures", upload server.crt and add the scopes.',
+          'Create the app as an <b>External Client App</b> (walkthrough 1 shows every click). In an older org you can still use Setup → App Manager → New Connected App. Enable OAuth with callback <code>http://localhost:1717/OauthRedirect</code>, select "Use digital signatures", upload server.crt and add the scopes.',
           'Manage → Edit Policies: set "Admin approved users are pre-authorized" and add your System Administrator profile (later, a dedicated permission set).',
           'Copy the Consumer Key.',
           'Log out of the web alias, then log in with <code>sf org login jwt</code>.',
-          'Run <code>sf org display --target-org acme-prod-ci</code>.'
+          'Run <code>sf org display --target-org acme-prod-ci</code>.',
+          ['Extra: log in to acme-dev with an SFDX auth URL (walkthrough 3). Add the file to .gitignore <b>before</b> you create it, and delete it at the end. These commands are for Git Bash, Mac and Linux. In PowerShell, use the <code>Out-File</code> version from the walkthrough, and add the .gitignore line in VS Code.', 'echo "authFile.json" >> .gitignore\nsf org auth show-sfdx-auth-url --target-org acme-dev --json > authFile.json\nsf org login sfdx-url --sfdx-url-file authFile.json --alias acme-dev-url\nsf org display --target-org acme-dev-url\nrm authFile.json']
         ],
         verify: 'JWT login succeeds without a browser popup.',
         challenge: 'Repeat for acme-dev, and base64-encode the key (<code>base64 -w0 server.key</code>) ready for CI secrets.'
@@ -536,6 +884,73 @@ flowchart LR
   SRC["☁️ Source org"] -- "data export tree --plan" --> FILES["📄 JSON files + plan"]
   FILES -- "data import tree --plan" --> SO["🧫 Scratch / QA org"]
   CSV["📊 CSV (10k+ rows)"] -- "data upsert bulk<br/>--external-id" --> QA["🧪 QA org"]`,
+      walkthrough: [
+        {
+          title: '1 · SOQL: ask one object, and save the answer',
+          text: 'Use SOQL when you know which object to read. Show the answer on screen, or save it to a CSV that opens in Excel.',
+          code: `# On screen
+sf data query --query "SELECT Name, Status__c, Budget__c FROM Project__c WHERE Status__c = 'In Progress' ORDER BY Name" --target-org acme-dev
+
+# Into a file
+sf data query --query "SELECT Name, Status__c, Budget__c FROM Project__c" --result-format csv --output-file projects-report.csv --target-org acme-dev
+
+# Long query? Save it in a file first, then run the file
+sf data query --file queries/open-projects.soql --target-org acme-dev
+
+# Information about code, such as Apex classes, comes from the Tooling API
+sf data query --query "SELECT Name, ApiVersion FROM ApexClass ORDER BY Name LIMIT 10" --use-tooling-api --target-org acme-dev`
+        },
+        {
+          title: '2 · SOSL: search for a word in many objects',
+          text: 'Use SOSL when you know a word but not where it is. One search looks in several objects.<br><b>Roman Telugu:</b> SOQL = oke shelf lo vetakadam. SOSL = shop antha oka padam tho vetakadam.',
+          code: `sf data search --query "FIND {Website} IN ALL FIELDS RETURNING Project__c(Name, Status__c), Account(Name)" --target-org acme-dev
+
+# Only name fields, and any word that starts with Web
+sf data search --query "FIND {Web*} IN NAME FIELDS RETURNING Project__c(Name)" --target-org acme-dev`,
+          tip: 'New records can take a little while to appear in search. If SOSL finds nothing, check with SOQL first. <code>--result-format csv</code> writes one CSV file per object.'
+        },
+        {
+          title: '3 · Bulk import: many new records from a CSV',
+          text: 'Bulk commands are made for thousands of rows, but practise with three. Create this file. The first row holds field API names.',
+          code: { title: 'bulk-accounts.csv', src: `
+Name,Industry
+Bulk Demo 1,Technology
+Bulk Demo 2,Retail
+Bulk Demo 3,Banking` }
+        },
+        {
+          title: '4 · Run the import',
+          text: 'Salesforce works through the file in the background. <code>--wait 10</code> waits up to 10 minutes for the result.',
+          code: `sf data import bulk --sobject Account --file bulk-accounts.csv --wait 10 --target-org acme-dev`,
+          tip: 'Error about line endings? Look at the bottom right of VS Code: it says <b>LF</b> or <b>CRLF</b>. Add <code>--line-ending LF</code> or <code>--line-ending CRLF</code> to match your file. On Windows the CLI expects CRLF.'
+        },
+        {
+          title: '5 · Bulk export: records out to a CSV',
+          text: 'The same idea in the other direction. Use it for a data backup, or to get the Ids you need for an update.',
+          code: `sf data export bulk --query "SELECT Id, Name, Industry FROM Account WHERE Name LIKE 'Bulk Demo%'" --output-file bulk-update.csv --result-format csv --wait 10 --target-org acme-dev`
+        },
+        {
+          title: '6 · Bulk update: change many records',
+          text: 'Open <code>bulk-update.csv</code>, change the Industry values (for example, all to <code>Energy</code>), and save. The <b>Id</b> column tells Salesforce which record each row belongs to.',
+          code: `sf data update bulk --sobject Account --file bulk-update.csv --wait 10 --target-org acme-dev
+
+# Check the result
+sf data query --query "SELECT Name, Industry FROM Account WHERE Name LIKE 'Bulk Demo%'" --target-org acme-dev`
+        },
+        {
+          title: '7 · Bulk delete: export the Ids, check, then delete',
+          text: 'The delete file must have only one column: <code>Id</code>. Run the export, then open the file and count the rows. Only then run the delete.',
+          code: `sf data export bulk --query "SELECT Id FROM Account WHERE Name LIKE 'Bulk Demo%'" --output-file bulk-ids.csv --result-format csv --wait 10 --target-org acme-dev
+
+# STOP: open bulk-ids.csv. Are there exactly 3 rows?
+sf data delete bulk --sobject Account --file bulk-ids.csv --wait 10 --target-org acme-dev`,
+          warn: 'Deleted records go to the Recycle Bin, so you can restore them for 15 days. <code>--hard-delete</code> skips the bin, and there is no undo. Read the org alias out loud before any bulk delete.'
+        },
+        {
+          title: '8 · Which data command should I use?',
+          text: '<b>Look at data:</b> <code>data query</code> or <code>data search</code>.<br><b>One record:</b> <code>data create record</code>, <code>data update record</code>, <code>data delete record</code>.<br><b>A few related records for tests, kept in Git:</b> <code>data export tree</code> and <code>data import tree</code>.<br><b>Many new records:</b> <code>data import bulk</code>.<br><b>Many records, some already there:</b> <code>data upsert bulk</code> with an external ID, so running it twice makes no duplicates.'
+        }
+      ],
       concepts: [
         ['data query', 'Ad-hoc SOQL, output as human-readable, CSV or JSON.'],
         ['data tree', 'Exports or imports up to about 200 records per file, preserving relationships with reference IDs. Ideal for seed data in Git.'],
@@ -560,7 +975,11 @@ sf data upsert bulk --sobject Project__c --file data/projects.csv --external-id 
           'Export them with <code>data export tree --plan</code> into <code>data/</code>.',
           'Add <code>sf data import tree --plan ...</code> to scripts/setup-scratch.sh.',
           'Create a fresh scratch org with the script and confirm the data is present.',
-          'Commit the data files and script.'
+          'Commit the data files and script.',
+          ['Extra: search for a project by word, and save all projects to a CSV.', 'sf data search --query "FIND {Website} IN ALL FIELDS RETURNING Project__c(Name), Account(Name)" --target-org acme-dev\nsf data query --query "SELECT Name, Status__c, Budget__c FROM Project__c" --result-format csv --output-file projects-report.csv --target-org acme-dev'],
+          ['Extra: create <code>bulk-accounts.csv</code> (walkthrough 3) and import it.', 'sf data import bulk --sobject Account --file bulk-accounts.csv --wait 10 --target-org acme-dev'],
+          ['Extra: export the Ids of those accounts, and open the file to check it has exactly 3 rows.', 'sf data export bulk --query "SELECT Id FROM Account WHERE Name LIKE \'Bulk Demo%\'" --output-file bulk-ids.csv --result-format csv --wait 10 --target-org acme-dev'],
+          ['Extra: now delete them. Do not commit these practice CSV files.', 'sf data delete bulk --sobject Account --file bulk-ids.csv --wait 10 --target-org acme-dev']
         ],
         verify: 'A new scratch org shows 3 Accounts each with 2 related Projects.',
         challenge: 'Look into Snowfakery or the sfdmu plugin for complex data sets and masking.'
@@ -580,6 +999,36 @@ flowchart LR
   RES --> JU["🧾 junit.xml<br/>→ CI test tab"]
   RES --> COV["📈 coverage json<br/>→ quality gate"]
   RES --> JSON["🤖 --json<br/>→ scripts (jq)"]`,
+      walkthrough: [
+        {
+          title: '1 · Run a piece of Apex from a file',
+          text: '<code>sf apex run</code> runs Apex once in the org, like the Execute Anonymous window in the Developer Console. Nothing is saved as a class. Use it for a quick check or a one-time data fix. Create this file:',
+          code: { title: 'scripts/apex/open-projects.apex', src: `
+List<Project__c> projects = [
+    SELECT Name, Status__c, Health__c
+    FROM Project__c
+    WHERE Status__c != 'Closed'
+    ORDER BY Name
+];
+System.debug('Open projects: ' + projects.size());
+for (Project__c p : projects) {
+    System.debug(p.Name + ' | ' + p.Status__c + ' | ' + p.Health__c);
+}` }
+        },
+        {
+          title: '2 · Run it and read only your own lines',
+          text: 'The command prints the whole debug log, which is long. Filter for <code>USER_DEBUG</code> to see only your <code>System.debug</code> lines.<br><b>Roman Telugu:</b> Log chaala pedda ga untundi. <code>USER_DEBUG</code> tho filter cheste mee lines matrame kanipistayi.',
+          code: `sf apex run --file scripts/apex/open-projects.apex --target-org acme-dev
+
+# Git Bash, Mac, Linux
+sf apex run --file scripts/apex/open-projects.apex --target-org acme-dev | grep USER_DEBUG
+
+# Windows PowerShell
+sf apex run --file scripts/apex/open-projects.apex --target-org acme-dev | Select-String USER_DEBUG`,
+          tip: 'Error “sObject type Project__c is not supported”? The object is not in this org, or you have no access to it yet. Assign the Project_User permission set.',
+          warn: 'Anonymous Apex really changes data if it contains <code>insert</code>, <code>update</code> or <code>delete</code>. Run the script in acme-dev first, and have someone review it before Production. It is not the same as <code>sf apex run test</code>, which runs tests and undoes their data changes.'
+        }
+      ],
       concepts: [
         ['Test commands', '<code>sf apex run test --test-level RunLocalTests --code-coverage --result-format junit --output-dir test-results --wait 20</code>.'],
         ['--json everywhere', 'Every sf command supports <code>--json</code>. Parse it with <code>jq</code> to build scripts that make decisions.'],
@@ -609,7 +1058,8 @@ echo "Validation status: $STATUS"
           'Create <code>scripts/validate.sh</code> as shown above.',
           'Run it against acme-prod and open the JUnit XML.',
           'Add <code>test-results/</code> and <code>deploy-result.json</code> to .gitignore and commit the script.',
-          'Module 3 wrap-up: merge to main and tag <code>v0.3.0</code>.'
+          'Module 3 wrap-up: merge to main and tag <code>v0.3.0</code>.',
+          ['Extra: create <code>scripts/apex/open-projects.apex</code> (walkthrough 1), run it in acme-dev, and compare the count with the records you see in the app.', 'sf apex run --file scripts/apex/open-projects.apex --target-org acme-dev']
         ],
         verify: 'The script exits 0 on success and non-zero when you break a test.',
         challenge: 'Print the Apex class with the lowest coverage using jq.'
@@ -629,7 +1079,7 @@ echo "Validation status: $STATUS"
       analogy: {
         icon: '🛵',
         text: 'This is the full Swiggy journey with your own hands: build the kitchen project, cook a new dish (Initiative__c), write the recipe rules (Apex + trigger), plate it (LWC), pack the bill (preview/manifest), check it (validate), deliver it (deploy), then serve real customers (records).',
-        hinglish: 'Aaj sirf theory nahi — project banao, object/trigger/LWC banao, validate karo, org me deploy karo, phir records daal ke proof dekho.'
+        hinglish: 'Ee roju theory matrame kaadu — project cheyyandi, object/trigger/LWC cheyyandi, validate cheyyandi, org ki deploy cheyyandi, tarvata records vesi proof chudandi.'
       },
       diagramTitle: 'Initiative Tracker — end-to-end build & deploy map',
       diagram: `

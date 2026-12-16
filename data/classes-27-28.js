@@ -14,8 +14,8 @@
     mins: 120,
     topics: 'Release trains and calendars, Salesforce seasonal releases, hotfix flow, rollback options and reverse deltas, feature flags with custom metadata, environment drift, the five DORA metrics',
     slides: [
-      { type: 'title', kicker: 'Class 27 · Part G begins', title: 'Release Management, Hotfix & Rollback', sub: 'Deploy karna aata hai — ab seekho kab, kaise, aur galat ho jaye to kya', tags: ['🚂 Release trains', '🩹 Hotfix', '↩️ Rollback', '🚩 Feature flags', '📊 DORA'] },
-      { type: 'cards', title: 'Aaj kya seekhenge? (Today’s agenda)', cols: 3, cards: [
+      { type: 'title', kicker: 'Class 27 · Part G begins', title: 'Release Management, Hotfix & Rollback', sub: 'Deploy cheyadam vacchu — ippudu eppudu, ela, tappu jarigithe em cheyalo nerchukondi', tags: ['🚂 Release trains', '🩹 Hotfix', '↩️ Rollback', '🚩 Feature flags', '📊 DORA'] },
+      { type: 'cards', title: 'Ee roju em nerchukuntam? (Today’s agenda)', cols: 3, cards: [
         ['🚂', 'Release trains', 'A calendar everyone can plan around'], ['🩹', 'Hotfix', 'An urgent fix without the whole train'], ['↩️', 'Rollback', 'Five ways back, fastest first'],
         ['🚩', 'Feature flags', 'Deploy now, switch on later'], ['🌫️', 'Drift', 'When the org and Git disagree'], ['📊', 'DORA metrics', 'Measure how well you deliver']] },
       { type: 'cards', title: 'Kinds of release', cols: 2, cards: [
@@ -25,28 +25,28 @@
       { type: 'table', title: 'A two-week release calendar', head: ['When', 'What happens', 'Who'], rows: [
         ['Days 1–7', 'Build and merge stories into develop', 'Developers, admins'], ['Day 8', 'Code freeze: only fixes after this', 'Release manager'], ['Days 8–10', 'UAT and regression tests', 'Testers, business'],
         ['Day 11', 'Go / no-go meeting', 'Everyone'], ['Day 12', 'Release to Production, tag it', 'Release manager'], ['Days 12–14', 'Hypercare: watch errors and users', 'Whole team']],
-        hi: 'Code freeze ke baad naya feature nahi — sirf bug fix. Isse UAT ka test bekaar nahi jaata.' },
+        hi: 'Code freeze tarvata kotta feature ledu — bug fix matrame. Deenitho UAT test vruthaa avvadu.' },
       { type: 'cards', title: 'Salesforce’s own releases', cols: 3, cards: [
         ['🌦️', 'Three a year', 'Spring, Summer, Winter'], ['🧪', 'Sandbox preview', 'Some sandboxes get the release weeks early'], ['📖', 'Release notes', 'Read what changes, especially retirements'],
         ['🔁', 'Regression test', 'Run your tests in a preview sandbox'], ['🔢', 'API version', 'Each release adds one: sourceApiVersion in sfdx-project.json'], ['🚫', 'No release then', 'Avoid your own big release on upgrade weekend']] },
 
-      { type: 'section', kicker: 'Part 1', title: 'Hotfixes', sub: 'Production toota hai — poori train ka intezaar nahi' },
+      { type: 'section', kicker: 'Part 1', title: 'Hotfixes', sub: 'Production paadayyindi — train antha kosam wait cheyalem' },
       { type: 'flow', title: 'Hotfix flow', cols: 5, steps: [
         ['Branch', 'From main or the last prod tag'], ['Fix', 'Only the bug, nothing else'], ['Review', 'A fast PR, all checks still run'], ['Release', 'Deploy and tag prod-x.y.1'], ['Merge back', 'Into develop, so the bug can’t return']] },
       { type: 'term', title: 'Hotfix in Git', lines: '# start from what Production runs\n$ git switch -c hotfix/rating-label prod-20261208.1\n# …fix, test, commit…\n$ git push -u origin hotfix/rating-label\n# PR into main → pipeline validates, approve, release\n# then bring the fix home\n$ git switch develop\n$ git pull\n$ git merge --no-ff hotfix/rating-label\n$ git push',
         side: [['🏷️', 'Start at the tag', 'Not at develop'], ['🔬', 'Small', 'One fix only'], ['🔁', 'Merge back', 'Or the next release undoes it']] },
 
-      { type: 'section', kicker: 'Part 2', title: 'Rollback & Feature Flags', sub: 'Galti ho gayi? Peeche jaane ke raaste' },
+      { type: 'section', kicker: 'Part 2', title: 'Rollback & Feature Flags', sub: 'Tappu jariginda? Venakki velle daarulu' },
       { type: 'image', title: 'The rollback ladder', src: 'assets/images/rollback-ladder.svg', alt: 'Five rollback options from fastest to slowest: flag off, redeploy last good version, tool rollback, fix forward, restore data' },
       { type: 'term', title: 'Reverse delta: back to the last good tag', lines: '# delta FROM the bad release TO the good one\n$ sf sgd source delta --from lab-v3 --to lab-v2 --source-dir force-app --output-dir rollback\n#  package.xml            → old versions to redeploy\n#  destructiveChanges.xml → things the bad release added\n$ git switch --detach lab-v2\n$ sf project deploy start --manifest rollback/package/package.xml --post-destructive-changes rollback/destructiveChanges/destructiveChanges.xml --target-org acme-dev\n$ git switch release-lab',
-        note: 'Ulta delta: --from kharab release, --to achhi release. Deleted field ka data waapas nahi aata.' },
+        note: 'Reverse delta: --from chedda release, --to manchi release. Delete ayina field data tirigi raadu.' },
       { type: 'cards', title: 'Feature flags', cols: 3, cards: [
         ['🚩', 'What', 'A switch in Setup that turns a feature on or off'], ['🚚', 'Deploy ≠ release', 'Code reaches Production switched off'], ['🧯', 'Kill switch', 'Turn it off in seconds if it misbehaves'],
         ['🧾', 'Custom metadata', 'A Feature_Flag__mdt record per feature'], ['🔑', 'Custom permission', 'On for some users only'], ['🧹', 'Clean up', 'Remove a flag once the feature is safe']] },
       { type: 'term', title: 'Reading a flag in Apex', lines: 'public with sharing class FeatureFlags {\n    public static Boolean isOn(String flagName) {\n        Feature_Flag__mdt flag = Feature_Flag__mdt.getInstance(flagName);\n        return flag != null && flag.Enabled__c;\n    }\n}\n\n// anywhere in your code\nif (FeatureFlags.isOn(\'Loyalty_Discount\')) {\n    applyDiscount(order);\n}',
         side: [['⚡', 'getInstance', 'No SOQL query used'], ['🛡️', 'Missing = off', 'Safe default'], ['🧾', 'Flow too', 'Flows can read custom metadata']] },
 
-      { type: 'section', kicker: 'Part 3', title: 'Drift & Metrics', sub: 'Org aur Git ek jaise hain? Team kitni achhi hai?' },
+      { type: 'section', kicker: 'Part 3', title: 'Drift & Metrics', sub: 'Org, Git okela unnaya? Team entha baaga pani chestondi?' },
       { type: 'cards', title: 'Environment drift', cols: 3, cards: [
         ['🌫️', 'What', 'The org no longer matches its Git branch'], ['🖱️', 'Causes', 'Changes in Setup, direct deploys, Salesforce upgrades'], ['💥', 'Why it hurts', 'The next deploy overwrites the change, or fails'],
         ['🔍', 'Detect', 'Retrieve, then git diff (the nightly check from Class 18)'], ['🔄', 'Fix', 'Commit the change to Git, or redeploy Git'], ['🔒', 'Prevent', 'No Setup changes in Production for most users']] },
@@ -60,7 +60,7 @@
       { type: 'recap', title: 'Recap & homework', items: [
         ['🚂', 'Release train', 'Calendar, freeze, go/no-go'], ['🩹', 'Hotfix', 'From the prod tag, merge back'], ['↩️', 'Rollback ladder', 'Flag → redeploy → tool → fix forward → data'], ['📊', 'DORA', 'Five numbers, tracked monthly']],
         homework: ['Write a release calendar for a team that releases every four weeks.', 'Which changes can’t be rolled back by redeploying metadata? Give three.', 'Pick a feature in your org that should have had a feature flag, and explain why.', 'Interview: walk through your hotfix process from incident to merge-back.'] },
-      { type: 'title', kicker: 'Releases under control!', title: 'Questions?', sub: 'Achhi team galti nahi karti aisa nahi — jaldi sambhal leti hai.', tags: ['Next class → Security, monitoring & AI in DevOps'] }
+      { type: 'title', kicker: 'Releases under control!', title: 'Questions?', sub: 'Manchi team tappulu cheyadani kaadu — twaraga sarididdukuntundi.', tags: ['Next class → Security, monitoring & AI in DevOps'] }
     ],
     lab: {
       title: 'Feature flag, bad release, rollback, hotfix and drift', time: 90,
@@ -153,16 +153,16 @@ private class FeatureFlagsTest {
     mins: 120,
     topics: 'Least privilege for CI users, secret hygiene and push protection, Apex security scanning, Setup Audit Trail and other audit tools, Health Check, monitoring after a deploy, AI coding assistants and guardrails',
     slides: [
-      { type: 'title', kicker: 'Class 28 · Running it safely', title: 'Security, Monitoring & AI in DevOps', sub: 'Pipeline tez hai — ab use surakshit, nazar me aur smart banao', tags: ['🔐 Least privilege', '🕵️ Audit', '📈 Monitoring', '🤖 AI'] },
-      { type: 'cards', title: 'Aaj kya seekhenge? (Today’s agenda)', cols: 3, cards: [
+      { type: 'title', kicker: 'Class 28 · Running it safely', title: 'Security, Monitoring & AI in DevOps', sub: 'Pipeline fast ga undi — ippudu daanni safe ga, gamanisthu, smart ga cheyyandi', tags: ['🔐 Least privilege', '🕵️ Audit', '📈 Monitoring', '🤖 AI'] },
+      { type: 'cards', title: 'Ee roju em nerchukuntam? (Today’s agenda)', cols: 3, cards: [
         ['🔐', 'Least privilege', 'The CI user gets only what it needs'], ['🗝️', 'Secrets', 'Never in Git, and what to do if they are'], ['🛡️', 'Secure Apex', 'Code Analyzer’s security rules'],
         ['🕵️', 'Audit', 'Who changed what, and when'], ['📈', 'Monitoring', 'Is everything fine after the deploy?'], ['🤖', 'AI', 'Faster work, with guardrails']] },
 
-      { type: 'section', kicker: 'Part 1', title: 'Security in the Pipeline', sub: 'Sabse kam access, sabse kam khatra' },
+      { type: 'section', kicker: 'Part 1', title: 'Security in the Pipeline', sub: 'Takkuva access, takkuva pramaadam' },
       { type: 'cards', title: 'Least privilege for CI/CD', cols: 3, cards: [
         ['🤖', 'Its own user', 'One integration user per org, not a person’s login'], ['🪪', 'Integration licence', 'API-only Salesforce Integration user where you can'], ['🧩', 'Permission sets', 'Grant what deploys need, nothing more'],
         ['🔑', 'App access', 'Only users with the permission set may use the app (Class 12)'], ['🔄', 'Rotate', 'New certificate and key every year'], ['🚫', 'No MFA bypass for people', 'Humans log in with MFA, only the robot uses JWT']],
-        hi: 'Pipeline ka user hack hua to attacker poori org badal sakta hai. Isliye use sirf utni chaabi do jitni zaroori hai.' },
+        hi: 'Pipeline user hack aithe attacker org antha maarchagaladu. Anduke avasaramainanta access matrame ivvandi.' },
       { type: 'term', title: 'Keep secrets out of Git', lines: '# .gitignore\n*.key\n*.pem\n.env\n.sf/\n.sfdx/\n\n# was a key ever committed? (empty = good)\n$ git log --all --oneline -S "PRIVATE KEY"\n\n# leaked? deleting it is not enough\n#  1. make a new certificate + key, update the app\n#  2. update the CI secrets\n#  3. then remove the file from Git',
         side: [['🙈', '.gitignore', 'Before the first commit'], ['🛑', 'Push protection', 'GitHub blocks pushes that contain secrets'], ['🔄', 'Rotate first', 'History keeps the old copy']] },
       { type: 'compare', title: 'Unsafe vs safe Apex query',
@@ -172,17 +172,17 @@ private class FeatureFlagsTest {
         ['Code Analyzer (Security rules)', 'Finds injection and sharing problems in code', 'Free'], ['Health Check', 'Scores security settings against a baseline', 'Free'],
         ['GitHub secret scanning', 'Finds keys and tokens pushed to a repo', 'Free for public repos'], ['Security Center', 'Security settings across many orgs', 'Paid add-on'], ['Shield', 'Event Monitoring, Field Audit Trail, encryption', 'Paid add-on']] },
 
-      { type: 'section', kicker: 'Part 2', title: 'Audit & Monitoring', sub: 'Kisne kya badla — aur deploy ke baad sab theek hai?' },
+      { type: 'section', kicker: 'Part 2', title: 'Audit & Monitoring', sub: 'Evaru em maarcharu — deploy tarvata antha baagunda?' },
       { type: 'table', title: 'Who changed what?', head: ['Tool', 'Records', 'Keeps'], rows: [
         ['Setup Audit Trail', 'Setup changes: who, what, when', '180 days (page shows the last 20; download a CSV)'], ['Field History Tracking', 'Old and new values of chosen fields', 'Up to 18 months, 20 fields per object'],
         ['Field Audit Trail (Shield)', 'Field history for longer', 'Up to 10 years'], ['Login History', 'Who logged in, from where', '6 months'], ['Deployment Status', 'Every deploy and its result', 'Recent deploys']] },
       { type: 'term', title: 'Query the audit trail', lines: '$ sf data query --target-org acme-dev --query "SELECT CreatedDate, CreatedBy.Name, Section, Display FROM SetupAuditTrail ORDER BY CreatedDate DESC LIMIT 5"\n\nCREATEDDATE   CREATEDBY.NAME  SECTION          DISPLAY\n2026-12-10…   Asha Verma      Permission Sets  Created permission set CI Deployer\n2026-12-10…   Asha Verma      Apex Class       Changed class OrderSearch\n2026-12-10…   Asha Verma      Custom Metadata  Changed Feature Flag: Loyalty Discount',
-        note: '180 din baad entries hamesha ke liye chali jaati hain. Audit chahiye to har mahine CSV ya query save karo.' },
+        note: '180 rojula tarvata entries shaashvathamga potayi. Audit kaavalante prati nela CSV leda query save cheyyandi.' },
       { type: 'cards', title: 'After every deploy', cols: 3, cards: [
         ['✅', 'Deployment Status', 'Succeeded? Any warnings?'], ['🧪', 'Smoke test', 'Click through the changed feature in the org'], ['📧', 'Apex exception emails', 'Setup → Apex Exception Email'],
         ['🌊', 'Flow errors', 'Process Automation Settings: who gets flow error emails'], ['📉', 'Limits', '<code>sf limits api display</code>: API calls and storage'], ['🩺', 'Health Check', 'Did the release change a security setting?']] },
 
-      { type: 'section', kicker: 'Part 3', title: 'AI in DevOps', sub: 'AI pehla draft likhta hai — faisla insaan aur pipeline karte hain' },
+      { type: 'section', kicker: 'Part 3', title: 'AI in DevOps', sub: 'AI modati draft raastundi — nirnayam manushulu, pipeline teesukuntayi' },
       { type: 'cards', title: 'AI tools for Salesforce (December 2026)', cols: 3, cards: [
         ['🧑‍💻', 'Agentforce Vibes', 'Salesforce’s AI coding agent: VS Code extension and a cloud IDE. Free with Developer Edition'], ['🧰', 'Salesforce skills', 'Instructions that teach any AI tool Salesforce: forcedotcom/sf-skills'], ['⌛', 'DX MCP server', 'The local server ended on 2 Nov 2026: Salesforce moved to skills'],
         ['🤖', 'General assistants', 'Claude, Copilot, Cursor, Codex, with Salesforce skills'], ['🧠', 'Copado Agentia', 'AI agents inside Copado pipelines'], ['🛡️', 'Code Analyzer', 'Checks AI code the same way as yours']],
@@ -191,14 +191,14 @@ private class FeatureFlagsTest {
       { type: 'compare', title: 'Give AI the draft, keep the decision',
         left: { head: '🤖 Good jobs for AI', kind: 'good', items: ['First draft of Apex tests', 'Explaining a deploy error', 'Writing package.xml or YAML', 'Summarising a pull request'] },
         right: { head: '🧑 Keep with people', items: ['Approving a Production release', 'Handling secrets and keys', 'Access to real customer data', 'Deciding whether a test is good enough'] },
-        hi: 'DORA 2025: AI se speed badhi, par instability bhi. Tests aur review hi speed ko safe rakhte hain.' },
+        hi: 'DORA 2025: AI tho speed perigindi, kaani instability kuda perigindi. Tests, review ye speed ni safe ga unchutayi.' },
       { type: 'cards', title: 'Common errors — and the fix', cols: 2, cards: [
         ['🚫', 'INSUFFICIENT_ACCESS in the pipeline', 'The CI user lacks a permission: add it to the CI permission set, not to a profile.'], ['🔑', 'user hasn’t approved this consumer', 'Pre-authorise the app for the CI permission set, or assign the set to the user.'],
         ['🧨', 'A key was pushed to GitHub', 'Rotate the certificate and secrets first, then remove the file.'], ['🤖', 'AI test passes but tests nothing', 'Look for real asserts. Tests without asserts only buy coverage.']] },
       { type: 'recap', title: 'Recap & homework', items: [
         ['🔐', 'Least privilege', 'Own user, permission set, rotate keys'], ['🛡️', 'Secure code', 'Bind variables, USER_MODE, scans'], ['🕵️', 'Audit', 'Setup Audit Trail: 180 days, save it'], ['🤖', 'AI', 'Draft fast, review hard, gates always']],
         homework: ['List every permission your CI user has today. Which could you remove?', 'Write the steps your team follows if a key is leaked.', 'Ask an AI tool to explain a deploy error from your labs and judge its answer.', 'Interview: how do you keep AI-written code safe in a Salesforce pipeline?'] },
-      { type: 'title', kicker: 'Safe, watched and smart!', title: 'Questions?', sub: 'Ab capstone ki baari — sab kuch ek saath.', tags: ['Next class → Capstone build'] }
+      { type: 'title', kicker: 'Safe, watched and smart!', title: 'Questions?', sub: 'Ippudu capstone — anni kalipi.', tags: ['Next class → Capstone build'] }
     ],
     lab: {
       title: 'Lock down, scan, audit and use AI safely', time: 85,

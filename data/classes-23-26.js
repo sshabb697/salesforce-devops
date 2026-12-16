@@ -14,24 +14,24 @@
     mins: 120,
     topics: 'Why teams buy a DevOps tool, how Copado is built from Salesforce records, org credentials and environments, Git repositories, pipelines and pipeline connections, projects and user stories, Copado Academy playgrounds',
     slides: [
-      { type: 'title', kicker: 'Class 23 · Part F begins', title: 'Copado Setup: Credentials, Environments & Pipelines', sub: 'Jo pipeline humne YAML me haath se banayi — Copado use records aur clicks se banata hai', tags: ['🔑 Credentials', '🏠 Environments', '🌿 Git', '🛤️ Pipelines'] },
-      { type: 'cards', title: 'Aaj kya seekhenge? (Today’s agenda)', cols: 3, cards: [
+      { type: 'title', kicker: 'Class 23 · Part F begins', title: 'Copado Setup: Credentials, Environments & Pipelines', sub: 'Manam YAML lo chetho chesina pipeline ni — Copado records, clicks tho chestundi', tags: ['🔑 Credentials', '🏠 Environments', '🌿 Git', '🛤️ Pipelines'] },
+      { type: 'cards', title: 'Ee roju em nerchukuntam? (Today’s agenda)', cols: 3, cards: [
         ['🤔', 'Why buy a tool?', 'What Classes 15–22 cost to build and run'], ['🧱', 'Copado’s records', 'Everything is a Salesforce record'], ['🔑', 'Org credentials', 'How Copado logs in to each org'],
         ['🌿', 'Git repository', 'One branch per environment'], ['🛤️', 'Pipelines', 'Dev1 → UAT → Production'], ['🎮', 'Playground', 'Your own free Copado for 30 days']] },
       { type: 'compare', title: 'Build it yourself, or buy a tool?',
         left: { head: '🛠️ DIY (GitHub Actions / Azure)', items: ['Free or cheap to run', 'You write and maintain the YAML', 'Admins need Git skills', 'Approvals, reports, audit: build them yourself'] },
         right: { head: '🧰 DevOps tool (Copado, Gearset, Flosum…)', kind: 'good', items: ['Licence per user: can be costly', 'Pipelines set up with clicks', 'Admins and developers share one process', 'Approvals, history, rollback built in'] },
-        hi: 'Dono sahi hain. Badi companies jahan admins zyada hain, wahan tool kharidna sasta padta hai.' },
+        hi: 'Rendu correct ye. Admins ekkuva unna pedda companies ki tool konadam chavaka avutundi.' },
       { type: 'image', title: 'Copado is built from Salesforce records', src: 'assets/images/copado-records-map.svg', alt: 'Org credentials, environments, a Git repository and a pipeline are set up once; projects, user stories, promotions and deployments are the daily work' },
       { type: 'table', title: 'What you already know → Copado words', head: ['Classes 15–22', 'Copado', 'Note'], rows: [
         ['JWT login + secrets', 'Org Credential', 'OAuth sign-in, stored in Copado'], ['GitHub environment / Azure environment', 'Environment', 'One per Salesforce org'], ['git remote', 'Git Repository', 'GitHub, GitLab, Bitbucket, Azure Repos'],
         ['deploy.yml with stages', 'Pipeline', 'Was called Deployment Flow'], ['A job from dev to prod', 'Pipeline Connection', 'Source → destination + branch'], ['Work item + feature branch', 'User Story', 'Class 24'], ['Pull request + deploy', 'Promotion', 'Class 24']] },
 
-      { type: 'section', kicker: 'Part 1', title: 'Credentials & Environments', sub: 'Copado har org me login kaise karta hai' },
+      { type: 'section', kicker: 'Part 1', title: 'Credentials & Environments', sub: 'Copado prati org lo ela login avutundi' },
       { type: 'cards', title: 'Org Credentials', cols: 3, cards: [
         ['🔑', 'OAuth sign-in', 'Click Authenticate, log in to the org once'], ['👤', 'Per user', 'Each person has their own credential, so the history shows who did what'], ['✅', 'Validate', 'Checks the login still works'],
         ['⭐', 'Default credential', 'Copado uses it when a user has none'], ['🏠', 'Environment', 'Created for you from the org’s ID'], ['🔁', 'Expired?', 'Authenticate again: nothing else changes']],
-        hi: 'Class 12 me JWT key banayi thi. Copado me ye sab ek button: Authenticate.' },
+        hi: 'Class 12 lo JWT key chesam. Copado lo idantha oke button: Authenticate.' },
       { type: 'cards', title: 'Environments', cols: 3, cards: [
         ['🧑‍💻', 'Dev1, Dev2', 'Developer sandboxes, one per person or team'], ['🧪', 'UAT', 'Testers try the change'], ['🏭', 'Production', 'Real users'],
         ['🆔', 'Org ID', 'Ties the environment to exactly one org'], ['🏷️', 'Type', 'Sandbox, Production, Scratch org'], ['🔄', 'Refresh a sandbox', 'New org ID: update the environment, then validate']] },
@@ -39,10 +39,10 @@
         ['🌐', 'Provider', 'GitHub, GitLab, Bitbucket, Azure Repos, or Copado’s own'], ['🔐', 'Login', 'HTTPS with a token, or SSH with a key'], ['🌿', 'Branch per environment', 'dev1, dev2, uat, main'],
         ['📸', 'Git snapshot', 'Copies an org’s metadata into a branch'], ['🤖', 'Copado merges', 'You rarely run git yourself'], ['📏', 'Branches first', 'Create the branches before you build the pipeline']] },
 
-      { type: 'section', kicker: 'Part 2', title: 'Pipelines & Projects', sub: 'Code kis raste se Production tak jaata hai' },
+      { type: 'section', kicker: 'Part 2', title: 'Pipelines & Projects', sub: 'Code ye daarilo Production ki veltundi' },
       { type: 'flow', title: 'A typical Copado pipeline', cols: 4, steps: [
         ['Dev1', 'dev1 branch'], ['Dev2', 'dev2 branch'], ['UAT', 'uat branch'], ['Production', 'main branch']],
-        hi: 'Dev1 aur Dev2 dono UAT me milte hain. UAT pass ho to Production. Har org ki apni branch.' },
+        hi: 'Dev1, Dev2 rendu UAT lo kalustayi. UAT pass aithe Production. Prati org ki sontha branch.' },
       { type: 'table', title: 'A pipeline connection', head: ['Field', 'Example', 'Why'], rows: [
         ['Source environment', 'Dev1', 'Where the change starts'], ['Destination environment', 'UAT', 'Where it goes next'], ['Destination branch', 'uat', 'The branch Copado merges into'],
         ['Connection behaviour', 'Auto or manual promotion, quality gates', 'Rules for this step'], ['Back-promotion', 'Manual or automatic', 'Keeps lower orgs up to date (Class 24)']] },
@@ -59,7 +59,7 @@
       { type: 'recap', title: 'Recap & homework', items: [
         ['🧱', 'Records', 'Copado is an app in a Salesforce org'], ['🔑', 'Credential → Environment', 'One login, one org'], ['🌿', 'Branch per environment', 'dev1, uat, main'], ['🛤️', 'Pipeline connections', 'Source → destination + rules']],
         homework: ['Draw your company’s (or an imagined) pipeline with 4 environments and their branches.', 'Why does Copado keep one credential per user, not one shared login?', 'List three costs of running DIY pipelines that a tool removes.', 'Interview: explain Org Credential vs Environment in one sentence each.'] },
-      { type: 'title', kicker: 'Copado is set up!', title: 'Questions?', sub: 'Raasta taiyaar hai — agli class me us par user stories chalayenge.', tags: ['Next class → User stories, promotions & quality gates'] }
+      { type: 'title', kicker: 'Copado is set up!', title: 'Questions?', sub: 'Daari ready — tarvati class lo daani meeda user stories naduputam.', tags: ['Next class → User stories, promotions & quality gates'] }
     ],
     lab: {
       title: 'Your own Copado in a Copado Academy playground', time: 80,
@@ -94,23 +94,23 @@
     mins: 120,
     topics: 'User story life cycle, committing metadata, feature branches, promotions and deployments, validation, back-promotion, conflicts, quality gates, deployment tasks and data deploy',
     slides: [
-      { type: 'title', kicker: 'Class 24 · Copado in action', title: 'Copado User Stories, Promotions & Quality Gates', sub: 'Ek badlav — Dev1 se Production tak, har kadam ka record', tags: ['📝 Stories', '💾 Commit', '⏫ Promote', '🚦 Gates'] },
-      { type: 'cards', title: 'Aaj kya seekhenge? (Today’s agenda)', cols: 3, cards: [
+      { type: 'title', kicker: 'Class 24 · Copado in action', title: 'Copado User Stories, Promotions & Quality Gates', sub: 'Oka maarpu — Dev1 nunchi Production varaku, prati adugu ki record', tags: ['📝 Stories', '💾 Commit', '⏫ Promote', '🚦 Gates'] },
+      { type: 'cards', title: 'Ee roju em nerchukuntam? (Today’s agenda)', cols: 3, cards: [
         ['📝', 'Story life cycle', 'Draft → Production'], ['💾', 'Commit', 'Pick metadata, Copado makes the branch'], ['⏫', 'Promote', 'Merge + deploy to the next org'],
         ['↩️', 'Back-promote', 'Keep other orgs in step'], ['🚦', 'Quality gates', 'Tests, scans, approvals'], ['📦', 'Tasks & data', 'What metadata alone can’t move']] },
       { type: 'flow', title: 'A user story’s life', cols: 5, steps: [
         ['Draft', 'Written and planned'], ['In progress', 'Built in Dev1, committed'], ['Ready to promote', 'Developer says done'], ['In UAT', 'Testers check it'], ['In Production', 'Released']],
-        hi: 'Status badalta hai to sab ko dikhta hai — manager ko alag se poochhna nahi padta.' },
+        hi: 'Status maarithe andariki kanipistundi — manager vidiga adagalsina pani ledu.' },
 
-      { type: 'section', kicker: 'Part 1', title: 'Commit Changes', sub: 'Org me jo banaya, use Git me daalo' },
+      { type: 'section', kicker: 'Part 1', title: 'Commit Changes', sub: 'Org lo chesina daanni Git loki veyyandi' },
       { type: 'cards', title: 'Committing a story', cols: 3, cards: [
         ['🔄', 'Refresh', 'Copado reads the latest metadata from Dev1'], ['☑️', 'Select', 'Tick only the items this story changed'], ['💬', 'Message', 'Short and clear: what and why'],
         ['🌿', 'Feature branch', '<code>feature/US-0000101</code>, made for you'], ['📜', 'History', 'Every commit is listed on the story'], ['⚠️', 'Profiles', 'Commit only the parts you changed, never whole profiles']],
-        hi: 'Selective commit = sirf apna kaam. Poora profile commit kiya to doosron ke badlav bhi chale jaayenge.' },
+        hi: 'Selective commit = mee pani matrame. Profile antha commit chesthe vere valla maarpulu kuda vellipotayi.' },
       { type: 'term', title: 'What Copado does in Git for you', lines: '# after you commit US-0000101 in Dev1\n$ git branch -r\n  origin/main\n  origin/uat\n  origin/dev1\n  origin/feature/US-0000101\n# after you promote it to UAT\n  origin/promotion/P00012-uat   # e.g.\n$ git log origin/uat --oneline -2\n  a1b2c3d Merge promotion P00012 into uat\n  9f8e7d6 US-0000101: Add Loyalty Level field',
         side: [['🌿', 'feature/…', 'One per story'], ['⏫', 'promotion/…', 'One per promotion'], ['🤖', 'Merges', 'Copado runs them'], ['🔎', 'Exact names', 'Vary by version']] },
 
-      { type: 'section', kicker: 'Part 2', title: 'Promotions & Back-promotions', sub: 'Aage badhao — aur peeche waalon ko bhi update rakho' },
+      { type: 'section', kicker: 'Part 2', title: 'Promotions & Back-promotions', sub: 'Munduku pampandi — venuka unna vaallani kuda update ga unchandi' },
       { type: 'image', title: 'Promote forward, back-promote sideways', src: 'assets/images/copado-promotion-flow.svg', alt: 'Stories move from Dev1 and Dev2 to UAT and then Production; a back-promotion copies a story from UAT into Dev2' },
       { type: 'table', title: 'Promotion, deployment, validation', head: ['Record or action', 'What it is', 'Classes 15–22 equal'], rows: [
         ['Promotion', 'Stories + source env + destination env', 'A pull request'], ['Promote & Deploy', 'Creates the promotion and deploys right away', 'Merge + deploy job'],
@@ -122,7 +122,7 @@
         ['🤝', 'Why they happen', 'Two stories changed the same file, for example the same layout'], ['🔍', 'Found when', 'Copado merges the promotion branch'],
         ['🧩', 'Resolve', 'Copado’s conflict screen: pick lines or keep one version'], ['🛡️', 'Avoid', 'Small stories, back-promote often, talk to your team']] },
 
-      { type: 'section', kicker: 'Part 3', title: 'Quality Gates & Extras', sub: 'Production se pehle checkpost' },
+      { type: 'section', kicker: 'Part 3', title: 'Quality Gates & Extras', sub: 'Production ki mundu checkpost' },
       { type: 'table', title: 'Quality gates you can require', head: ['Gate', 'Checks', 'From the course'], rows: [
         ['Apex tests', 'Tests pass, coverage meets your target', 'Class 13'], ['Static code analysis', 'PMD or Code Analyzer rules', 'Class 13'], ['Pull request review', 'A person approves the Git change', 'Class 16'],
         ['Manual approval', 'A named approver says yes', 'Class 17'], ['Robotic tests', 'UI tests run in the destination org', 'New'], ['Compliance scan', 'Security settings stay within the rules', 'New']],
@@ -136,7 +136,7 @@
       { type: 'recap', title: 'Recap & homework', items: [
         ['💾', 'Commit', 'Selected metadata → feature branch'], ['⏫', 'Promote', 'Merge + deploy to the next org'], ['↩️', 'Back-promote', 'Keep other orgs in step'], ['🚦', 'Gates', 'Tests, scans, approvals before Production']],
         homework: ['Write the steps to take one story from Dev1 to Production in your own words.', 'Why is committing a whole profile dangerous?', 'Give one example each of a manual task, an Apex task and a data deploy.', 'Interview: what is back-promotion and why do teams need it?'] },
-      { type: 'title', kicker: 'First story in Production!', title: 'Questions?', sub: 'Copado me har badlav ki kahani record hoti hai.', tags: ['Next class → Flosum: native Salesforce DevOps'] }
+      { type: 'title', kicker: 'First story in Production!', title: 'Questions?', sub: 'Copado lo prati maarpu katha record avutundi.', tags: ['Next class → Flosum: native Salesforce DevOps'] }
     ],
     lab: {
       title: 'Take two stories from Dev1 to Production in Copado', time: 80,
@@ -173,21 +173,21 @@
     mins: 120,
     topics: 'Why a native DevOps tool, how Flosum stores source inside Salesforce, snapshots, branches and commits, patches and deployments, rollback, approvals and audit, Flosum compared with Copado',
     slides: [
-      { type: 'title', kicker: 'Class 25 · Native DevOps', title: 'Flosum: Native Salesforce DevOps', sub: 'Code, history aur deploy — sab Salesforce ke andar, bahar kuch nahi', tags: ['🏠 Native', '📸 Snapshots', '🧩 Patches', '↩️ Rollback'] },
-      { type: 'cards', title: 'Aaj kya seekhenge? (Today’s agenda)', cols: 3, cards: [
+      { type: 'title', kicker: 'Class 25 · Native DevOps', title: 'Flosum: Native Salesforce DevOps', sub: 'Code, history, deploy — anni Salesforce lopale, bayata emi ledu', tags: ['🏠 Native', '📸 Snapshots', '🧩 Patches', '↩️ Rollback'] },
+      { type: 'cards', title: 'Ee roju em nerchukuntam? (Today’s agenda)', cols: 3, cards: [
         ['🏠', 'What “native” means', 'Everything inside one Salesforce org'], ['📸', 'Snapshots', 'A copy of an org’s metadata'], ['🌿', 'Branches & commits', 'Version control as records'],
         ['🧩', 'Patches', 'What you are going to deploy'], ['↩️', 'Rollback', 'Undo a bad deploy'], ['⚖️', 'Flosum vs Copado', 'When to choose which']] },
       { type: 'image', title: 'Flosum: DevOps that lives inside Salesforce', src: 'assets/images/flosum-native.svg', alt: 'Repository, snapshots, patches, deployments, rollback and governance are all inside the Flosum Salesforce org; it connects to dev orgs, production and optionally external Git' },
       { type: 'compare', title: 'Native vs outside Salesforce',
         left: { head: '☁️ Source kept outside', items: ['GitHub, Azure Repos, a vendor cloud', 'Code leaves the Salesforce trust boundary', 'Extra logins and security reviews', 'Great for developers who live in Git'] },
         right: { head: '🏠 Native (Flosum)', kind: 'good', items: ['Source, history and logs are Salesforce records', 'Same login, profiles and sharing as Salesforce', 'Fewer outside systems for auditors to check', 'Familiar for admins: it’s just another app'] },
-        hi: 'Bank, hospital, sarkari kaam — jahan data bahar bhejna mushkil hai, wahan native tool pasand kiya jaata hai.' },
+        hi: 'Bank, hospital, government pani — data bayataki pampadam kashtam unna chota native tool ni ishtapadataru.' },
       { type: 'table', title: 'Flosum words → words you know', head: ['Flosum', 'What it is', 'Git / Copado equal'], rows: [
         ['Org (connected)', 'A Salesforce org Flosum can log in to', 'Org Credential'], ['Snapshot', 'Copy of an org’s metadata at one moment', 'Git snapshot'], ['Repository', 'Flosum’s own version store', 'A Git repository'],
         ['Branch · commit', 'A line of work and saved versions', 'Same as Git'], ['Patch', 'The list of components to deploy', 'package.xml / promotion'], ['Deployment', 'Validate or deploy a patch', 'Deployment'], ['Rollback', 'Put the target back as it was', 'Redeploy the old version']],
         note: 'Flosum’s screens and some names change between versions. Learn the ideas: they are the same in every tool.' },
 
-      { type: 'section', kicker: 'Part 1', title: 'The Flosum Workflow', sub: 'Snapshot se Production tak' },
+      { type: 'section', kicker: 'Part 1', title: 'The Flosum Workflow', sub: 'Snapshot nunchi Production varaku' },
       { type: 'flow', title: 'From change to Production', cols: 6, steps: [
         ['Connect', 'Dev org and target'], ['Snapshot', 'Read the dev org'], ['Branch', 'Commit your items'], ['Patch', 'Choose what ships'], ['Deploy', 'Validate, then deploy'], ['Rollback', 'Only if needed']] },
       { type: 'cards', title: 'Snapshots', cols: 3, cards: [
@@ -199,9 +199,9 @@
       { type: 'cards', title: 'Rollback', cols: 3, cards: [
         ['😱', 'Bad deploy', 'Users see errors after a release'], ['💾', 'Backup first', 'Flosum saves the target’s old version before it deploys'], ['↩️', 'Roll back', 'Deploy the saved version back'],
         ['⚠️', 'Limits', 'Data changes and deleted fields may not come back'], ['🧪', 'Test it', 'Practise a rollback in a sandbox'], ['🔎', 'Then fix', 'Find the cause before you deploy again']],
-        hi: 'Rollback emergency brake hai, roz ki aadat nahi. Data waapas nahi aata — sirf metadata.' },
+        hi: 'Rollback emergency brake, roju alavaatu kaadu. Data tirigi raadu — metadata matrame.' },
 
-      { type: 'section', kicker: 'Part 2', title: 'Choosing Flosum', sub: 'Kab Flosum, kab Copado?' },
+      { type: 'section', kicker: 'Part 2', title: 'Choosing Flosum', sub: 'Eppudu Flosum, eppudu Copado?' },
       { type: 'table', title: 'Flosum vs Copado', head: ['', 'Flosum', 'Copado'], rows: [
         ['Where it runs', 'Inside one Salesforce org', 'Inside a Salesforce org, with Copado’s cloud services'], ['Source of truth', 'Native repository (Git sync optional)', 'An external Git repository'],
         ['Strength', 'Security, compliance, rollback', 'Large pipelines, user stories, testing, AI'], ['Who likes it', 'Regulated industries, admin-heavy teams', 'Big multi-team programmes'], ['Price', 'Quote from sales', 'Quote from sales (Essentials has a free edition)']] },
@@ -211,7 +211,7 @@
       { type: 'recap', title: 'Recap & homework', items: [
         ['🏠', 'Native', 'Everything inside Salesforce'], ['📸', 'Snapshot', 'Org metadata at one moment'], ['🧩', 'Patch', 'What you deploy'], ['↩️', 'Rollback', 'Metadata only, practise it']],
         homework: ['Explain “native DevOps” to a bank’s security officer in three sentences.', 'What can a rollback not undo? Give two examples.', 'Map Flosum’s snapshot, branch and patch to Git and Copado words.', 'Interview: when would you choose Flosum over Copado?'] },
-      { type: 'title', kicker: 'Native DevOps understood!', title: 'Questions?', sub: 'Tool alag, idea wahi: version, review, deploy, rollback.', tags: ['Next class → DevOps Center, Gearset & choosing your tools'] }
+      { type: 'title', kicker: 'Native DevOps understood!', title: 'Questions?', sub: 'Tool veru, idea okate: version, review, deploy, rollback.', tags: ['Next class → DevOps Center, Gearset & choosing your tools'] }
     ],
     lab: {
       title: 'Flosum: trainer demo and release worksheet', time: 60,
@@ -241,17 +241,17 @@
     mins: 120,
     topics: 'Salesforce DevOps Center: projects, work items, pipelines and promotion; Gearset: compare and deploy, problem analysis, rollback, CI and backup; choosing between DIY pipelines, DevOps Center, Copado, Flosum and Gearset',
     slides: [
-      { type: 'title', kicker: 'Class 26 · Part F wrap-up', title: 'DevOps Center, Gearset & Choosing Your Tools', sub: 'Ek free tool, ek fast tool — aur sahi tool chunne ka tareeka', tags: ['🎁 DevOps Center', '⚡ Gearset', '⚖️ Decision matrix'] },
-      { type: 'cards', title: 'Aaj kya seekhenge? (Today’s agenda)', cols: 3, cards: [
+      { type: 'title', kicker: 'Class 26 · Part F wrap-up', title: 'DevOps Center, Gearset & Choosing Your Tools', sub: 'Oka free tool, oka fast tool — inka correct tool enchukune paddhati', tags: ['🎁 DevOps Center', '⚡ Gearset', '⚖️ Decision matrix'] },
+      { type: 'cards', title: 'Ee roju em nerchukuntam? (Today’s agenda)', cols: 3, cards: [
         ['🎁', 'DevOps Center', 'Salesforce’s own, free tool'], ['📝', 'Work items', 'One change, one branch'], ['🛤️', 'Promote', 'Merge + deploy with a click'],
         ['⚡', 'Gearset', 'Compare two orgs and deploy'], ['↩️', 'Rollback', 'Undo a deploy in Gearset'], ['⚖️', 'Choose', 'Which tool for which team']] },
 
-      { type: 'section', kicker: 'Part 1', title: 'Salesforce DevOps Center', sub: 'Change Sets ka asli replacement — free' },
+      { type: 'section', kicker: 'Part 1', title: 'Salesforce DevOps Center', sub: 'Change Sets ki asalaina replacement — free' },
       { type: 'image', title: 'DevOps Center: Git for admins, with clicks', src: 'assets/images/devops-center-flow.svg', alt: 'A work item gets a feature branch in GitHub; changes are pulled from a development environment, committed, reviewed and promoted through Integration to Production' },
       { type: 'table', title: 'Work item statuses', head: ['Status', 'What happened'], rows: [
         ['New', 'Created, not started'], ['In Progress', 'Development started: feature branch made'], ['In Review', 'Review created: a pull request in GitHub'],
         ['Ready to Promote', 'Approved, waiting for the pipeline'], ['Promoted', 'Merged and deployed to a stage'], ['Closed', 'Done']],
-        hi: 'Work item = Copado ka user story. Branch ka naam bhi wahi pattern: feature/WI-000001.' },
+        hi: 'Work item = Copado user story. Branch peru kuda ade pattern: feature/WI-000001.' },
       { type: 'cards', title: 'DevOps Center in December 2026', cols: 3, cards: [
         ['🏠', 'Built in', 'Turn it on in Setup: no managed package to install or update'], ['🌿', 'GitHub', 'Source control for projects'], ['🛤️', 'Stages', 'Each stage = one org + one branch'],
         ['💥', 'Conflicts', 'Flagged before you promote'], ['🧺', 'Bundles', 'Promote many work items together as a version'], ['🗃️', 'Data deploy', 'Developer preview: not for real releases yet']] },
@@ -259,7 +259,7 @@
         left: { head: '📦 Change Sets', items: ['Only between connected orgs', 'No history, no Git', 'Rebuild the list for every org', 'No conflict checks'] },
         right: { head: '🎁 DevOps Center', kind: 'good', items: ['Any org in the pipeline', 'Every change in GitHub', 'Promote the same work item stage by stage', 'Conflicts found early, all free'] } },
 
-      { type: 'section', kicker: 'Part 2', title: 'Gearset', sub: 'Do orgs compare karo, farak deploy karo' },
+      { type: 'section', kicker: 'Part 2', title: 'Gearset', sub: 'Rendu orgs compare cheyyandi, teda ni deploy cheyyandi' },
       { type: 'flow', title: 'Compare and deploy in Gearset', cols: 5, steps: [
         ['Pick orgs', 'Source and target'], ['Compare', 'New, changed, deleted'], ['Select', 'Tick what to deploy'], ['Problem analysis', 'Missing dependencies added'], ['Validate · deploy', 'Then roll back if needed']] },
       { type: 'cards', title: 'What Gearset offers', cols: 3, cards: [
@@ -267,18 +267,18 @@
         ['🤖', 'CI jobs & pipelines', 'Automated deploys from Git branches'], ['💾', 'Backup', 'Daily backups of data and metadata'], ['👁️', 'Change monitoring', 'Alerts when someone changes an org directly']],
         note: 'Gearset runs in its own cloud, not inside Salesforce. 30-day free trial, no card needed.' },
 
-      { type: 'section', kicker: 'Part 3', title: 'Choosing Your Tools', sub: 'Sabse achha tool nahi — sabse sahi tool' },
+      { type: 'section', kicker: 'Part 3', title: 'Choosing Your Tools', sub: 'Andarikante goppa tool kaadu — meeku sarigga saripoye tool' },
       { type: 'table', title: 'The decision matrix', head: ['Tool', 'Best for', 'Runs', 'Cost'], rows: [
         ['GitHub Actions / Azure', 'Developer teams that like code', 'Your CI service', 'Low'], ['DevOps Center', 'Admins leaving Change Sets', 'In Salesforce', 'Free'],
         ['Gearset', 'Fast compare, deploys and backups', 'Gearset cloud', 'Per user'], ['Copado', 'Big programmes, many teams, testing', 'Salesforce + Copado cloud', 'Per user, high'], ['Flosum', 'Regulated, security-first companies', 'In Salesforce', 'Per user']] },
       { type: 'cards', title: 'Questions to ask before choosing', cols: 3, cards: [
         ['👥', 'Who deploys?', 'Admins, developers, or both'], ['🔐', 'Where may code live?', 'Outside Salesforce allowed?'], ['💰', 'Budget', 'Per user per month, times how many users'],
         ['🔗', 'What we already use', 'GitHub, Azure DevOps, Jira'], ['📏', 'How big', 'One team or ten'], ['🧪', 'Testing', 'Unit tests only, or UI tests too']],
-        hi: 'Interview me “kaunsa tool best hai?” ka sahi jawab: “team, budget aur rules pe depend karta hai” — phir example do.' },
+        hi: 'Interview lo “ye tool best?” ki correct answer: “team, budget, rules meeda aadharapadi untundi” — tarvata example cheppandi.' },
       { type: 'recap', title: 'Recap & homework', items: [
         ['🎁', 'DevOps Center', 'Free: work items, stages, promote'], ['⚡', 'Gearset', 'Compare, deploy, roll back'], ['⚖️', 'Decision matrix', 'Team, rules, budget'], ['🧠', 'Same ideas', 'Branch, review, promote, test']],
         homework: ['Fill the decision matrix for a 5-admin nonprofit, a 40-developer bank and a 15-person consultancy.', 'Which Part F tool would you learn first for jobs in your city? Check five job posts.', 'Why is a direct deploy (Gearset or Change Set) to an org in a Git pipeline risky?', 'Interview: compare DevOps Center and Copado in four sentences.'] },
-      { type: 'title', kicker: 'Part F complete!', title: 'Questions?', sub: 'Ab aap har bade Salesforce DevOps tool ko pehchante ho.', tags: ['Next class → Release management, hotfix & rollback'] }
+      { type: 'title', kicker: 'Part F complete!', title: 'Questions?', sub: 'Ippudu meeku prati pedda Salesforce DevOps tool telusu.', tags: ['Next class → Release management, hotfix & rollback'] }
     ],
     lab: {
       title: 'DevOps Center pipeline, then compare and roll back in Gearset', time: 85,

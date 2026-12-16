@@ -13,29 +13,29 @@
     mins: 120,
     topics: 'Branches mapped to orgs, naming, protecting main, CODEOWNERS, why metadata XML conflicts, resolving a conflict in VS Code',
     slides: [
-      { type: 'title', kicker: 'Class 10 · Teamwork in Git', title: 'Branching & Merge Conflicts', sub: '10 developers, ek repo — bina ek doosre ka kaam tode', tags: ['🌿 Branches', '🛡️ Protection', '⚔️ Conflicts', '👥 CODEOWNERS'] },
-      { type: 'cards', title: 'Aaj kya seekhenge? (Today’s agenda)', cols: 3, cards: [
+      { type: 'title', kicker: 'Class 10 · Teamwork in Git', title: 'Branching & Merge Conflicts', sub: '10 developers, oke repo — okari pani inkokaru paadu cheyakunda', tags: ['🌿 Branches', '🛡️ Protection', '⚔️ Conflicts', '👥 CODEOWNERS'] },
+      { type: 'cards', title: 'Ee roju em nerchukuntam? (Today’s agenda)', cols: 3, cards: [
         ['🗺️', 'Branch strategy', 'Which branch goes to which org'], ['🏷️', 'Naming', 'feature/, bugfix/, hotfix/, release/'], ['🛡️', 'Protect main', 'Pull requests only'],
         ['👥', 'CODEOWNERS', 'The right reviewer, automatically'], ['⚔️', 'Merge conflicts', 'Why they happen in Salesforce XML'], ['🧯', 'Resolve', 'Step by step in VS Code']] },
       { type: 'image', title: 'Branches mirror your orgs', src: 'assets/images/branches-orgs.svg', alt: 'feature, develop, release and main branches deploying to Dev, QA, UAT and Production',
-        hi: 'Branch = org ki recipe book. Org me jo hai, wahi branch me hona chahiye.' },
+        hi: 'Branch = org recipe book. Org lo edi undo, ade branch lo undali.' },
       { type: 'compare', title: 'Two common strategies',
         left: { head: '🌳 Git Flow (lite)', items: ['feature → develop → release → main', 'Many environments, planned releases', 'Common in Salesforce teams', 'More merges, more branches'] },
         right: { head: '🚀 Trunk-based', kind: 'good', items: ['Short feature branches → main', 'Small changes, released often', 'Needs strong automated tests', 'Fewer conflicts'] },
-        note: 'Is course me Git Flow lite use karenge — Salesforce companies me sabse common.' },
+        note: 'Ee course lo Git Flow lite vaadatam — Salesforce companies lo idi chaala common.' },
       { type: 'table', title: 'Branch names that explain themselves', head: ['Prefix', 'For', 'Example'], rows: [
         ['<code>feature/</code>', 'New work', '<code>feature/JIRA-101-delivery-order</code>'], ['<code>bugfix/</code>', 'A bug found in QA/UAT', '<code>bugfix/JIRA-130-fee-rule</code>'],
         ['<code>hotfix/</code>', 'Urgent fix for Production', '<code>hotfix/JIRA-150-login-error</code>'], ['<code>release/</code>', 'A release being tested', '<code>release/2026.12</code>']] },
 
-      { type: 'section', kicker: 'Part 1', title: 'Protect main', sub: 'Production ki branch me seedha push — kabhi nahi' },
+      { type: 'section', kicker: 'Part 1', title: 'Protect main', sub: 'Production branch ki direct push — eppudu vaddu' },
       { type: 'cards', title: 'Branch protection rules', cols: 3, cards: [
         ['🔀', 'Require a pull request', 'Nobody pushes straight to main'], ['👀', 'Require approvals', '1–2 reviewers must approve'], ['✅', 'Require status checks', 'The pipeline must pass (Class 16)'],
         ['🚫', 'Block force pushes', 'History cannot be rewritten'], ['🗑️', 'Block deletion', 'main cannot be deleted'], ['👑', 'No bypass', 'Rules apply to admins too']],
-        note: 'GitHub: Settings → Branches (ya Rules → Rulesets). Azure DevOps me “Branch policies” — Class 19.' },
+        note: 'GitHub: Settings → Branches (leda Rules → Rulesets). Azure DevOps lo “Branch policies” — Class 19.' },
       { type: 'term', title: 'CODEOWNERS: the right reviewer, automatically', lines: '# .github/CODEOWNERS\n# everything: the tech lead\n*                                   @acme/tech-leads\n# Apex: the developers\nforce-app/main/default/classes/     @acme/apex-devs\nforce-app/main/default/triggers/    @acme/apex-devs\n# pipeline files: DevOps team\n.github/workflows/                  @acme/devops',
-        note: 'PR me jo file badli, uska owner apne aap reviewer ban jaata hai. “Require review from Code Owners” tick karo.' },
+        note: 'PR lo ye file maarindo, daani owner automatic ga reviewer avutaru. “Require review from Code Owners” tick cheyyandi.' },
 
-      { type: 'section', kicker: 'Part 2', title: 'Merge Conflicts', sub: 'Do logon ne ek hi line badli — Git ko poochna padta hai' },
+      { type: 'section', kicker: 'Part 2', title: 'Merge Conflicts', sub: 'Iddaru oke line maarcharu — Git adagali' },
       { type: 'cards', title: 'Why Salesforce files conflict so often', cols: 3, cards: [
         ['👤', 'Profiles', 'One huge XML; everyone touches it'], ['📐', 'Layouts & FlexiPages', 'Two people move fields on the same page'], ['🏷️', 'Custom labels', 'All labels in one file'],
         ['🧾', 'package.xml', 'Everyone adds lines in the same place'], ['🔢', 'API versions', 'Retrieved with different CLI versions'], ['🔀', 'Long branches', 'The longer you wait, the bigger the conflict']] },
@@ -43,19 +43,19 @@
         side: [['⬆️', 'HEAD', 'Your branch'], ['⬇️', 'main', 'What came in'], ['✋', 'Git stops', 'You decide; nothing is lost']] },
       { type: 'flow', title: 'Resolve it in VS Code', cols: 5, steps: [
         ['Open the file', 'Source Control → Merge Changes'], ['Choose', 'Accept Current, Incoming or Both'], ['Check', 'No <code>&lt;&lt;&lt;&lt;</code> left; XML still valid'], ['Stage + commit', '<code>git add .</code> · <code>git commit</code>'], ['Push', 'Then deploy to check']],
-        hi: 'Conflict se daro mat. Samjho dono changes kya chahte the, sahi wala rakho, phir test karo.' },
+        hi: 'Conflict ki bhayapadakandi. Rendu changes em cheyalanukunnayo artham chesukoni, correct daanni unchi, tarvata test cheyyandi.' },
       { type: 'cards', title: 'Avoid conflicts in the first place', cols: 3, cards: [
         ['⬇️', 'Pull often', '<code>git pull</code> every morning, merge main into your branch'], ['🤏', 'Small pull requests', 'Merge in days, not weeks'], ['🧩', 'Permission sets', 'Instead of profiles'],
         ['🎯', 'Retrieve only what you changed', 'Not the whole org'], ['🧹', '.forceignore', 'Skip files you never deploy'], ['💬', 'Talk', '“I am editing the Account layout today”']] },
       { type: 'term', title: '.gitignore vs .forceignore', lines: '# .gitignore — Git does not save these\nnode_modules/\n.sf/\n.sfdx/\njwt/\n# .forceignore — Salesforce does not deploy these\n**/__tests__/**\n**/jsconfig.json\n**/profiles/**',
-        note: '<code>.gitignore</code> = Git ki list. <code>.forceignore</code> = Salesforce ki list. Dono alag kaam karte hain.' },
+        note: '<code>.gitignore</code> = Git list. <code>.forceignore</code> = Salesforce list. Rendu veru veru panulu chestayi.' },
       { type: 'cards', title: 'Common errors — and the fix', cols: 2, cards: [
         ['🛡️', 'GH006: Protected branch update failed', 'You pushed to main. Push a branch and open a PR.'], ['⛔', 'Updates were rejected (fetch first)', '<code>git pull</code>, fix any conflict, then push.'],
         ['🧩', 'Deploy fails after a merge', 'Left-over <code>&lt;&lt;&lt;&lt;</code> markers or broken XML. Search for them.'], ['😱', 'Merged the wrong thing', '<code>git merge --abort</code> before committing, or <code>git revert</code> after.']] },
       { type: 'recap', title: 'Recap & homework', items: [
         ['🗺️', 'Branch = org', 'feature → develop → release → main'], ['🛡️', 'Protect main', 'PRs, approvals, checks, no bypass'], ['👥', 'CODEOWNERS', 'Automatic reviewers'], ['⚔️', 'Conflicts', 'Read, choose, check, commit, deploy']],
         homework: ['Draw your company’s branches and the org each one deploys to.', 'Why do profiles cause so many conflicts?', 'What does “Require status checks” protect against?', 'Interview: walk me through resolving a merge conflict.'] },
-      { type: 'title', kicker: 'Teamwork unlocked!', title: 'Questions?', sub: 'Conflict = do logon ki raay alag — baat karke sulajhao.', tags: ['Next class → Scratch orgs, Dev Hub & test data'] }
+      { type: 'title', kicker: 'Teamwork unlocked!', title: 'Questions?', sub: 'Conflict = iddari abhiprayalu veru — maatladukoni parishkarinchandi.', tags: ['Next class → Scratch orgs, Dev Hub & test data'] }
     ],
     lab: {
       title: 'Protect main and fix a real conflict', time: 70,
@@ -90,14 +90,14 @@
     mins: 120,
     topics: 'Dev Hub, scratch org definition, create/open/delete, source tracking, export and import test data',
     slides: [
-      { type: 'title', kicker: 'Class 11 · Throw-away orgs', title: 'Scratch Orgs & Test Data', sub: 'Minutes me naya, saaf org — kaam khatam, delete', tags: ['🧪 Scratch orgs', '🏭 Dev Hub', '🔁 Source tracking', '📦 Test data'] },
-      { type: 'cards', title: 'Aaj kya seekhenge? (Today’s agenda)', cols: 3, cards: [
+      { type: 'title', kicker: 'Class 11 · Throw-away orgs', title: 'Scratch Orgs & Test Data', sub: 'Nimushallo kotta, clean org — pani aipoyaka delete', tags: ['🧪 Scratch orgs', '🏭 Dev Hub', '🔁 Source tracking', '📦 Test data'] },
+      { type: 'cards', title: 'Ee roju em nerchukuntam? (Today’s agenda)', cols: 3, cards: [
         ['🏭', 'Dev Hub', 'The org that creates scratch orgs'], ['📝', 'Definition file', 'The recipe for a scratch org'], ['⚡', 'Create, open, delete', 'In minutes, from the CLI'],
         ['🔁', 'Source tracking', 'The CLI knows what changed'], ['📤', 'Export data', 'Records → JSON files'], ['📥', 'Import data', 'JSON files → any org']] },
       { type: 'compare', title: 'Sandbox vs scratch org',
         left: { head: '🧪 Sandbox', items: ['Copy of Production', 'Lives for months or years', 'Created in Setup by an admin', 'Shared by the team'] },
         right: { head: '⚡ Scratch org', kind: 'good', items: ['Empty org built from your files', 'Lives 1–30 days, then gone', 'Created by a CLI command', 'One per developer, or per pipeline run'] },
-        hi: 'Sandbox = permanent kitchen. Scratch org = ek din ka pop-up stall — lagao, pakao, hatao.' },
+        hi: 'Sandbox = permanent kitchen. Scratch org = oka roju pop-up stall — pettandi, vandandi, teeseyandi.' },
       { type: 'image', title: 'Life of a scratch org', src: 'assets/images/scratch-org-life.svg', alt: 'Dev Hub, create, deploy, load data, test, delete — built from project-scratch-def.json' },
       { type: 'cards', title: 'Dev Hub facts', cols: 3, cards: [
         ['🏭', 'What', 'The org that creates and tracks scratch orgs'], ['🔛', 'Turn on', 'Setup → Dev Hub → Enable (cannot be turned off)'], ['🆓', 'Developer org', 'Can be a Dev Hub: about 3 active and 6 new scratch orgs a day'],
@@ -105,25 +105,25 @@
       { type: 'term', title: 'The recipe: config/project-scratch-def.json', lines: '{\n  "orgName": "Acme Scratch",\n  "edition": "Developer",\n  "features": ["EnableSetPasswordInApi"],\n  "settings": {\n    "lightningExperienceSettings": {\n      "enableS1DesktopEnabled": true\n    }\n  }\n}',
         side: [['🏷️', 'edition', 'Developer, Enterprise…'], ['🧩', 'features', 'Extra features to turn on'], ['⚙️', 'settings', 'Org settings, same names as metadata']] },
       { type: 'term', title: 'Create, use, delete', lines: '$ sf org create scratch --definition-file config/project-scratch-def.json --alias scratch1 --duration-days 3 --target-dev-hub acme-dev\nYour scratch org is ready.\n$ sf org open --target-org scratch1\n$ sf project deploy start --target-org scratch1\n$ sf org delete scratch --target-org scratch1 --no-prompt',
-        note: '<code>--duration-days</code> 1 se 30. Kaam khatam? Delete karo — limit free ho jaati hai.' },
+        note: '<code>--duration-days</code> 1 nunchi 30. Pani aipoyinda? Delete cheyyandi — limit free avutundi.' },
       { type: 'cards', title: 'Source tracking: the CLI remembers', cols: 3, cards: [
         ['📤', 'deploy start', 'Sends only what changed on your laptop'], ['📥', 'retrieve start', 'Brings only what changed in the org'], ['👀', 'preview', '<code>sf project deploy preview</code> / <code>retrieve preview</code>'],
         ['🖱️', 'Clicks in Setup', 'Are tracked too: retrieve picks them up'], ['⚔️', 'Conflicts', 'Same file changed in both places? The CLI warns you'], ['🧪', 'Where', 'Scratch orgs and Developer sandboxes with tracking on']] },
-      { type: 'section', kicker: 'Part 2', title: 'Test Data', sub: 'Khaali org me test kaise karoge? Data chahiye' },
+      { type: 'section', kicker: 'Part 2', title: 'Test Data', sub: 'Khaali org lo test ela chestaru? Data kaavali' },
       { type: 'term', title: 'Export records to JSON', lines: '$ sf data export tree --query "SELECT Name, Start_Date__c, Status__c FROM Initiative__c" --output-dir data --target-org scratch1\nWrote 2 records to data/Initiative__c.json\n# parents + children together: add --plan\n$ sf data export tree --query "SELECT Name, (SELECT LastName FROM Contacts) FROM Account" --plan --output-dir data',
-        note: 'JSON file Git me commit karo — poori team ke paas same test data.' },
+        note: 'JSON file ni Git lo commit cheyyandi — team andari daggara ade test data.' },
       { type: 'term', title: 'Import JSON into any org', lines: '$ sf data import tree --files data/Initiative__c.json --target-org acme-prod\nInitiative__c  Website Refresh  a01xx…\n# with a plan file\n$ sf data import tree --plan data/Account-Contact-plan.json --target-org scratch1',
-        note: 'Tree import small test data ke liye hai (hazaron nahi). Bade CSV ke liye <code>sf data import bulk</code> ya Data Loader.' },
+        note: 'Tree import chinna test data kosam (velalo kaadu). Pedda CSV ki <code>sf data import bulk</code> leda Data Loader.' },
       { type: 'flow', title: 'Scratch orgs in a pipeline', cols: 5, steps: [
         ['Create', 'Fresh scratch org'], ['Deploy', 'All source'], ['Load data', 'import tree'], ['Test', 'Apex + UI tests'], ['Delete', 'Always, even on failure']],
-        hi: 'Har PR ke liye naya saaf org — “mere org me to chal raha tha” wali problem khatam. Class 18 me banayenge.' },
+        hi: 'Prati PR ki kotta clean org — “naa org lo pani chesindi” ane samasya undadu. Class 18 lo chestam.' },
       { type: 'cards', title: 'Common errors — and the fix', cols: 2, cards: [
         ['🏭', 'No default dev hub found', '<code>sf config set target-dev-hub=acme-dev</code>, or enable Dev Hub in Setup.'], ['🔢', 'LIMIT_EXCEEDED / too many scratch orgs', 'Delete old ones: <code>sf org list</code>, then <code>sf org delete scratch</code>.'],
         ['🧩', 'Feature … is not valid', 'Remove it from <code>features</code> or check its spelling.'], ['⏰', 'The org has expired', 'Create a new one. That is the point!']] },
       { type: 'recap', title: 'Recap & homework', items: [
         ['🏭', 'Dev Hub', 'Turn on once, then create scratch orgs'], ['📝', 'Definition file', 'Edition, features, settings'], ['🔁', 'Source tracking', 'deploy / retrieve only what changed'], ['📦', 'Test data', 'export tree → Git → import tree']],
         homework: ['Add the feature “Communities” to your definition file and create a new scratch org.', 'When would you use a scratch org instead of a sandbox?', 'Export Accounts with their Contacts using --plan.', 'Interview: what is source tracking?'] },
-      { type: 'title', kicker: 'Fresh org, fresh start!', title: 'Questions?', sub: 'Scratch org = galti karne ki azaadi.', tags: ['Next class → Login for robots: JWT & External Client Apps'] }
+      { type: 'title', kicker: 'Fresh org, fresh start!', title: 'Questions?', sub: 'Scratch org = tappulu cheyadaniki swechha.', tags: ['Next class → Login for robots: JWT & External Client Apps'] }
     ],
     lab: {
       title: 'Your first scratch org with test data', time: 70,
@@ -160,29 +160,29 @@
     mins: 120,
     topics: 'Web login vs JWT, private key and certificate, External Client Apps (and Connected Apps), pre-authorised users, sf org login jwt, integration users',
     slides: [
-      { type: 'title', kicker: 'Class 12 · Login without a browser', title: 'JWT & External Client Apps', sub: 'Pipeline ke paas browser nahi hota — to login kaise karega?', tags: ['🤖 JWT', '🔐 Certificate', '🧩 External Client App'] },
-      { type: 'cards', title: 'Aaj kya seekhenge? (Today’s agenda)', cols: 3, cards: [
+      { type: 'title', kicker: 'Class 12 · Login without a browser', title: 'JWT & External Client Apps', sub: 'Pipeline daggara browser undadu — mari login ela chestundi?', tags: ['🤖 JWT', '🔐 Certificate', '🧩 External Client App'] },
+      { type: 'cards', title: 'Ee roju em nerchukuntam? (Today’s agenda)', cols: 3, cards: [
         ['🤔', 'Why JWT', 'Robots cannot click “Allow”'], ['🔐', 'Key + certificate', 'Make them with OpenSSL'], ['🧩', 'External Client App', 'The app Salesforce trusts'],
         ['✅', 'Pre-authorise', 'Which users the robot may be'], ['⌨️', 'sf org login jwt', 'Login with no browser'], ['🛡️', 'Keep it safe', 'Secrets, rotation, least privilege']] },
       { type: 'compare', title: 'Two ways to log in',
         left: { head: '🧑 sf org login web', items: ['Opens a browser', 'You type a password, maybe MFA', 'Perfect on your laptop', 'Impossible in a pipeline'] },
         right: { head: '🤖 sf org login jwt', kind: 'good', items: ['No browser, no password', 'Proves identity with a private key', 'Made for pipelines', 'Same command in GitHub Actions and Azure DevOps'] } },
       { type: 'image', title: 'How JWT login works', src: 'assets/images/jwt-login.svg', alt: 'The CLI signs a JWT with server.key, Salesforce checks it with the certificate in the External Client App and returns an access token',
-        hi: 'Private key = aapki signature. Certificate = bank ke paas rakha signature sample. Match hua to entry.' },
+        hi: 'Private key = mee signature. Certificate = bank daggara unna signature sample. Match aithe entry.' },
       { type: 'cards', title: 'The four pieces', cols: 4, cards: [
         ['🔑', 'server.key', 'Private key. SECRET. Pipeline secret store only.'], ['📜', 'server.crt', 'Certificate. Public. Uploaded to the app.'], ['🆔', 'Client ID', 'Consumer key of the app'], ['👤', 'Username', 'The user the robot logs in as']] },
       { type: 'cards', title: 'External Client Apps replace new Connected Apps', cols: 3, cards: [
         ['🆕', 'Spring ’26', 'Creating new Connected Apps is off by default'], ['✅', 'Existing apps', 'Keep working — no rush to rebuild'], ['🧩', 'External Client Apps', 'The new way: same OAuth, safer defaults'],
         ['📄', 'CLI help', 'Still says “connected app” — the client ID works the same'], ['🏢', 'At work', 'You may meet both'], ['🧭', 'Setup', 'External Client App Manager']] },
       { type: 'term', title: 'Step 1: make a key and a certificate', lines: '# Git Bash (comes with Git for Windows) or Mac/Linux terminal\n$ mkdir jwt && cd jwt\n$ openssl genrsa -out server.key 2048\n$ openssl req -new -x509 -key server.key -out server.crt -days 365 -subj "/CN=sf-devops-ci"\n$ ls\nserver.crt  server.key',
-        note: 'Pehle <code>jwt/</code> ko <code>.gitignore</code> me daalo. server.key kabhi Git me nahi jaana chahiye!' },
+        note: 'Mundu <code>jwt/</code> ni <code>.gitignore</code> lo veyyandi. server.key eppudu Git loki vellakudadu!' },
       { type: 'flow', title: 'Step 2: create the External Client App', cols: 5, steps: [
         ['New app', 'Setup → External Client App Manager → New'], ['Basics', 'Name, email, Distribution: Local'], ['OAuth', 'Callback <code>http://localhost:1717/OauthRedirect</code>'], ['Scopes', '<code>api</code>, <code>refresh_token, offline_access</code>'], ['JWT', 'Enable JWT Bearer Flow + upload server.crt']] },
       { type: 'cards', title: 'Step 3: pre-authorise the user', cols: 3, cards: [
         ['📋', 'Policies tab → Edit', 'OAuth Policies'], ['✅', 'Permitted Users', '<b>Admin approved users are pre-authorized</b>'], ['👥', 'Choose who', 'A profile or permission set the CI user has'],
         ['🆔', 'Consumer key', 'Settings → OAuth Settings → Consumer Key and Secret'], ['⏳', 'Wait', 'New apps can take a few minutes to work'], ['🧪', 'Sandbox?', 'Do it in each org, or deploy the app']] },
       { type: 'term', title: 'Step 4: log in with no browser', lines: '$ sf org login jwt --username you@example.com --jwt-key-file jwt/server.key --client-id 3MVG9…your-key… --alias acme-dev-ci\nSuccessfully authorized you@example.com\n# a sandbox needs the instance URL\n$ sf org login jwt --username ci@acme.com.qa --jwt-key-file jwt/server.key --client-id 3MVG9… --instance-url https://test.salesforce.com --alias acme-qa-ci',
-        note: 'Ye wahi command hai jo Class 16 me GitHub Actions chalayega — key ek secret se aayegi.' },
+        note: 'Idi Class 16 lo GitHub Actions run chese ade command — key oka secret nunchi vastundi.' },
       { type: 'cards', title: 'Integration user: who is the robot?', cols: 3, cards: [
         ['🤖', 'Its own user', 'Not your personal login — people leave, robots stay'], ['🔒', 'API only', 'Cannot log in to the screens'], ['🎯', 'Least privilege', 'Only the permissions deploys need'],
         ['📜', 'Audit', 'Setup Audit Trail shows the robot did it'], ['🔄', 'Rotate', 'New certificate before the old one expires'], ['🌍', 'One app per org', 'Dev, QA, UAT, Prod keep separate keys']] },
@@ -192,7 +192,7 @@
       { type: 'recap', title: 'Recap & homework', items: [
         ['🤖', 'JWT = robot login', 'No browser, no password'], ['🔐', 'Key secret, cert public', 'Key never in Git'], ['🧩', 'External Client App', 'OAuth + JWT + certificate'], ['✅', 'Pre-authorise', 'Admin approved users']],
         homework: ['Explain JWT login to a friend using the bank signature example.', 'Why should the pipeline use its own integration user?', 'What changes for a sandbox login?', 'Interview: how does your pipeline log in to Salesforce?'] },
-      { type: 'title', kicker: 'Robot is ready!', title: 'Questions?', sub: 'Ab pipeline khud login kar sakti hai.', tags: ['Next class → Quality gates: Code Analyzer, Jest & hooks'] }
+      { type: 'title', kicker: 'Robot is ready!', title: 'Questions?', sub: 'Ippudu pipeline thanantha thaane login avvagaladu.', tags: ['Next class → Quality gates: Code Analyzer, Jest & hooks'] }
     ],
     lab: {
       title: 'Log in to acme-dev like a pipeline', time: 70,
@@ -225,43 +225,43 @@
     mins: 120,
     topics: 'Salesforce Code Analyzer v5, severity thresholds, LWC Jest tests, Prettier and ESLint, Husky pre-commit hooks',
     slides: [
-      { type: 'title', kicker: 'Class 13 · Quality gates', title: 'Code Analyzer, Jest & Hooks', sub: 'Galti commit se pehle pakdo — review aur Production se bahut pehle', tags: ['🔍 Code Analyzer', '🧪 Jest', '✨ Prettier', '🪝 Hooks'] },
-      { type: 'cards', title: 'Aaj kya seekhenge? (Today’s agenda)', cols: 3, cards: [
+      { type: 'title', kicker: 'Class 13 · Quality gates', title: 'Code Analyzer, Jest & Hooks', sub: 'Tappu ni commit ki munde pattukondi — review, Production kante chaala mundu', tags: ['🔍 Code Analyzer', '🧪 Jest', '✨ Prettier', '🪝 Hooks'] },
+      { type: 'cards', title: 'Ee roju em nerchukuntam? (Today’s agenda)', cols: 3, cards: [
         ['🔍', 'Code Analyzer', 'Security and quality scan'], ['🚦', 'Severity threshold', 'Fail on serious problems only'], ['🧪', 'Jest', 'Unit tests for LWC'],
         ['✨', 'Prettier', 'Same formatting for everyone'], ['📏', 'ESLint', 'Mistakes in JavaScript'], ['🪝', 'Pre-commit hook', 'All of it, automatically']] },
       { type: 'image', title: 'Quality gates — each one stops a different problem', src: 'assets/images/quality-gates.svg', alt: 'Prettier, ESLint and Jest on the laptop, then Code Analyzer, Apex tests and review in the pipeline',
-        hi: 'Airport security jaisa: har checkpoint alag cheez dhoondhta hai. Sab pass = flight (deploy).' },
-      { type: 'section', kicker: 'Part 1', title: 'Salesforce Code Analyzer', sub: 'Code ka doctor — security, performance, best practices' },
+        hi: 'Airport security laaga: prati checkpoint veru vishayam vetukutundi. Anni pass = flight (deploy).' },
+      { type: 'section', kicker: 'Part 1', title: 'Salesforce Code Analyzer', sub: 'Code doctor — security, performance, best practices' },
       { type: 'cards', title: 'Code Analyzer v5', cols: 3, cards: [
         ['⌨️', 'Command', '<code>sf code-analyzer run</code> (old <code>sf scanner</code> retired)'], ['⚙️', 'Engines', 'PMD, ESLint, RetireJS, Regex, CPD, Flow and more'], ['📋', 'Default rules', '<b>Recommended</b>'],
         ['☕', 'Needs Java', 'For PMD (Apex rules)'], ['🐍', 'Flow engine', 'Needs Python 3.10+; skipped if missing'], ['📄', 'Reports', 'Table, detail, HTML, SARIF, JSON…']] },
       { type: 'term', title: 'Run it', lines: '# Recommended rules on the whole project\n$ sf code-analyzer run\n# only Apex classes, with full detail\n$ sf code-analyzer run --target force-app/main/default/classes --view detail\n# only security rules\n$ sf code-analyzer run --rule-selector Security\n# an HTML report to share\n$ sf code-analyzer run --output-file code-analyzer-results.html\n# list the rules\n$ sf code-analyzer rules --rule-selector Recommended',
-        note: 'Pehli baar chalane par CLI plugin install karta hai — 1–2 minute lagte hain.' },
+        note: 'Modati saari run chesinappudu CLI plugin install chestundi — 1–2 nimushalu padutundi.' },
       { type: 'table', title: 'Severity levels and the gate', head: ['Level', 'Name', 'Example'], rows: [
         ['1', 'Critical', 'Security hole, e.g. SOQL injection'], ['2', 'High', 'Missing CRUD/FLS checks'], ['3', 'Moderate', 'SOQL or DML inside a loop'], ['4', 'Low', 'Unused variable'], ['5', 'Info', 'Style suggestions']],
         en: '<code>--severity-threshold 2</code> makes the command <b>fail</b> (non-zero exit code) if anything Critical or High is found. Pipelines use this as the gate.',
-        hi: 'Threshold = kitni badi galti par gate band ho. Low/Info par build mat todo, Critical/High par zaroor.' },
-      { type: 'section', kicker: 'Part 2', title: 'Jest, Prettier & ESLint', sub: 'Project ke saath pehle se aate hain — bas npm install' },
+        hi: 'Threshold = entha pedda tappu ki gate moosukovali. Low/Info ki build aapakandi, Critical/High ki tappakunda aapandi.' },
+      { type: 'section', kicker: 'Part 2', title: 'Jest, Prettier & ESLint', sub: 'Project tho paate vastayi — npm install chaalu' },
       { type: 'term', title: 'Your project already has them', lines: '# package.json scripts (from sf project generate)\n"lint":            "eslint **/{aura,lwc}/**/*.js"\n"test:unit":       "sfdx-lwc-jest"\n"prettier":        "prettier --write …"\n"prettier:verify": "prettier --check …"\n"precommit":       "lint-staged"\n$ npm install        # downloads them all',
-        note: 'Node.js chahiye (Class 4 me optional tha — aaj zaroori hai).' },
+        note: 'Node.js kaavali (Class 4 lo optional — ee roju avasaram).' },
       { type: 'term', title: 'A real LWC Jest test', lines: "it('shows a card titled Initiative', () => {\n    const element = createElement('c-initiative-card', { is: InitiativeCard });\n    document.body.appendChild(element);\n    const card = element.shadowRoot.querySelector('lightning-card');\n    expect(card.title).toBe('Initiative');\n});\n$ npm run test:unit\nTests: 2 passed, 2 total",
         side: [['💻', 'Runs on your laptop', 'No org needed, seconds'], ['📁', '__tests__/', 'Never deployed (.forceignore)'], ['🧪', 'Apex tests?', 'Run in the org — different tool']] },
       { type: 'compare', title: 'Prettier vs ESLint',
         left: { head: '✨ Prettier', items: ['How code <b>looks</b>', 'Spaces, quotes, line breaks', 'Fixes it for you: <code>npm run prettier</code>', 'Apex, XML, JS, HTML'] },
         right: { head: '📏 ESLint', kind: 'good', items: ['Whether code is <b>wrong</b>', 'e.g. changing an <code>@api</code> property', 'You fix it: <code>npm run lint</code>', 'LWC and Aura JavaScript'] } },
-      { type: 'section', kicker: 'Part 3', title: 'Pre-commit Hooks', sub: 'Commit karte hi automatic check' },
+      { type: 'section', kicker: 'Part 3', title: 'Pre-commit Hooks', sub: 'Commit cheyagane automatic check' },
       { type: 'flow', title: 'What happens on git commit', cols: 5, steps: [
         ['git commit', 'You'], ['Husky', 'Runs .husky/pre-commit'], ['lint-staged', 'Only the files you staged'], ['Prettier · ESLint · Jest', 'Format, lint, related tests'], ['✅ or ❌', 'Commit saved, or blocked']],
-        hi: 'Galat test ke saath commit hi nahi hoga. Problem laptop par hi pakdi gayi.' },
+        hi: 'Tappu test tho commit ye avvadu. Samasya laptop lone dorikindi.' },
       { type: 'term', title: 'A blocked commit', lines: "$ git commit -m \"Update card\"\n✔ prettier --write\n✔ eslint\n✖ sfdx-lwc-jest -- --bail --findRelatedTests\n  Expected: \"Wrong\"  Received: \"Initiative\"\nhusky - pre-commit script failed (code 1)",
-        note: '<code>git commit --no-verify</code> hook skip karta hai — mat karo. Pipeline wahi checks phir se chalayegi aur PR fail hoga.' },
+        note: '<code>git commit --no-verify</code> hook ni skip chestundi — cheyakandi. Pipeline ade checks malli run chestundi, PR fail avutundi.' },
       { type: 'cards', title: 'Common errors — and the fix', cols: 2, cards: [
         ['📦', 'npm is not recognized', 'Install Node.js LTS from nodejs.org, reopen VS Code.'], ['🪝', 'The hook does not run', 'Run <code>npm install</code> inside the Git repository; it sets up Husky.'],
         ['☕', 'PMD engine: Java not found', 'Install JDK 17/21 (Class 4).'], ['🐍', 'Flow engine skipped: Python', 'Install Python 3.10+ or ignore if you have no flows.']] },
       { type: 'recap', title: 'Recap & homework', items: [
         ['🔍', 'sf code-analyzer run', 'Recommended rules, HTML report'], ['🚦', '--severity-threshold', 'The pipeline gate'], ['🧪', 'npm run test:unit', 'LWC Jest, no org'], ['🪝', 'Husky + lint-staged', 'Checks on every commit']],
         homework: ['Find one Moderate or higher issue in your project and fix it.', 'Write a third Jest test for initiativeCard.', 'Why should a pipeline not fail on Info issues?', 'Interview: what quality gates does your pipeline have?'] },
-      { type: 'title', kicker: 'Quality first!', title: 'Questions?', sub: 'Jo bug laptop par pakda, wo Production me nahi aayega.', tags: ['Next class → Delta deploys & unlocked packages'] }
+      { type: 'title', kicker: 'Quality first!', title: 'Questions?', sub: 'Laptop lo pattukunna bug Production ki raadu.', tags: ['Next class → Delta deploys & unlocked packages'] }
     ],
     lab: {
       title: 'Turn on quality gates in your project', time: 75,
@@ -339,24 +339,24 @@ private class HelloPackageTest {
     mins: 120,
     topics: 'Full vs delta deploys, sfdx-git-delta, generated package.xml and destructiveChanges, unlocked packages: create, version, promote, install',
     slides: [
-      { type: 'title', kicker: 'Class 14 · Deploy smarter', title: 'Delta Deploys & Unlocked Packages', sub: 'Sirf jo badla wahi bhejo — ya app ko ek package bana do', tags: ['🔺 Delta', '🧮 sfdx-git-delta', '📦 Unlocked packages'] },
-      { type: 'cards', title: 'Aaj kya seekhenge? (Today’s agenda)', cols: 3, cards: [
+      { type: 'title', kicker: 'Class 14 · Deploy smarter', title: 'Delta Deploys & Unlocked Packages', sub: 'Maarinade pampandi — leda app ni oka package ga cheyyandi', tags: ['🔺 Delta', '🧮 sfdx-git-delta', '📦 Unlocked packages'] },
+      { type: 'cards', title: 'Ee roju em nerchukuntam? (Today’s agenda)', cols: 3, cards: [
         ['🐘', 'Full deploys', 'Why they get slow'], ['🔺', 'Delta deploys', 'Only what changed between commits'], ['🧮', 'sfdx-git-delta', 'Builds package.xml + destructiveChanges'],
         ['📦', 'Unlocked packages', 'Your app as a versioned box'], ['🔢', 'Versions', 'Create, promote, install'], ['⚖️', 'Choose', 'Org-based or package-based']] },
       { type: 'compare', title: 'Full deploy vs delta deploy',
         left: { head: '🐘 Full deploy', items: ['Sends all of force-app every time', '5,000 files → 40 minutes', 'Deletes are forgotten', 'Simple, safe for the first deploy'] },
         right: { head: '🔺 Delta deploy', kind: 'good', items: ['Sends only files changed since the last release', '12 files → 2 minutes', 'Deleted files become destructiveChanges', 'Needs a “from” commit you trust'] },
-        hi: 'Poora restaurant dobara deliver mat karo — sirf naya dish bhejo.' },
+        hi: 'Restaurant antha malli deliver cheyakandi — kotta dish matrame pampandi.' },
       { type: 'image', title: 'How sfdx-git-delta works', src: 'assets/images/delta-deploy.svg', alt: 'Changes between two commits become package.xml and destructiveChanges.xml, then deploy to the org',
-        note: '<code>--generate-delta</code> bhi lagao to sirf badli hui source files bhi copy ho jaati hain.' },
+        note: '<code>--generate-delta</code> kuda vaadithe maarina source files matrame copy avutayi.' },
       { type: 'term', title: 'Install and run', lines: '$ sf plugins install sfdx-git-delta\n# community plugin: answer y to the signature prompt\n$ mkdir delta\n$ sf sgd source delta --from "HEAD~1" --to "HEAD" --output-dir delta --generate-delta\n{ "success": true }\n$ sf project deploy start --manifest delta/package/package.xml --post-destructive-changes delta/destructiveChanges/destructiveChanges.xml --dry-run',
-        note: '<code>--from</code> = pichhli successful release ka commit (ya tag). <code>--to</code> = abhi (HEAD).' },
+        note: '<code>--from</code> = chivari successful release commit (leda tag). <code>--to</code> = ippudu (HEAD).' },
       { type: 'term', title: 'What it builds', lines: 'delta/\n  package/package.xml                     ← added + changed\n  destructiveChanges/destructiveChanges.xml ← deleted\n  destructiveChanges/package.xml          ← empty, required\n  force-app/…                             ← only changed files',
         side: [['🏷️', 'Tag releases', '<code>git tag rel-3</code> → next time <code>--from rel-3</code>'], ['🧪', 'Always validate', 'Delta can miss a dependency'], ['🧱', 'First deploy', 'Full, then delta afterwards']] },
       { type: 'cards', title: 'Delta deploys: watch out for', cols: 3, cards: [
         ['🔗', 'Dependencies', 'Changed layout needs an unchanged field that is missing in the target'], ['👤', 'Profiles & translations', 'Partial files can overwrite more than you expect'], ['🎯', 'Wrong “from”', 'Too old: deploys too much. Too new: misses changes'],
         ['🙈', '.forceignore', 'Still respected'], ['🧪', 'Tests', 'Use RunLocalTests or specified tests in Production'], ['📝', 'Record the commit', 'Save the deployed commit for next time']] },
-      { type: 'section', kicker: 'Part 2', title: 'Unlocked Packages', sub: 'App ko ek sealed, versioned dabba banao' },
+      { type: 'section', kicker: 'Part 2', title: 'Unlocked Packages', sub: 'App ni oka sealed, versioned dabba ga cheyyandi' },
       { type: 'compare', title: 'Happy soup vs packages',
         left: { head: '🍲 Org-based (“happy soup”)', items: ['All metadata mixed in one org', 'Hard to know what belongs to which app', 'Deploy by files or delta', 'What most teams start with'] },
         right: { head: '📦 Unlocked packages', kind: 'good', items: ['Each app in its own folder and package', 'Versions: 1.0, 1.1, 2.0', 'Install and upgrade like an app', 'Needs a Dev Hub and good boundaries'] } },
@@ -366,7 +366,7 @@ private class HelloPackageTest {
       { type: 'flow', title: 'Package life cycle', cols: 5, steps: [
         ['Create', '<code>sf package create</code> — once'], ['Version', '<code>sf package version create</code>'], ['Test', 'Install the beta in a scratch org'], ['Promote', '<code>sf package version promote</code>'], ['Install', '<code>sf package install</code> in each org']] },
       { type: 'term', title: 'The commands', lines: '$ sf package create --name hello-pkg --package-type Unlocked --path hello-pkg --no-namespace --target-dev-hub acme-dev\n$ sf package version create --package hello-pkg --installation-key-bypass --code-coverage --wait 20 --target-dev-hub acme-dev\nSubscriber Package Version Id: 04txx…\n$ sf package version promote --package "hello-pkg@0.1.0-1" --target-dev-hub acme-dev\n$ sf package install --package "hello-pkg@0.1.0-1" --target-org acme-prod --wait 10',
-        note: '<code>sfdx-project.json</code> me package ka naam, version aur alias apne aap jud jaata hai — commit karna mat bhoolo.' },
+        note: '<code>sfdx-project.json</code> lo package peru, version, alias automatic ga add avutayi — commit cheyadam marchipokandi.' },
       { type: 'table', title: 'Which approach?', head: ['', 'Org-based + delta', 'Unlocked packages'], rows: [
         ['Start', 'Today, any project', 'Needs clean app boundaries'], ['Speed', 'Fast with delta', 'Version build takes minutes'], ['Rollback', 'Redeploy old commit', 'Install the older version'],
         ['Best for', 'Most teams, admins + devs', 'Many apps, many orgs, mature teams']] },
@@ -376,7 +376,7 @@ private class HelloPackageTest {
       { type: 'recap', title: 'Recap & homework', items: [
         ['🔺', 'Delta', 'Only the changes since a trusted commit'], ['🧮', 'sfdx-git-delta', 'package.xml + destructiveChanges'], ['📦', 'Unlocked packages', 'Create → version → promote → install'], ['⚖️', 'Choose', 'Most teams: delta first']],
         homework: ['Tag your last release and build a delta from the tag.', 'What can go wrong if --from is too new?', 'Why can a beta package version not go to Production?', 'Interview: delta deploys or packages — what would you choose for a 5-person team?'] },
-      { type: 'title', kicker: 'Part B complete!', title: 'Questions?', sub: 'CLI ke sab tools aa gaye — ab pipelines banayenge.', tags: ['Next class → GitHub Actions basics'] }
+      { type: 'title', kicker: 'Part B complete!', title: 'Questions?', sub: 'CLI tools anni vacchesayi — ippudu pipelines chestam.', tags: ['Next class → GitHub Actions basics'] }
     ],
     lab: {
       title: 'Deploy only the changes, then ship a package', time: 90,

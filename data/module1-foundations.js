@@ -2,7 +2,7 @@ COURSE.modules.push({
   title: 'Foundations of Salesforce DevOps',
   icon: '🏗️',
   color: '#0b5cab',
-  summary: 'Salesforce basics for everyone, Swiggy-style delivery metaphors, DevOps roles, org vs source vs packages, shift-left quality gates, environments, metadata, change sets and DORA metrics — plain English + Roman Hindi where it helps.',
+  summary: 'Salesforce basics for everyone, Swiggy-style delivery metaphors, DevOps roles, org vs source vs packages, shift-left quality gates, environments, metadata, change sets and DORA metrics — plain English + Roman Telugu where it helps.',
   days: [
     {
       id: 'what-is-salesforce-for-everyone',
@@ -16,7 +16,7 @@ COURSE.modules.push({
       analogy: {
         icon: '📒',
         text: 'Imagine every salesperson keeps customer notes in a different notebook, every support agent uses a different spreadsheet, and marketing has its own email list. Nobody sees the full story of a customer. Salesforce is the shared digital notebook in the cloud: one place where the company remembers who the customer is, what they bought, what they asked for help with, and what happens next.',
-        hinglish: 'Salesforce ek cloud CRM hai. Companies apne customers, sales, service aur business process ek hi jagah manage karti hain. Kuch install nahi karna — browser se kahin se bhi login.'
+        hinglish: 'Salesforce oka cloud CRM. Companies tama customers, sales, service, business process anni oke chota manage chestayi. Emi install cheyakkarledu — browser nunchi ekkadinunchaina login.'
       },
       diagramTitle: 'Picture — Salesforce as the company customer hub',
       diagram: `
@@ -132,7 +132,7 @@ flowchart LR
         'Show the hub poster full-screen; ask learners which spoke matches their job.',
         'Optional live demo: open a Trailhead Playground and click around Accounts/Contacts only — no Setup yet.',
         'Discussion: "Where does customer truth live in YOUR company today — Salesforce, Excel, email, or someone\'s head?"',
-        'Class 1 tip: say the English line, then the Roman Hindi line — bilingual learners lock concepts faster.'
+        'Class 1 tip: say the English line, then the Roman Telugu line — bilingual learners lock concepts faster.'
       ]
     },
     {
@@ -147,7 +147,7 @@ flowchart LR
       analogy: {
         icon: '🏪',
         text: 'Think of a busy shopping mall. One building, many shops: a clothing store, a help desk, a café, a cinema. Salesforce is the mall. Sales Cloud is one shop, Service Cloud another, Marketing another. Customers (your company\'s users) walk between shops — but they are still in the same mall, with the same customer ID on their loyalty card.',
-        hinglish: 'Salesforce ek mall hai. Sales, Service, Marketing alag shops hain — lekin customer ka same ID har shop me kaam karta hai. Isliye ek galat change kai shops tod sakta hai.'
+        hinglish: 'Salesforce oka mall. Sales, Service, Marketing veru veru shops — kaani customer ki oke ID prati shop lo pani chestundi. Anduke oka tappu change chaala shops ni paadu cheyagaladu.'
       },
       diagramTitle: 'Picture — One platform, many jobs',
       diagram: `
@@ -265,7 +265,7 @@ flowchart LR
       analogy: {
         icon: '🗄️',
         text: 'Picture an office building (the Org). Inside are filing cabinets (Objects like Account or Case). Each cabinet has blank forms with labeled blanks (Fields like Name, Amount, Status). Filled-in forms are Records (Acme Corp, Case #1024). The blank form design is the blueprint (metadata). The filled-in answers are the content (data). DevOps mostly moves blueprints between buildings — carefully — so live paperwork keeps working.',
-        hinglish: 'Org = building. Object = cabinet. Field = form pe blank. Record = bhara hua form. Metadata = blueprint; Data = asli customer rows. DevOps mostly blueprint move karta hai.'
+        hinglish: 'Org = building. Object = cabinet. Field = form lo blank. Record = nimpina form. Metadata = blueprint; Data = asalu customer rows. DevOps ekkuvaga blueprint ni move chestundi.'
       },
       diagramTitle: 'Picture — Nested building blocks',
       diagram: `
@@ -400,7 +400,7 @@ flowchart LR
       analogy: {
         icon: '🛵',
         text: 'Think of food delivery (Swiggy / Zomato). Without DevOps, every change is a hand-delivered parcel: slow Change Sets, people overwrite each other, no history of who changed what, and rollback is painful. With DevOps, the kitchen (sandbox) cooks, the bill (package.xml) lists items, Git keeps the order history, and a delivery fleet (CLI / pipeline / Copado) drops the packet at QA, UAT, then Production — with checkpoints on the route.',
-        hinglish: 'DevOps = Development + Operations ek saath. Deployment fast, errors kam, automation zyada. Jab multiple people ek project pe kaam karte hain, DevOps unka code safely manage karta hai.'
+        hinglish: 'DevOps = Development + Operations kalisi. Deployment fast, errors takkuva, automation ekkuva. Chaala mandi oke project lo pani chesinappudu, DevOps vaalla code ni safe ga manage chestundi.'
       },
       diagramTitle: 'The DevOps infinity loop',
       diagram: `
@@ -433,7 +433,7 @@ flowchart LR
       walkthrough: [
         {
           title: 'WITHOUT DevOps',
-          text: 'Manual Change Sets, slow releases. Developers overwrite each other. No history — kisne kya badla, pata nahi. Rollback mushkil; Production errors hurt users.',
+          text: 'Manual Change Sets, slow releases. Developers overwrite each other. No history — evaru em maarcharo teliyadu. Rollback kashtam; Production errors hurt users.',
           tip: 'Write these four pain points on a sticky note. You will map your real ones in the lab.'
         },
         {
@@ -498,8 +498,8 @@ flowchart LR
       ],
       analogy: {
         icon: '🛵',
-        text: 'Food packet deliver karna = code package deliver karna. The restaurant is your Dev sandbox. The bill is package.xml. The delivery partner is CLI / Git / Copado. Checkpoints are QA and UAT. The customer home is Production. If you skip a checkpoint, customers get a wrong meal.',
-        hinglish: 'Jaise delivery boy packet uthata hai, waise DevOps package.xml uthata hai aur sequence me har environment me deploy karta hai. Koi stop skip nahi.'
+        text: 'Food packet deliver cheyadam = code package deliver cheyadam. The restaurant is your Dev sandbox. The bill is package.xml. The delivery partner is CLI / Git / Copado. Checkpoints are QA and UAT. The customer home is Production. If you skip a checkpoint, customers get a wrong meal.',
+        hinglish: 'Delivery boy packet teesukunnattu, DevOps package.xml teesukoni varusaga prati environment lo deploy chestundi. Ye stop skip cheyadu.'
       },
       diagramTitle: 'End-to-end deployment flow (Class 1)',
       diagram: `
@@ -511,7 +511,7 @@ flowchart LR
   QA --> UAT["6 UAT<br/>Checkpoint 2"]
   UAT --> P["7 Production<br/>Delivered"]
   P --> S["8 Support<br/>Rating & help"]`,
-      diagramCaption: 'Row complete → next row. Har step ek checkpoint hai — koi step skip nahi.',
+      diagramCaption: 'Row complete → next row. Prati step oka checkpoint — ye step skip cheyakandi.',
       images: [
         {
           title: 'Swiggy order vs Salesforce deployment',
@@ -525,7 +525,7 @@ flowchart LR
           text: 'Only listed items go in the packet. Extra dishes are not delivered by accident — and missing dishes fail the order.',
           src: 'assets/images/package-xml-bill.svg',
           alt: 'Food order bill compared to Salesforce package.xml',
-          caption: 'Ye list batati hai kaunse components deploy honge.'
+          caption: 'Ye components deploy avutayo ee list cheptundi.'
         },
         {
           title: 'The delivery journey',
@@ -539,7 +539,7 @@ flowchart LR
         {
           title: 'Real-time example: new Invoice__c object',
           text: '<b>Create</b> in Dev Sandbox → <b>Commit</b> (retrieve via CLI, Git, Pull Request) → <b>QA</b> testers verify → <b>UAT</b> business validates → <b>Prod</b> pipeline deploys safely.',
-          tip: 'Swiggy view: naya dish → pack (Git) → 2 checkpoints → customer ke ghar. Result: Quality, Traceability, Safe release.'
+          tip: 'Swiggy view: kotta dish → pack (Git) → 2 checkpoints → customer illu. Result: Quality, Traceability, Safe release.'
         },
         {
           title: 'What is on the bill?',
@@ -583,7 +583,7 @@ flowchart LR
           'Relabel each stage with Class 1 words: Kitchen, Pack, Pickup, Check 1, Check 2, Customer home.',
           'Write one sentence for package.xml as an order bill using a real change (e.g., Project__c + Project_User permission set).',
           'Circle any stop your company currently skips — that is your first improvement idea.',
-          'Explain the map to a non-IT friend in under 2 minutes (English or Roman Hindi).'
+          'Explain the map to a non-IT friend in under 2 minutes (English or Roman Telugu).'
         ],
         verify: 'A one-page delivery map with Swiggy labels + one package.xml sentence + one "skipped stop" note.',
         challenge: 'Add a "support / rating" box: how do users report a bad release today?'
@@ -592,7 +592,7 @@ flowchart LR
         remember: [
           ['Salesforce = cloud CRM', 'Shared customer hub.'],
           ['DevOps = Dev + Ops', 'Fast + safe + automatic.'],
-          ['package.xml = order bill', 'Sirf listed components deploy hote hain.'],
+          ['package.xml = order bill', 'List lo unna components matrame deploy avutayi.'],
           ['DevOps engineer = delivery partner', 'Sequence: Dev → QA → UAT → Prod.']
         ],
         interview: [
@@ -622,7 +622,7 @@ flowchart LR
       analogy: {
         icon: '🎬',
         text: 'A movie set needs a director, camera crew, editor and producer. If everyone tries to edit the final cut alone at midnight, the film breaks. Salesforce DevOps is the same: admins build with clicks, developers write code, release managers run the pipeline, and business owners accept the result — but they all use one shared script (Git).',
-        hinglish: 'Delivery team me alag roles hote hain — kitchen (admin/dev), rider (release manager), customer sign-off (business). Sab ek hi bill (Git) follow karte hain.'
+        hinglish: 'Delivery team lo veru veru roles untayi — kitchen (admin/dev), rider (release manager), customer sign-off (business). Andaru oke bill (Git) follow avutaru.'
       },
       diagramTitle: 'Picture — One change, four kinds of work',
       diagram: `
@@ -687,7 +687,7 @@ flowchart LR
       analogy: {
         icon: '🗺️',
         text: 'Think of three ways to run a kitchen. Org-based: each chef keeps recipes only in their head (the live restaurant). Source-driven: recipes live in a shared cookbook (Git) and every kitchen cooks from that book. Package-based: recipes are printed as versioned cookbooks you can install aisle by aisle (unlocked packages). Most teams should move from "in their head" to "shared cookbook" first.',
-        hinglish: 'Org-based = recipe dimaag me. Source-driven = shared cookbook (Git). Package-based = versioned cookbook aisle-by-aisle. Pehle shared cookbook seekho.'
+        hinglish: 'Org-based = recipe burra lo. Source-driven = shared cookbook (Git). Package-based = versioned cookbook aisle-by-aisle. Mundu shared cookbook nerchukondi.'
       },
       diagramTitle: 'Picture — Pick a working model',
       diagram: `
@@ -784,7 +784,7 @@ flowchart TB
       analogy: {
         icon: '🧯',
         text: 'It is cheaper to notice a gas leak during a kitchen inspection than during dinner service with 200 guests. Shift-left means finding Salesforce mistakes on your laptop or in a Pull Request — not when customers are already using production.',
-        hinglish: 'Shift-left = problem jaldi pakdo — laptop/PR pe, Production me customers ke saamne nahi.'
+        hinglish: 'Shift-left = samasya ni twaraga pattukondi — laptop/PR lo, Production lo customers mundu kaadu.'
       },
       diagramTitle: 'Picture — Cheaper on the left',
       diagram: `
@@ -867,7 +867,7 @@ flowchart TB
       analogy: {
         icon: '👨‍🍳',
         text: 'A theatre company does not rehearse on opening night — and a restaurant does not cook the customer\'s meal inside their living room. Developer sandboxes are practice / main kitchens. Partial Copy is a taste test with sample ingredients. Full sandbox is the final quality check with a full pantry. Production is the customer\'s home. Never cook there first.',
-        hinglish: 'Sandbox = Production ki copy jahan safely kaam karte hain. Production me kabhi direct change nahi!'
+        hinglish: 'Sandbox = Production copy, ikkada safe ga pani chestam. Production lo eppudu direct change vaddu!'
       },
       diagramTitle: 'Kitchen route to the customer home',
       diagram: `
@@ -960,7 +960,7 @@ global class PrepareSandbox implements SandboxPostCopy {
       analogy: {
         icon: '🏠',
         text: 'Metadata is the blueprint of a house: rooms, doors and wiring. Data is the furniture and the people living there. When you deploy, you send the blueprint changes (add a room), not the furniture. Some things, like the exact paint colour a tenant chose, are not on the blueprint at all. In Salesforce, those are the "unsupported" metadata items that you change by hand.',
-        hinglish: 'Metadata = ghar ka blueprint (objects, fields, flows). Data = furniture aur log. Deploy mostly blueprint bhejta hai — customers ki rows nahi.'
+        hinglish: 'Metadata = inti blueprint (objects, fields, flows). Data = furniture, manushulu. Deploy ekkuvaga blueprint ne pamputundi — customers rows ni kaadu.'
       },
       diagram: `
 flowchart TB
@@ -1042,7 +1042,7 @@ force-app/main/default/
       analogy: {
         icon: '📮',
         text: 'A change set is like posting a parcel by hand — or cycling a Swiggy order yourself. You pack each item, write the address, and hope nothing is missing. No reliable tracking, hard deletions, hard to automate. Source-driven development is the warehouse + delivery fleet: every item is scanned (Git), reviewed, and the same sealed packet can be resent to every kitchen on the route.',
-        hinglish: 'Change Sets = khud cycle chala ke delivery. DevOps tools = automatic delivery fleet (Git + CLI + pipeline).'
+        hinglish: 'Change Sets = meere cycle tokkutu delivery cheyadam. DevOps tools = automatic delivery fleet (Git + CLI + pipeline).'
       },
       diagram: `
 flowchart LR
@@ -1209,7 +1209,7 @@ flowchart LR
       analogy: {
         icon: '⚙️',
         text: 'Flow is like setting rules on a smart thermostat with clicks: "When temperature hits X, turn on heat." Apex is like writing a tiny program when the thermostat rules are not enough. DevOps does not require you to be a coder — but you must know both rules and programs travel as metadata through Git and pipelines.',
-        hinglish: 'Flow = clicks se automation. Apex = code jab rules kaafi nahi. Dono metadata hain — dono bill (package.xml) pe aa sakte hain aur Git se travel karte hain.'
+        hinglish: 'Flow = clicks tho automation. Apex = rules saripokapothe code. Rendu metadata ne — rendu bill (package.xml) loki vastayi, Git tho travel chestayi.'
       },
       diagramTitle: 'Picture — Two ways to automate (both are deployable)',
       diagram: `

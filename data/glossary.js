@@ -195,6 +195,21 @@ COURSE.cheatsheet = {
         ['5. Quality gates', 'Tests, Code Analyzer, shift-left.'],
         ['6. Automate & promote', 'GitHub Actions / Azure DevOps, then Copado or Lifecycle Center.']
       ]
+    },
+    {
+      title: 'Salesforce CLI: I want to…',
+      items: [
+        ['Which orgs do I have? What are the limits?', '<code>sf org list --all</code> · <code>sf org list limits</code> — Day 22'],
+        ['What will a retrieve bring down?', '<code>sf project retrieve preview</code> (source-tracked orgs) — Day 23'],
+        ['Get everything from an org', '<code>sf project generate manifest --from-org</code>, then retrieve with that manifest — Day 23'],
+        ['Give someone access after a deploy', '<code>sf org assign permset --name Project_User --on-behalf-of &lt;username&gt;</code> — Day 24'],
+        ['Different values per org, same files', '<code>replacements</code> in <code>sfdx-project.json</code> — Day 25'],
+        ['Create a scratch org without waiting', '<code>sf org create scratch … --async</code>, then <code>sf org resume scratch --use-most-recent</code> — Day 26'],
+        ['Log in without a browser', '<code>sf org login jwt</code> (company pipelines) or <code>sf org login sfdx-url</code> (practice) — Day 27'],
+        ['Read one object, or search for a word', '<code>sf data query</code> (SOQL) or <code>sf data search</code> (SOSL) — Day 28'],
+        ['Thousands of records', '<code>sf data import bulk</code> · <code>export bulk</code> · <code>update bulk</code> · <code>upsert bulk</code> · <code>delete bulk</code> — Day 28'],
+        ['Run Apex once, or run the tests', '<code>sf apex run --file …</code> or <code>sf apex run test</code> — Day 29']
+      ]
     }
   ]
 };

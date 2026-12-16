@@ -22,7 +22,7 @@
       d.module = m;
       d.n = days.length + 1;
       d.key = d.id; // permanent: never change a lesson's id
-      // Class 1 overlays: Roman Hindi + recap on every day (day-local values win)
+      // Class 1 overlays: Roman Telugu + recap on every day (day-local values win)
       const overlay = class1[d.t];
       if (overlay) {
         if (d.analogy && overlay.hinglish && !d.analogy.hinglish) d.analogy.hinglish = overlay.hinglish;
@@ -112,7 +112,7 @@
         <div class="eyebrow" style="color:#cfe6ff">For professionals with ~5 years of Salesforce experience</div>
         <h1>Salesforce DevOps Mastery in ${days.length} Days</h1>
         <p>Start with what Salesforce is (even if you are non-IT), then go from change sets to fully automated, governed release pipelines.
-        Every day across <b>all 8 modules</b> has a plain-English analogy, Roman Hindi helper, Class-1-style recap/interview Qs, visuals, a quiz and a lab. You will build real pipelines with <b>Salesforce CLI</b>, <b>GitHub Actions</b>,
+        Every day across <b>all 8 modules</b> has a plain-English analogy, Roman Telugu helper, Class-1-style recap/interview Qs, visuals, a quiz and a lab. You will build real pipelines with <b>Salesforce CLI</b>, <b>GitHub Actions</b>,
         <b>Azure DevOps</b>, <b>Copado</b> and <b>DevOps Center</b>.</p>
         <a class="btn" href="#day-${next.n}">${state.done[days[0].key] ? '▶ Continue: Day ' + next.n : '▶ Start Day 1'}</a>
         <a class="btn" style="margin-left:8px" href="#setup">🧰 Setup checklist</a>
@@ -132,7 +132,7 @@
         <h2>🧭 How each day works</h2>
         <div class="grid">
           <div class="concept"><h4>🎯 Objectives</h4><p>What you will be able to do by the end of the session.</p></div>
-          <div class="concept"><h4>💡 Explain it simply</h4><p>Everyday analogies (Swiggy delivery, kitchens, order bills) + optional Roman Hindi — Class 1 style.</p></div>
+          <div class="concept"><h4>💡 Explain it simply</h4><p>Everyday analogies (Swiggy delivery, kitchens, order bills) + optional Roman Telugu — Class 1 style.</p></div>
           <div class="concept"><h4>🖼️ Visual diagram</h4><p>A picture of the flow, so students can see it before they type it.</p></div>
           <div class="concept"><h4>🧠 Key concepts + code</h4><p>The real detail for experienced professionals, with copy-paste snippets.</p></div>
           <div class="concept"><h4>❓ Quick quiz</h4><p>Instant feedback with explanations.</p></div>
@@ -354,7 +354,7 @@
   const classes = COURSE.classes || [];
   let deckState = null; // { cls, i } while a slide deck is on screen
 
-  const lang = s => (s.en || s.hi) ? `<div class="s-lang">${s.en ? `<div class="en"><small>ENGLISH</small>${s.en}</div>` : ''}${s.hi ? `<div class="hi"><small>ROMAN HINDI</small>${s.hi}</div>` : ''}</div>` : '';
+  const lang = s => (s.en || s.hi) ? `<div class="s-lang">${s.en ? `<div class="en"><small>ENGLISH</small>${s.en}</div>` : ''}${s.hi ? `<div class="hi"><small>ROMAN TELUGU</small>${s.hi}</div>` : ''}</div>` : '';
   const note = s => s.note ? `<div class="s-note">💡 ${s.note}</div>` : '';
   const head = s => `<h2>${s.title}</h2>${s.sub ? `<p class="s-sub">${s.sub}</p>` : ''}`;
   const term = lines => `<div class="s-term">${lines.split('\n').map(l =>
@@ -566,7 +566,7 @@
       <div class="card analogy"><div class="big">${d.analogy.icon}</div>
         <div><div class="eyebrow">💡 Explain it simply (for non-technical learners)</div>
           <p>${d.analogy.text}</p>
-          ${d.analogy.hinglish ? `<p class="hinglish"><span class="hinglish-label">Roman Hindi</span> ${d.analogy.hinglish}</p>` : ''}
+          ${d.analogy.hinglish ? `<p class="hinglish"><span class="hinglish-label">Roman Telugu</span> ${d.analogy.hinglish}</p>` : ''}
         </div></div>
 
       ${d.diagram ? `<div class="card"><h2>🖼️ Visual: ${esc(d.diagramTitle || 'How it fits together')}</h2>
@@ -624,7 +624,7 @@
         ${d.lab.challenge ? `<div class="callout info">🏆 <b>Stretch challenge:</b> ${d.lab.challenge}</div>` : ''}
       </div>` : ''}
 
-      ${d.recap ? `<div class="card recap"><h2>📌 Quick recap — Yaad rakho</h2>
+      ${d.recap ? `<div class="card recap"><h2>📌 Quick recap — Gurtu pettukondi</h2>
         <div class="concepts">${(d.recap.remember || []).map(([h, p]) =>
           `<div class="concept"><h4>${h}</h4><p>${p}</p></div>`).join('')}</div>
         ${(d.recap.interview || []).length ? `<div class="callout info" style="margin-top:14px"><b>Homework / Interview Qs</b><ol style="margin:8px 0 0;padding-left:20px">${

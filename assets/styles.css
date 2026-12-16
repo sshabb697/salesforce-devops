@@ -215,6 +215,7 @@ pre.code {
 .lab { border: 2px dashed var(--brand-2); }
 .lab-step { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--border); }
 .lab-step:last-child { border-bottom: none; }
+.lab-step > div { flex: 1; min-width: 0; }
 .lab-step input { margin-top: 5px; transform: scale(1.2); }
 .lab-step.checked > div { opacity: .6; text-decoration: line-through; }
 .lab-step pre.code { margin-top: 6px; text-decoration: none; }

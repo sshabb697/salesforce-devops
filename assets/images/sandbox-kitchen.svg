@@ -13,7 +13,7 @@
   </defs>
   <rect width="1100" height="640" fill="#f5f7fb"/>
   <text x="40" y="40" class="title">Environments = kitchens on the delivery route</text>
-  <text x="40" y="66" class="sub">Sandbox = Production ki copy jahan safely kaam karte hain. Production me kabhi direct change nahi!</text>
+  <text x="40" y="66" class="sub">Sandbox = Production copy, ikkada safe ga pani chestam. Production lo eppudu direct change vaddu!</text>
 
   <g>
     <rect x="40" y="100" width="320" height="150" rx="14" fill="#fff" stroke="#0b5cab" stroke-width="2"/>
@@ -67,5 +67,5 @@
   <rect x="40" y="460" width="1020" height="140" rx="14" fill="#fff7ed" stroke="#e4572e" stroke-width="2"/>
   <text x="70" y="505" class="h">Golden rule (Class 1 style)</text>
   <text x="70" y="535" class="p">English: Never change Production directly. Build in a kitchen, pack the bill, check twice, then deliver.</text>
-  <text x="70" y="565" class="p">Roman Hindi: Production me seedha change mat karo. Pehle kitchen me banao, bill pack karo, 2 checks, phir deliver.</text>
+  <text x="70" y="565" class="p">Roman Telugu: Production lo direct ga change cheyakandi. Mundu kitchen lo cheyyandi, bill pack cheyyandi, 2 checks, tarvata deliver.</text>
 </svg>

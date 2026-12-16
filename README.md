@@ -1,6 +1,6 @@
 # Salesforce DevOps Mastery — Interactive Course
 
-Interactive course for Salesforce professionals and non-IT learners. Module 1 starts with what Salesforce is, use cases, and building blocks; then a Class-1-style **Swiggy food-delivery metaphor** (package.xml = order bill, sandboxes = kitchens); then deeper DevOps. Each day has objectives, a plain-English analogy (often with Roman Hindi), diagrams/images, concepts + code, a quiz, a lab, optional quick recap / interview Qs, and trainer notes.
+Interactive course for Salesforce professionals and non-IT learners. Module 1 starts with what Salesforce is, use cases, and building blocks; then a Class-1-style **Swiggy food-delivery metaphor** (package.xml = order bill, sandboxes = kitchens); then deeper DevOps. Each day has objectives, a plain-English analogy (often with Roman Telugu), diagrams/images, concepts + code, a quiz, a lab, optional quick recap / interview Qs, and trainer notes.
 
 Progress, quiz answers, lab checkboxes and notes are saved in each student's browser (localStorage).
 
@@ -95,4 +95,4 @@ Beginner project on the site: `#build` (edit in `data/build-it.js`) · Hands-on 
 
 ## Editing content
 
-All lesson content lives in `data/*.js`, one file per module. Each day is a plain object (`id`, `t`, `obj`, `analogy` with optional `hinglish`, `diagram`, `concepts`, `code`, `quiz`, `lab`, optional `recap`, `teach`). Class 1 Roman Hindi + recap overlays for every day live in `data/class1-style.js` (merged at runtime; day-local values win). Give every new day a unique `id` and never change it later: student progress is saved under it. Diagrams use [Mermaid](https://mermaid.js.org). Inside code template literals, write GitHub/Azure expressions as `\${{ ... }}`.
+All lesson content lives in `data/*.js`, one file per module. Each day is a plain object (`id`, `t`, `obj`, `analogy` with optional `hinglish`, `diagram`, `concepts`, `code`, `quiz`, `lab`, optional `recap`, `teach`). Class 1 Roman Telugu + recap overlays for every day live in `data/class1-style.js` (merged at runtime; day-local values win). Give every new day a unique `id` and never change it later: student progress is saved under it. Diagrams use [Mermaid](https://mermaid.js.org). Inside code template literals, write GitHub/Azure expressions as `\${{ ... }}`.

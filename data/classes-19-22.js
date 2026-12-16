@@ -480,12 +480,12 @@ stages:
     mins: 120,
     topics: 'Organizations and projects, Agile work items, backlogs and sprints, importing a repo into Azure Repos, branch policies, linking commits and PRs to work items',
     slides: [
-      { type: 'title', kicker: 'Class 19 · Part E begins', title: 'Azure DevOps Tour: Boards & Repos', sub: 'Kaam ki planning aur code — ek hi jagah, ek doosre se jude hue', tags: ['📋 Boards', '🏃 Sprints', '🌿 Repos', '🛡️ Policies'] },
-      { type: 'cards', title: 'Aaj kya seekhenge? (Today’s agenda)', cols: 3, cards: [
+      { type: 'title', kicker: 'Class 19 · Part E begins', title: 'Azure DevOps Tour: Boards & Repos', sub: 'Pani planning, code — oke chota, okadaanitho okati link ayi', tags: ['📋 Boards', '🏃 Sprints', '🌿 Repos', '🛡️ Policies'] },
+      { type: 'cards', title: 'Ee roju em nerchukuntam? (Today’s agenda)', cols: 3, cards: [
         ['🏢', 'Organization & project', 'Where everything lives'], ['📋', 'Work items', 'Epic → Feature → Story → Task'], ['🏃', 'Sprints', 'Two-week plans and the taskboard'],
         ['🌿', 'Azure Repos', 'Bring your GitHub repo across'], ['🛡️', 'Branch policies', 'Rules every pull request must meet'], ['🔗', 'Traceability', 'Story ↔ branch ↔ commit ↔ PR']] },
       { type: 'image', title: 'Azure DevOps at a glance', src: 'assets/images/azure-devops-map.svg', alt: 'An organization holds projects; each project has Boards, Repos, Pipelines, Test Plans and Artifacts',
-        hi: 'GitHub = code ka ghar. Azure DevOps = code + planning + pipelines ka poora office. Bahut Salesforce companies yahi use karti hain.' },
+        hi: 'GitHub = code illu. Azure DevOps = code + planning + pipelines unna poorthi office. Chaala Salesforce companies ide vaadatayi.' },
       { type: 'table', title: 'GitHub words → Azure DevOps words', head: ['GitHub', 'Azure DevOps', 'Note'], rows: [
         ['Repository', 'Repo (in a project)', 'Many repos per project'], ['Issues / Projects', 'Boards: work items', 'Much richer planning'], ['Branch protection', 'Branch policies', 'Set per branch'],
         ['Merge pull request', 'Complete', 'Choose the merge type'], ['Required status check', 'Build validation', 'Class 21'], ['Actions workflow', 'YAML pipeline', 'Class 20']] },
@@ -493,20 +493,20 @@ stages:
         ['👥', '5 Basic users', 'Full access: Boards, Repos, Pipelines'], ['👀', 'Stakeholders', 'Unlimited, free: view and update work items'], ['🌿', 'Repos', 'Unlimited private Git repositories'],
         ['🚀', 'Pipelines', '1 hosted job, 1,800 min/month — after linking an Azure subscription'], ['🖥️', 'Self-hosted', '1 free job on your own machine'], ['🔒', 'Public projects', 'Retired: every new project is private']] },
 
-      { type: 'section', kicker: 'Part 1', title: 'Azure Boards', sub: 'Kya banana hai, kaun bana raha hai, kab tak' },
+      { type: 'section', kicker: 'Part 1', title: 'Azure Boards', sub: 'Em cheyali, evaru chestunnaru, eppati varaku' },
       { type: 'table', title: 'Pick a process when you create the project', head: ['Process', 'Work item types', 'Used by'], rows: [
         ['Basic', 'Epic → Issue → Task', 'Small teams, learning'], ['<b>Agile</b>', 'Epic → Feature → <b>User Story</b> → Task, Bug', 'Most Salesforce teams; our choice'],
         ['Scrum', 'Epic → Feature → Product Backlog Item → Task', 'Strict Scrum teams'], ['CMMI', 'Epic → Feature → Requirement → Task', 'Regulated industries']] },
       { type: 'flow', title: 'Work item hierarchy (Agile)', cols: 5, steps: [
         ['Epic', 'Delivery tracking'], ['Feature', 'Delivery orders'], ['User Story', 'As a dispatcher I can rate a delivery'], ['Task', 'Add help text to Rating'], ['Bug', 'Rating accepts 7']],
-        hi: 'Epic = bada sapna. Feature = ek hissa. Story = user ki zaroorat. Task = developer ka kaam.' },
+        hi: 'Epic = pedda kala. Feature = oka bhaagam. Story = user avasaram. Task = developer pani.' },
       { type: 'cards', title: 'Sprints in Azure Boards', cols: 3, cards: [
         ['📅', 'Iterations', 'Sprint 1, Sprint 2… with dates'], ['📥', 'Sprint backlog', 'Stories the team commits to'], ['🗂️', 'Taskboard', 'To Do → In Progress → Done'],
         ['⏱️', 'Remaining work', 'Hours left on each task'], ['📉', 'Burndown', 'Are we on track?'], ['👤', 'Capacity', 'Hours each person has this sprint']] },
 
-      { type: 'section', kicker: 'Part 2', title: 'Azure Repos & Branch Policies', sub: 'Wahi Git — bas naya ghar, aur kade niyam' },
+      { type: 'section', kicker: 'Part 2', title: 'Azure Repos & Branch Policies', sub: 'Ade Git — kotta illu, konni strict rules' },
       { type: 'term', title: 'Move your laptop to Azure Repos', lines: '# GitHub stays as a remote called github\n$ git remote rename origin github\n$ git remote add origin https://dev.azure.com/ORG/Acme%20Salesforce/_git/sf-devops-training\n$ git fetch origin\n$ git branch -u origin/develop develop\n$ git branch -u origin/main main\n$ git remote -v',
-        note: 'Pehli baar push/fetch par Git Credential Manager browser me sign-in kholta hai. Password ya token type nahi karna.' },
+        note: 'Modati saari push/fetch chesinappudu Git Credential Manager browser lo sign-in terustundi. Password leda token type cheyalsina pani ledu.' },
       { type: 'table', title: 'Branch policies we use', head: ['Policy', 'Setting', 'Why'], rows: [
         ['Minimum reviewers', '1 (allow own approval when practising alone)', 'Four eyes on every change'], ['Linked work items', 'Required', 'Every change has a story or bug'],
         ['Comment resolution', 'Required', 'No ignored review comments'], ['Limit merge types', 'Merge (no fast-forward) or squash', 'Clean history; the pipeline relies on it'], ['Build validation', 'Class 21', 'Pipeline must pass']] },
@@ -518,7 +518,7 @@ stages:
       { type: 'recap', title: 'Recap & homework', items: [
         ['🏢', 'Org → project', 'Boards, Repos, Pipelines…'], ['📋', 'Agile work items', 'Epic → Feature → Story → Task'], ['🌿', 'Azure Repos', 'Import, remotes, #ID linking'], ['🛡️', 'Branch policies', 'Reviewers, work items, comments, merge types']],
         homework: ['Write three user stories for the Delivery app with acceptance criteria.', 'Why might a company require a linked work item on every PR?', 'Compare GitHub branch protection with Azure branch policies.', 'Interview: how do you trace a Production change back to its requirement?'] },
-      { type: 'title', kicker: 'Welcome to Azure DevOps!', title: 'Questions?', sub: 'Story se Production tak — har kadam ka record.', tags: ['Next class → Azure Pipelines: YAML & secure files'] }
+      { type: 'title', kicker: 'Welcome to Azure DevOps!', title: 'Questions?', sub: 'Story nunchi Production varaku — prati adugu ki record.', tags: ['Next class → Azure Pipelines: YAML & secure files'] }
     ],
     lab: {
       title: 'Plan a sprint and ship a story through Azure Repos', time: 80,
@@ -556,8 +556,8 @@ stages:
     mins: 120,
     topics: 'Agents and parallel jobs, YAML pipeline anatomy, tasks vs scripts, predefined variables, variable groups, secure files, Key Vault, first CI and a JWT login pipeline',
     slides: [
-      { type: 'title', kicker: 'Class 20 · Azure Pipelines', title: 'Azure Pipelines: YAML & Secure Files', sub: 'Wahi CI jo GitHub par banaya — ab Azure ke tarike se', tags: ['🧩 YAML', '🖥️ Agents', '📚 Library', '🔐 Secure files'] },
-      { type: 'cards', title: 'Aaj kya seekhenge? (Today’s agenda)', cols: 3, cards: [
+      { type: 'title', kicker: 'Class 20 · Azure Pipelines', title: 'Azure Pipelines: YAML & Secure Files', sub: 'GitHub lo chesina ade CI — ippudu Azure paddhati lo', tags: ['🧩 YAML', '🖥️ Agents', '📚 Library', '🔐 Secure files'] },
+      { type: 'cards', title: 'Ee roju em nerchukuntam? (Today’s agenda)', cols: 3, cards: [
         ['🖥️', 'Agents', 'Microsoft-hosted or your own'], ['🧩', 'YAML anatomy', 'Trigger → stages → jobs → steps'], ['🔧', 'Tasks vs bash', 'Ready-made vs your commands'],
         ['🧮', 'Variables', 'Three syntaxes, one idea'], ['📚', 'Library', 'Variable groups and secure files'], ['🤖', 'JWT login', 'The pipeline logs in to acme-dev']] },
       { type: 'image', title: 'Anatomy of an Azure YAML pipeline', src: 'assets/images/azure-yaml-anatomy.svg', alt: 'A trigger starts a pipeline with stages, jobs and steps; the Library holds variable groups and secure files' },
@@ -575,14 +575,14 @@ stages:
       { type: 'table', title: 'Three ways to read a variable', head: ['Syntax', 'Filled in', 'Use for'], rows: [
         ['<code>$(SF_USERNAME)</code>', 'Just before the step runs', 'Most of the time'], ['<code>${{ variables.x }}</code>', 'When the YAML is read (compile time)', 'Templates, conditions on structure (Class 22)'],
         ['<code>$[ variables.x ]</code>', 'At run time, as an expression', 'Values from earlier stages (Class 21)']],
-        hi: 'Shuruaat me sirf <code>$(naam)</code> yaad rakho. Baaki do Class 21–22 me aayenge.' },
+        hi: 'Modatlo <code>$(peru)</code> matrame gurtu pettukondi. Migilina rendu Class 21–22 lo vastayi.' },
       { type: 'table', title: 'Predefined variables you will use', head: ['Variable', 'Example or use'], rows: [
         ['<code>$(Build.SourceBranch)</code>', '<code>refs/heads/develop</code>'], ['<code>$(Build.BuildNumber)</code>', '<code>20261209.1</code>'], ['<code>$(System.PullRequest.TargetBranch)</code>', 'The PR target (build validation runs only)'],
         ['<code>$(Build.ArtifactStagingDirectory)</code>', 'Put files to publish here'], ['<code>$(Pipeline.Workspace)</code>', 'Where artifacts are downloaded'], ['<code>$(Build.Reason)</code>', 'IndividualCI, PullRequest, Manual…']] },
 
       { type: 'section', kicker: 'Part 2', title: 'Secrets in Azure DevOps', sub: 'Library: variable groups + secure files' },
       { type: 'image', title: 'Where pipeline secrets live', src: 'assets/images/ado-secrets-keyvault.jpg', alt: 'Variable groups, secure files and Azure Key Vault feed the pipeline, which logs in to Salesforce with JWT',
-        note: 'Key Vault optional hai — Azure subscription ho to variable group ko Key Vault se link kar sakte ho.' },
+        note: 'Key Vault optional — Azure subscription unte variable group ni Key Vault ki link cheyochu.' },
       { type: 'term', title: 'Using the Library in YAML', lines: 'variables:\n  - group: salesforce-dev        # SF_USERNAME, SF_CLIENT_ID\nsteps:\n  - task: DownloadSecureFile@1\n    name: jwtKey\n    inputs:\n      secureFile: server.key\n  - bash: sf org login jwt --username "$(SF_USERNAME)" --client-id "$(SF_CLIENT_ID)" --jwt-key-file "$(jwtKey.secureFilePath)" --alias ci-org',
         side: [['📚', 'group:', 'Loads the variables'], ['🔐', 'Secure file', 'Deleted after the job'], ['🔒', 'Lock icon', 'Makes a value secret: ***']] },
       { type: 'cards', title: 'First run: “needs permission”', cols: 3, cards: [
@@ -594,7 +594,7 @@ stages:
       { type: 'recap', title: 'Recap & homework', items: [
         ['🧩', 'trigger · pool · steps', 'The skeleton of every pipeline'], ['🔧', 'task vs bash', 'Ready-made vs your commands'], ['📚', 'Library', 'Variable groups + secure files'], ['🤖', 'JWT login', 'Pipeline in acme-dev, no password']],
         homework: ['Translate your GitHub ci.yml into Azure YAML from memory, then compare.', 'When would you choose a self-hosted agent?', 'Why should SF_CLIENT_ID be marked secret even though it is not a password?', 'Interview: where do you keep pipeline secrets in Azure DevOps?'] },
-      { type: 'title', kicker: 'Azure pipeline running!', title: 'Questions?', sub: 'Ab Azure bhi org me login kar sakta hai.', tags: ['Next class → PR checks & multi-stage deploy'] }
+      { type: 'title', kicker: 'Azure pipeline running!', title: 'Questions?', sub: 'Ippudu Azure kuda org lo login avvagaladu.', tags: ['Next class → PR checks & multi-stage deploy'] }
     ],
     lab: {
       title: 'Your first Azure pipelines', time: 80,
@@ -627,8 +627,8 @@ stages:
     mins: 120,
     topics: 'Build validation policies, delta PR validation in Azure, multi-stage YAML, conditions, output variables across stages, environments with approvals and checks, tagging releases',
     slides: [
-      { type: 'title', kicker: 'Class 21 · Gates and stages', title: 'Azure PR Checks & Multi-Stage Deploy', sub: 'PR par validate, merge par deploy, Production par approval', tags: ['🛡️ Build validation', '🏗️ Stages', '🌍 Environments', '✋ Approvals'] },
-      { type: 'cards', title: 'Aaj kya seekhenge? (Today’s agenda)', cols: 3, cards: [
+      { type: 'title', kicker: 'Class 21 · Gates and stages', title: 'Azure PR Checks & Multi-Stage Deploy', sub: 'PR ki validate, merge ki deploy, Production ki approval', tags: ['🛡️ Build validation', '🏗️ Stages', '🌍 Environments', '✋ Approvals'] },
+      { type: 'cards', title: 'Ee roju em nerchukuntam? (Today’s agenda)', cols: 3, cards: [
         ['🛡️', 'Build validation', 'A pipeline every PR must pass'], ['🔺', 'Delta validate', 'Only the PR’s changes, in acme-dev'], ['🏗️', 'Stages', 'Dev, validate, release in one file'],
         ['📤', 'Output variables', 'Pass the job ID between stages'], ['🌍', 'Environments', 'Approvals and checks'], ['🏷️', 'Tags', 'Mark what is in Production']] },
       { type: 'image', title: 'Branch policies guard every pull request', src: 'assets/images/azure-pr-policies.svg', alt: 'A pull request into develop must satisfy reviewers, linked work items, two build validations and comment resolution before it can be completed' },
@@ -636,12 +636,12 @@ stages:
         left: { head: '🐙 GitHub', items: ['<code>on: pull_request</code> in the workflow', 'Then mark the check required', 'Lives in the YAML'] },
         right: { head: '🔷 Azure Repos', kind: 'good', items: ['A <b>Build validation</b> branch policy', '<code>pr:</code> in YAML is <b>ignored</b> for Azure Repos', 'Lives in the branch settings', 'Use <code>trigger: none</code> for PR-only pipelines'] } },
       { type: 'term', title: 'pr-validate.yml: the important lines', lines: 'trigger: none        # started by the branch policy\nvariables:\n  - group: salesforce-dev\n  - name: targetBranch\n    value: $[ replace(variables[\'System.PullRequest.TargetBranch\'], \'refs/heads/\', \'\') ]\nsteps:\n  - checkout: self\n    fetchDepth: 0    # new pipelines fetch only 1 commit!\n  ...\n  - bash: sf sgd source delta --from "origin/$(targetBranch)" --to HEAD ...',
-        note: '<code>$[ ]</code> = runtime expression. <code>refs/heads/develop</code> se <code>develop</code> bana diya.' },
+        note: '<code>$[ ]</code> = runtime expression. <code>refs/heads/develop</code> ni <code>develop</code> ga maarchindi.' },
       { type: 'cards', title: 'Build validation settings', cols: 3, cards: [
         ['🔧', 'Build pipeline', 'Which pipeline to run'], ['⚡', 'Trigger: Automatic', 'Runs when the PR is opened or updated'], ['❗', 'Required', 'Complete is blocked until it passes'],
         ['⏳', 'Build expiration', 'Re-run when develop changes'], ['📁', 'Path filter', 'e.g. only <code>/force-app/*</code>'], ['🏷️', 'Display name', 'What reviewers see on the PR']] },
 
-      { type: 'section', kicker: 'Part 2', title: 'Multi-Stage Deploy', sub: 'Ek YAML: develop → acme-dev, main → approval → acme-prod' },
+      { type: 'section', kicker: 'Part 2', title: 'Multi-Stage Deploy', sub: 'Oke YAML: develop → acme-dev, main → approval → acme-prod' },
       { type: 'term', title: 'Stages with conditions', lines: 'stages:\n  - stage: Deploy_Dev\n    condition: eq(variables[\'Build.SourceBranch\'], \'refs/heads/develop\')\n  - stage: Validate_Prod\n    dependsOn: []      # do not wait for Deploy_Dev\n    condition: eq(variables[\'Build.SourceBranch\'], \'refs/heads/main\')\n  - stage: Release_Prod\n    dependsOn: Validate_Prod\n    jobs:\n      - deployment: release\n        environment: production',
         side: [['🌿', 'condition', 'Which branch runs which stage'], ['🔗', 'dependsOn', 'Order between stages'], ['🌍', 'deployment job', 'Waits for the environment checks']] },
       { type: 'term', title: 'Passing the job ID to the next stage', lines: '# Validate_Prod, job validate\n- bash: |\n    echo "##vso[task.setvariable variable=jobId;isOutput=true]$JOB_ID"\n  name: sfValidate\n# Release_Prod, deployment job\nvariables:\n  jobId: $[ stageDependencies.Validate_Prod.validate.outputs[\'sfValidate.jobId\'] ]\n# later step\n- bash: sf project deploy quick --job-id "$(jobId)" --target-org ci-org',
@@ -658,7 +658,7 @@ stages:
       { type: 'recap', title: 'Recap & homework', items: [
         ['🛡️', 'Build validation', 'The Azure way to require checks'], ['🏗️', 'Stages + conditions', 'One file, many targets'], ['📤', 'Output variables', 'stageDependencies…outputs[…]'], ['🌍', 'Environments', 'Approvals and branch control']],
         homework: ['Why does Azure ignore <code>pr:</code> triggers for Azure Repos?', 'Write the expression that reads <code>changed</code> from Validate_Prod at stage level.', 'What extra checks would you add to the production environment?', 'Interview: describe your Azure DevOps release pipeline.'] },
-      { type: 'title', kicker: 'Gated releases in Azure!', title: 'Questions?', sub: 'Har PR validate, har release approve.', tags: ['Next class → Templates, artifacts & releases'] }
+      { type: 'title', kicker: 'Gated releases in Azure!', title: 'Questions?', sub: 'Prati PR validate, prati release approve.', tags: ['Next class → Templates, artifacts & releases'] }
     ],
     lab: {
       title: 'PR validation and a gated release in Azure', time: 90,
@@ -692,8 +692,8 @@ stages:
     mins: 120,
     topics: 'Step, job and stage templates with parameters, template expressions, extends, build once deploy many with pipeline artifacts, environments history, dashboards and badges',
     slides: [
-      { type: 'title', kicker: 'Class 22 · Part E capstone', title: 'Azure Templates, Artifacts & Releases', sub: 'Copy-paste band — ek template, saari pipelines', tags: ['🧩 Templates', '📦 Artifacts', '🏗️ Build once', '📊 Dashboards'] },
-      { type: 'cards', title: 'Aaj kya seekhenge? (Today’s agenda)', cols: 3, cards: [
+      { type: 'title', kicker: 'Class 22 · Part E capstone', title: 'Azure Templates, Artifacts & Releases', sub: 'Copy-paste vaddu — oke template, anni pipelines', tags: ['🧩 Templates', '📦 Artifacts', '🏗️ Build once', '📊 Dashboards'] },
+      { type: 'cards', title: 'Ee roju em nerchukuntam? (Today’s agenda)', cols: 3, cards: [
         ['🧩', 'Templates', 'Steps you write once'], ['🎛️', 'Parameters', 'Make a template flexible'], ['🧠', 'Template expressions', '<code>${{ if }}</code> at compile time'],
         ['📦', 'Pipeline artifacts', 'Save files between stages'], ['🏗️', 'Build once, deploy many', 'Same delta everywhere'], ['📊', 'Dashboards', 'The release at a glance']] },
       { type: 'compare', title: 'Copy-paste vs templates',
@@ -702,11 +702,11 @@ stages:
       { type: 'term', title: 'A steps template with parameters', lines: '# pipelines/templates/sf-setup.yml\nparameters:\n  - name: installDelta\n    type: boolean\n    default: false\nsteps:\n  - task: UseNode@1\n    inputs: { version: \'24.x\' }\n  - bash: npm install --global @salesforce/cli\n  - ${{ if eq(parameters.installDelta, true) }}:\n      - bash: echo y | sf plugins install sfdx-git-delta',
         side: [['🎛️', 'parameters', 'Typed: boolean, string, object…'], ['🧠', '${{ if }}', 'Adds steps only when true'], ['📁', 'Path', 'Relative to the calling file']] },
       { type: 'term', title: 'Using it', lines: 'steps:\n  - checkout: self\n    fetchDepth: 0\n  - template: templates/sf-setup.yml\n    parameters:\n      installDelta: true\n  - template: templates/sf-delta.yml\n    parameters:\n      from: origin/$(targetBranch)',
-        note: 'Pipeline → Edit → ⋯ → <b>Download full YAML</b>: templates bhar kar poori file dikhti hai.' },
+        note: 'Pipeline → Edit → ⋯ → <b>Download full YAML</b>: templates nimpi poorthi file chupistundi.' },
       { type: 'table', title: 'Kinds of templates', head: ['Kind', 'Contains', 'Example'], rows: [
         ['Steps', 'A list of steps', 'Install sf + JWT login'], ['Jobs', 'One or more jobs', 'A standard test job'], ['Stages', 'Whole stages', 'A full “deploy to an org” stage'],
         ['Variables', 'Shared variables', 'API version, test level'], ['<code>extends</code>', 'The pipeline must start from this template', 'Security: enforce required steps']],
-        hi: '<code>extends</code> se company bol sakti hai: “har pipeline me security scan hona hi chahiye”.' },
+        hi: '<code>extends</code> tho company ila cheppochu: “prati pipeline lo security scan tappakunda undali”.' },
       { type: 'image', title: 'Build once, deploy many', src: 'assets/images/azure-build-once.svg', alt: 'A Build stage creates a delta artifact; Deploy_Dev, Validate_Prod and Release_Prod all use the same artifact' },
       { type: 'term', title: 'Publish once, download everywhere', lines: '# Build stage\n- publish: $(Build.ArtifactStagingDirectory)/delta\n  artifact: delta\n# any later stage\n- download: current\n  artifact: delta\n- bash: sf project deploy start --manifest "$(Pipeline.Workspace)/delta/package/package.xml" ...',
         side: [['📦', 'publish', 'Saved with the run'], ['📥', 'download: current', 'From this same run'], ['🗂️', 'Pipeline.Workspace', 'Where it lands']] },
@@ -722,7 +722,7 @@ stages:
       { type: 'recap', title: 'Recap & homework', items: [
         ['🧩', 'Templates', 'steps · jobs · stages · extends'], ['🎛️', 'Parameters', '${{ parameters.x }}'], ['📦', 'Artifacts', 'publish / download: current'], ['🏗️', 'Build once', 'Same delta to every org']],
         homework: ['Turn the Validate_Prod stage into a <b>stage template</b> with an org parameter.', 'Why is “build once, deploy many” safer than building in each stage?', 'Design a dashboard for your release manager: which 4 widgets?', 'Interview: how do you reuse pipeline logic across many projects in Azure DevOps?'] },
-      { type: 'title', kicker: 'Part E complete!', title: 'Questions?', sub: 'GitHub aur Azure dono — ab dono interview me bol sakte ho.', tags: ['Next class → Copado: credentials, environments & pipelines'] }
+      { type: 'title', kicker: 'Part E complete!', title: 'Questions?', sub: 'GitHub, Azure rendu — ippudu interview lo rendinti gurinchi maatladagalaru.', tags: ['Next class → Copado: credentials, environments & pipelines'] }
     ],
     lab: {
       title: 'Templates and a build-once release', time: 90,

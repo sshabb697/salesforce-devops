@@ -687,25 +687,25 @@ jobs:
     mins: 120,
     topics: 'What CI/CD is, workflows, events, jobs, steps and runners, uses vs run, contexts, a first Salesforce CI pipeline without an org',
     slides: [
-      { type: 'title', kicker: 'Class 15 · Part D begins', title: 'GitHub Actions Basics', sub: 'Robot jo har push par aapke checks chalata hai — bina bhoole, bina thake', tags: ['⚙️ Workflows', '⚡ Events', '🖥️ Runners', '✅ First CI'] },
-      { type: 'cards', title: 'Aaj kya seekhenge? (Today’s agenda)', cols: 3, cards: [
+      { type: 'title', kicker: 'Class 15 · Part D begins', title: 'GitHub Actions Basics', sub: 'Prati push ki mee checks run chese robot — marchipodu, alasipodu', tags: ['⚙️ Workflows', '⚡ Events', '🖥️ Runners', '✅ First CI'] },
+      { type: 'cards', title: 'Ee roju em nerchukuntam? (Today’s agenda)', cols: 3, cards: [
         ['🤖', 'Why automate', 'Laptop checks can be skipped'], ['🧩', 'Workflow anatomy', 'Event → jobs → steps'], ['🖥️', 'Runners', 'A fresh machine every time'],
         ['🔤', 'uses vs run', 'Ready-made actions vs your commands'], ['🧮', 'Contexts', '<code>${{ github.ref_name }}</code> and friends'], ['✅', 'First CI', 'Jest, ESLint, Prettier, Code Analyzer on every PR']] },
       { type: 'compare', title: 'Why a pipeline, if we already have hooks?',
         left: { head: '💻 Pre-commit hook (Class 13)', items: ['Runs on one laptop', '<code>git commit --no-verify</code> skips it', 'Depends on that laptop’s setup', 'Nobody else sees the result'] },
         right: { head: '⚙️ GitHub Actions', kind: 'good', items: ['Runs on GitHub for every push and PR', 'Cannot be skipped once it is a required check', 'Same clean machine every time', 'Result shown on the PR for the whole team'] },
-        hi: 'Hook = ghar ka taala. Pipeline = building ka security guard. Dono chahiye.' },
+        hi: 'Hook = inti taalam. Pipeline = building security guard. Rendu kaavali.' },
       { type: 'image', title: 'Anatomy of a workflow', src: 'assets/images/actions-anatomy.svg', alt: 'An event triggers a workflow file with two jobs, each with steps on its own runner, producing a result on the pull request' },
       { type: 'table', title: 'Seven words to know', head: ['Word', 'Means', 'Example'], rows: [
         ['Workflow', 'A YAML file in <code>.github/workflows/</code>', '<code>ci.yml</code>'], ['Event', 'What starts it', '<code>pull_request</code>'], ['Job', 'A group of steps on one runner', '<code>lwc-checks</code>'],
         ['Step', 'One command or one action', '<code>run: npm ci</code>'], ['Action', 'A ready-made step someone published', '<code>actions/checkout@v7</code>'], ['Runner', 'The machine that runs a job', '<code>ubuntu-latest</code>'], ['Artifact', 'A file the run saves for you', 'Code Analyzer report']] },
       { type: 'term', title: 'Your first workflow: hello.yml', lines: 'name: Hello Actions\non:\n  push:\n  workflow_dispatch:\njobs:\n  hello:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v7\n      - name: Say hello\n        run: echo "Hello from ${{ github.ref_name }}"',
-        side: [['⚡', 'on', 'Push to any branch, or a button'], ['🖥️', 'runs-on', 'A fresh Ubuntu machine'], ['📥', 'checkout', 'Copies your repo onto it']], note: 'YAML me spaces hi sab kuch hain — tab kabhi nahi, 2 spaces ka indent.' },
+        side: [['⚡', 'on', 'Push to any branch, or a button'], ['🖥️', 'runs-on', 'A fresh Ubuntu machine'], ['📥', 'checkout', 'Copies your repo onto it']], note: 'YAML lo spaces ye antha — tab eppudu vaddu, 2 spaces indent.' },
       { type: 'cards', title: 'Events: what starts a workflow', cols: 3, cards: [
         ['⬆️', 'push', 'Any push; filter with <code>branches: [develop]</code>'], ['🔀', 'pull_request', 'PR opened or updated; filter by target branch'], ['🖱️', 'workflow_dispatch', 'A “Run workflow” button (file must be on main)'],
         ['⏰', 'schedule', 'Cron, in UTC: <code>30 20 * * *</code>'], ['♻️', 'workflow_call', 'Called by another workflow (Class 18)'], ['🏷️', 'paths', 'Only when these files change: <code>paths: [force-app/**]</code>']] },
       { type: 'term', title: 'Contexts and expressions', lines: '${{ github.ref_name }}     # develop\n${{ github.actor }}        # who pushed\n${{ github.sha }}          # the commit\n${{ github.event_name }}   # push, pull_request…\n${{ github.base_ref }}     # PR target branch\n${{ runner.os }}           # Linux\n# run a step only sometimes\nif: github.ref_name == \'main\'\nif: always()               # even after a failure',
-        note: '<code>${{ }}</code> GitHub bharta hai command chalne se pehle. Bash ke <code>$VAR</code> se alag cheez hai.' },
+        note: '<code>${{ }}</code> ni command run avvaka munde GitHub nimputundi. Bash <code>$VAR</code> kante idi veru.' },
       { type: 'cards', title: 'Runner facts', cols: 3, cards: [
         ['🐧', 'ubuntu-latest', 'Ubuntu 26.04 today; also Windows and macOS'], ['🧼', 'Brand new', 'Every job starts empty: nothing from last time'], ['🧰', 'Already there', 'Node, Java, Python, Git, jq, gh'],
         ['🚫', 'Not there', 'The Salesforce CLI: you install it each run'], ['🆓', 'Public repos', 'Standard runners are free'], ['💰', 'Private on Free', 'About 2,000 Linux minutes a month included']] },
@@ -713,7 +713,7 @@ jobs:
         left: { head: '📦 uses', items: ['Runs a published action', '<code>uses: actions/setup-node@v7</code>', 'Settings go under <code>with:</code>', 'Pin a version: <code>@v7</code>'] },
         right: { head: '⌨️ run', kind: 'good', items: ['Runs your own shell commands', '<code>run: npm ci</code>', '<code>run: |</code> for several lines', 'Bash on Linux runners'] } },
 
-      { type: 'section', kicker: 'Part 2', title: 'Your First Salesforce CI', sub: 'Har pull request par: Jest, ESLint, Prettier, Code Analyzer — org ki zaroorat nahi' },
+      { type: 'section', kicker: 'Part 2', title: 'Your First Salesforce CI', sub: 'Prati pull request ki: Jest, ESLint, Prettier, Code Analyzer — org avasaram ledu' },
       { type: 'term', title: 'ci.yml (short version)', lines: 'on:\n  pull_request:\n    branches: [develop, main]\njobs:\n  lwc-checks:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v7\n      - uses: actions/setup-node@v7\n        with: { node-version: 24, cache: npm }\n      - run: npm ci\n      - run: npm run lint\n      - run: npm run test:unit:coverage',
         side: [['📥', 'checkout', 'Get the code'], ['🟩', 'setup-node', 'Node 24 + npm cache'], ['📦', 'npm ci', 'Exact versions from package-lock.json']] },
       { type: 'cards', title: 'Actions you will use again and again', cols: 3, cards: [
@@ -725,7 +725,7 @@ jobs:
       { type: 'recap', title: 'Recap & homework', items: [
         ['⚡', 'Event', 'push, pull_request, dispatch, schedule'], ['🧩', 'Workflow → jobs → steps', 'Each job on a fresh runner'], ['🔤', 'uses / run', 'Actions vs your commands'], ['✅', 'CI on every PR', 'Jest, lint, Prettier, Code Analyzer']],
         homework: ['Add <code>paths: [\'force-app/**\']</code> to ci.yml. When would that help, and when would it hurt?', 'What is the difference between a job and a step?', 'Why does every run have to install the Salesforce CLI again?', 'Interview: what does your CI pipeline check on a pull request?'] },
-      { type: 'title', kicker: 'Robot on duty!', title: 'Questions?', sub: 'Ab har PR apne aap check hoga.', tags: ['Next class → Secrets & validating PRs in a real org'] }
+      { type: 'title', kicker: 'Robot on duty!', title: 'Questions?', sub: 'Ippudu prati PR daanantha adi check avutundi.', tags: ['Next class → Secrets & validating PRs in a real org'] }
     ],
     lab: {
       title: 'Your first workflows', time: 75,
@@ -762,18 +762,18 @@ jobs:
     mins: 120,
     topics: 'Secrets and variables, keeping keys safe, JWT login in Actions, delta validation of every pull request against a real org, required checks',
     slides: [
-      { type: 'title', kicker: 'Class 16 · Pipeline meets Salesforce', title: 'Secrets & Pull Request Checks', sub: 'Pipeline org me login karegi — password kisi ko dikhe bina', tags: ['🔐 Secrets', '🤖 JWT in Actions', '🔺 Delta validate', '✅ Required checks'] },
-      { type: 'cards', title: 'Aaj kya seekhenge? (Today’s agenda)', cols: 3, cards: [
+      { type: 'title', kicker: 'Class 16 · Pipeline meets Salesforce', title: 'Secrets & Pull Request Checks', sub: 'Pipeline org lo login avutundi — password evariki kanipinchakunda', tags: ['🔐 Secrets', '🤖 JWT in Actions', '🔺 Delta validate', '✅ Required checks'] },
+      { type: 'cards', title: 'Ee roju em nerchukuntam? (Today’s agenda)', cols: 3, cards: [
         ['🔐', 'Secrets', 'Where keys live on GitHub'], ['🧾', 'Variables', 'Settings that are not secret'], ['🛡️', 'Safety rules', 'How secrets leak — and how not to'],
         ['🤖', 'JWT login in a job', 'The Class 12 login, run by a robot'], ['🔺', 'Delta validation', 'Only what the PR changes, with Apex tests'], ['✅', 'Required check', 'No green, no merge']] },
       { type: 'compare', title: 'Secrets vs variables',
         left: { head: '🔐 Secrets', kind: 'good', items: ['Private keys, client IDs, usernames', 'Hidden: logs show <code>***</code>', 'Cannot be read back after saving', '<code>${{ secrets.SF_JWT_KEY }}</code>'] },
         right: { head: '🧾 Variables', items: ['Things that are not secret', 'Shown in logs as normal text', 'e.g. API version, org alias', '<code>${{ vars.SF_API_VERSION }}</code>'] },
-        note: 'Settings → Secrets and variables → Actions. Dono tabs ek hi page par.' },
+        note: 'Settings → Secrets and variables → Actions. Rendu tabs oke page lo untayi.' },
       { type: 'table', title: 'Where can a secret live?', head: ['Level', 'Who can use it', 'Use for'], rows: [
         ['Repository', 'Every workflow in this repo', 'The JWT key, the dev org login'], ['Environment', 'Only jobs that name the environment (after approval)', 'Production login (Class 17)'],
         ['Organization', 'Repos you choose in the GitHub organization', 'Shared keys for many repos']],
-        hi: 'Jitna chhota scope, utna safe. Production ki chaabi sirf Production wale job ko.' },
+        hi: 'Scope entha chinnaga unte antha safe. Production key Production job ki matrame.' },
       { type: 'term', title: 'Using a secret safely', lines: '- name: Log in to acme-dev with JWT\n  env:\n    SF_JWT_KEY: ${{ secrets.SF_JWT_KEY }}\n    SF_USERNAME: ${{ secrets.DEV_SF_USERNAME }}\n    SF_CLIENT_ID: ${{ secrets.DEV_SF_CLIENT_ID }}\n  run: |\n    echo "$SF_JWT_KEY" > "$RUNNER_TEMP/server.key"\n    sf org login jwt --username "$SF_USERNAME" --client-id "$SF_CLIENT_ID" --jwt-key-file "$RUNNER_TEMP/server.key" --alias ci-org\n    rm "$RUNNER_TEMP/server.key"',
         side: [['📦', 'env:', 'Secret becomes a variable'], ['🗂️', 'RUNNER_TEMP', 'Outside the repo folder'], ['🧹', 'rm', 'Key gone after login']] },
       { type: 'cards', title: 'How secrets leak — and the rule for each', cols: 3, cards: [
@@ -781,12 +781,12 @@ jobs:
         ['⚠️', 'pull_request_target', 'Runs fork code with your secrets: avoid'], ['🔑', 'Too much power', 'CI user with only the permissions it needs'], ['🔄', 'Old keys', 'Rotate the certificate; delete unused secrets']] },
       { type: 'image', title: 'Checks on every pull request', src: 'assets/images/pr-check-flow.svg', alt: 'A pushed branch opens a pull request; Jest, Code Analyzer and an org validation run in parallel; green allows merge, red blocks it' },
 
-      { type: 'section', kicker: 'Part 2', title: 'Validate the PR in a Real Org', sub: 'Sirf PR ke changes — Apex tests ke saath — kuch save nahi hota' },
+      { type: 'section', kicker: 'Part 2', title: 'Validate the PR in a Real Org', sub: 'PR changes matrame — Apex tests tho — emi save avvadu' },
       { type: 'flow', title: 'The validate job', cols: 5, steps: [
         ['Checkout', '<code>fetch-depth: 0</code>: full history'], ['Install', 'sf CLI + sfdx-git-delta'], ['Log in', 'JWT from secrets'], ['Delta', 'PR branch vs <code>origin/develop</code>'], ['Validate', 'Apex tests, nothing saved']],
-        hi: 'Class 9 (validate) + Class 12 (JWT) + Class 14 (delta) = ek PR check.' },
+        hi: 'Class 9 (validate) + Class 12 (JWT) + Class 14 (delta) = oka PR check.' },
       { type: 'term', title: 'Only what this pull request changes', lines: '- uses: actions/checkout@v7\n  with:\n    fetch-depth: 0          # all history, so origin/develop exists\n- name: Find what this pull request changes\n  id: delta\n  env:\n    BASE: origin/${{ github.base_ref }}\n  run: |\n    mkdir delta\n    sf sgd source delta --from "$BASE" --to HEAD --source-dir force-app --output-dir delta',
-        note: 'PR me sirf workflow file badli? Delta khaali — job validate step skip karke green ho jaata hai.' },
+        note: 'PR lo workflow file matrame maarinda? Delta khaali — job validate step ni skip chesi green avutundi.' },
       { type: 'term', title: 'Passing a result to the next step', lines: 'if grep -q \'<types>\' delta/package/package.xml delta/destructiveChanges/destructiveChanges.xml; then\n  echo "changed=true" >> "$GITHUB_OUTPUT"\nelse\n  echo "changed=false" >> "$GITHUB_OUTPUT"\n  echo "Nothing to validate." >> "$GITHUB_STEP_SUMMARY"\nfi\n# next step\nif: steps.delta.outputs.changed == \'true\'',
         side: [['📤', 'GITHUB_OUTPUT', 'A value for later steps'], ['📝', 'GITHUB_STEP_SUMMARY', 'Text on the run page'], ['🆔', 'id: delta', 'How later steps find it']] },
       { type: 'table', title: 'Test levels for validation', head: ['Level', 'Runs', 'Use'], rows: [
@@ -798,7 +798,7 @@ jobs:
       { type: 'recap', title: 'Recap & homework', items: [
         ['🔐', 'Secrets', 'Hidden, write-only, smallest scope'], ['🤖', 'JWT in a job', 'Key to $RUNNER_TEMP, login, delete'], ['🔺', 'Delta validate', 'Only the PR, Apex tests run'], ['✅', 'Required checks', 'Red check = no merge']],
         homework: ['List three ways a secret could leak from a pipeline.', 'Why does the validate job need <code>fetch-depth: 0</code>?', 'When would you use RunSpecifiedTests instead of RunLocalTests?', 'Interview: how does your pipeline log in to Salesforce, and where is the key kept?'] },
-      { type: 'title', kicker: 'Every PR tested in a real org!', title: 'Questions?', sub: 'Galat code ab develop tak pahunch hi nahi sakta.', tags: ['Next class → Deploy on merge, approvals & releases'] }
+      { type: 'title', kicker: 'Every PR tested in a real org!', title: 'Questions?', sub: 'Tappu code ippudu develop varaku cherane cheradu.', tags: ['Next class → Deploy on merge, approvals & releases'] }
     ],
     lab: {
       title: 'Validate every pull request in acme-dev', time: 75,
@@ -833,8 +833,8 @@ jobs:
     mins: 120,
     topics: 'Continuous delivery vs deployment, deploy on merge, environments and required reviewers, validate then quick deploy, tags and release notes, rollback',
     slides: [
-      { type: 'title', kicker: 'Class 17 · Continuous delivery', title: 'Deploy on Merge, Approvals & Release', sub: 'Merge karo — pipeline deploy kare. Production? Pehle approval.', tags: ['🚀 Deploy on merge', '🌍 Environments', '✋ Approvals', '🏷️ Releases'] },
-      { type: 'cards', title: 'Aaj kya seekhenge? (Today’s agenda)', cols: 3, cards: [
+      { type: 'title', kicker: 'Class 17 · Continuous delivery', title: 'Deploy on Merge, Approvals & Release', sub: 'Merge cheyyandi — pipeline deploy chestundi. Production? Mundu approval.', tags: ['🚀 Deploy on merge', '🌍 Environments', '✋ Approvals', '🏷️ Releases'] },
+      { type: 'cards', title: 'Ee roju em nerchukuntam? (Today’s agenda)', cols: 3, cards: [
         ['🚀', 'Deploy on merge', 'develop → acme-dev automatically'], ['🌍', 'Environments', 'Rules around Production'], ['✋', 'Approvals', 'A person says yes before Production'],
         ['⚡', 'Validate + quick deploy', 'Production gets exactly what was tested'], ['🏷️', 'Tags & release notes', 'Know what is live'], ['↩️', 'Rollback', 'When a release goes wrong']] },
       { type: 'compare', title: 'Continuous delivery vs continuous deployment',
@@ -842,14 +842,14 @@ jobs:
         right: { head: '🚀 Continuous deployment', items: ['Every merge goes to Production', 'No human step', 'Needs excellent tests and monitoring', 'Rare in Salesforce'] } },
       { type: 'image', title: 'Deploy on merge, with approval for Production', src: 'assets/images/deploy-environments.svg', alt: 'Merging to develop deploys to acme-dev; merging to main validates in acme-prod, waits for approval, then quick deploys and tags the release' },
       { type: 'term', title: 'Deploy what this push changed', lines: 'on:\n  push:\n    branches: [develop, main]\njobs:\n  deploy-dev:\n    if: github.ref_name == \'develop\'\n    ...\n      - name: Find what this push changed\n        env:\n          FROM: ${{ github.event.before }}   # commit before the push\n        run: |\n          sf sgd source delta --from "$FROM" --to HEAD \\\n            --source-dir force-app --output-dir delta',
-        note: '<code>github.event.before</code> = push se pehle ka commit. Merge commit ho ya squash — sahi delta milta hai.' },
+        note: '<code>github.event.before</code> = push ki mundu unna commit. Merge commit aina squash aina — correct delta vastundi.' },
       { type: 'cards', title: 'Environments', cols: 3, cards: [
         ['👀', 'Required reviewers', 'Up to 6 people or teams; one approval is enough'], ['⏳', 'Wait timer', 'Pause before the job starts'], ['🌿', 'Deployment branches', 'Only main may deploy to production'],
         ['🔐', 'Environment secrets', 'Only that job sees them'], ['📜', 'History', 'Every deployment listed on the repo page'], ['🙅', 'Prevent self-review', 'Optional: the person who pushed cannot approve']],
-        note: '<code>environment: production</code> likho — job wahi ruk kar approval ka intezaar karega.' },
+        note: '<code>environment: production</code> ani raayandi — job akkade aagi approval kosam wait chestundi.' },
       { type: 'table', title: 'Which GitHub plan has what?', head: ['Feature', 'Public repo', 'Private repo on Free'], rows: [
         ['Environments', '✅', '❌ (Pro or Team needed)'], ['Required reviewers', '✅', '❌ (Enterprise needed)'], ['Environment secrets', '✅', '❌ (Pro or Team needed)'], ['Repository secrets', '✅', '✅']],
-        hi: 'Practice repo ko public rakho — keys secrets me hain, code me nahi. Office me company ka Enterprise plan hota hai.' },
+        hi: 'Practice repo ni public ga unchandi — keys secrets lo unnayi, code lo kaadu. Office lo company Enterprise plan untundi.' },
       { type: 'term', title: 'Passing the job ID between jobs', lines: 'validate-prod:\n  outputs:\n    job-id: ${{ steps.validate.outputs.job-id }}\n  steps:\n    - id: validate\n      run: |\n        sf project deploy validate ... --json | tee result.json\n        echo "job-id=$(jq -r \'.result.id\' result.json)" >> "$GITHUB_OUTPUT"\nrelease-prod:\n  needs: validate-prod\n  environment: production\n  steps:\n    - run: sf project deploy quick --job-id "${{ needs.validate-prod.outputs.job-id }}" ...',
         side: [['📤', 'Step → job', '<code>outputs:</code>'], ['🔗', 'needs:', 'Wait, then read'], ['✋', 'Approval', 'Between the two jobs']] },
       { type: 'flow', title: 'A release, start to finish', cols: 5, steps: [
@@ -860,14 +860,14 @@ jobs:
       { type: 'cards', title: 'Rollback options', cols: 2, cards: [
         ['↩️', 'Revert the PR', 'GitHub “Revert” button → new PR → same pipeline. The safest way.'], ['🗑️', 'New fields and classes', 'A revert creates destructive changes; data in deleted fields is lost.'],
         ['📦', 'Packages', 'Install the previous package version (Class 14).'], ['🩹', 'Fix forward', 'Often faster: a small hotfix PR through the pipeline.']],
-        note: 'Production me hath se badlav mat karo — agla deploy use overwrite kar dega, aur Git ko pata bhi nahi chalega.' },
+        note: 'Production lo chetho maarpulu cheyakandi — tarvati deploy vaatini overwrite chestundi, Git ki teliyane teliyadu.' },
       { type: 'cards', title: 'Common errors — and the fix', cols: 2, cards: [
         ['⏳', 'Waiting for review… forever', 'Add yourself as a required reviewer, then Review deployments → Approve.'], ['⚡', 'Quick deploy: job not found / expired', 'Validated more than 10 days ago, or the org changed. Re-run the workflow.'],
         ['🏷️', 'fatal: No names found (git describe)', 'Create and push the <b>prod-0</b> tag first.'], ['🔒', '403 when pushing the tag', 'The release job needs <code>permissions: contents: write</code>.']] },
       { type: 'recap', title: 'Recap & homework', items: [
         ['🚀', 'Deploy on merge', 'develop → acme-dev, delta from event.before'], ['🌍', 'Environment', 'production + required reviewer'], ['⚡', 'Validate → approve → quick deploy', 'Tested once, released fast'], ['🏷️', 'Tags', 'prod-* marks what is live']],
         homework: ['Why validate first and quick deploy later, instead of deploying straight after approval?', 'What happens to the next release if a release fails?', 'Draw your pipeline from feature branch to Production.', 'Interview: how do you roll back a bad Salesforce release?'] },
-      { type: 'title', kicker: 'Release pipeline live!', title: 'Questions?', sub: 'Production me ab sirf pipeline se — tested aur approved.', tags: ['Next class → Reusable workflows, scratch orgs & the Actions capstone'] }
+      { type: 'title', kicker: 'Release pipeline live!', title: 'Questions?', sub: 'Ippudu Production ki pipeline nunchi matrame — tested, approved.', tags: ['Next class → Reusable workflows, scratch orgs & the Actions capstone'] }
     ],
     lab: {
       title: 'Deploy on merge and release with approval', time: 90,
@@ -904,15 +904,15 @@ jobs:
     mins: 120,
     topics: 'Reusable workflows with inputs, secrets and outputs, matrices, schedules, scratch-org CI, speed, security hardening and troubleshooting',
     slides: [
-      { type: 'title', kicker: 'Class 18 · Part D capstone', title: 'Reusable Pipelines & Actions Capstone', sub: 'Ek baar likho, har jagah use karo — phir poori pipeline ek saath', tags: ['♻️ Reusable', '🧮 Matrix', '🧪 Scratch CI', '🩺 Troubleshooting'] },
-      { type: 'cards', title: 'Aaj kya seekhenge? (Today’s agenda)', cols: 3, cards: [
+      { type: 'title', kicker: 'Class 18 · Part D capstone', title: 'Reusable Pipelines & Actions Capstone', sub: 'Okasari raayandi, anni chotla vaadandi — tarvata pipeline antha kalipi', tags: ['♻️ Reusable', '🧮 Matrix', '🧪 Scratch CI', '🩺 Troubleshooting'] },
+      { type: 'cards', title: 'Ee roju em nerchukuntam? (Today’s agenda)', cols: 3, cards: [
         ['♻️', 'Reusable workflows', 'One deploy file, three callers'], ['🧮', 'Matrix', 'Same job for many orgs'], ['⏰', 'Schedules', 'Nightly tests'],
         ['🧪', 'Scratch-org CI', 'A fresh org per pull request'], ['🛡️', 'Hardening', 'Permissions, pinning, owners'], ['🩺', 'Troubleshooting', 'Read, re-run, debug']] },
       { type: 'image', title: 'Write once, call many times', src: 'assets/images/reusable-workflows.svg', alt: 'pr.yml, deploy-dev.yml and release.yml call one reusable sf-deploy.yml; a separate scratch-org job creates, deploys, tests and deletes' },
       { type: 'term', title: 'A reusable workflow: sf-deploy.yml', lines: 'on:\n  workflow_call:\n    inputs:\n      from: { type: string, required: true }\n      mode: { type: string, default: validate }\n    secrets:\n      SF_JWT_KEY: { required: true }\n      SF_USERNAME: { required: true }\n      SF_CLIENT_ID: { required: true }\n    outputs:\n      job-id:\n        value: ${{ jobs.delta.outputs.job-id }}',
         side: [['📥', 'inputs', 'What changes per caller'], ['🔐', 'secrets', 'Passed in, never shared by default'], ['📤', 'outputs', 'Results back to the caller']] },
       { type: 'term', title: 'Calling it', lines: 'validate:\n  name: Validate in acme-dev\n  needs: lwc-checks\n  uses: ./.github/workflows/sf-deploy.yml\n  with:\n    from: origin/${{ github.base_ref }}\n    mode: validate\n  secrets:\n    SF_JWT_KEY: ${{ secrets.SF_JWT_KEY }}\n    SF_USERNAME: ${{ secrets.DEV_SF_USERNAME }}\n    SF_CLIENT_ID: ${{ secrets.DEV_SF_CLIENT_ID }}',
-        note: 'Job me <code>uses:</code> aaya to <code>steps:</code> nahi likhte. Check ka naam ban jaata hai: <b>Validate in acme-dev / Salesforce validate</b>.' },
+        note: 'Job lo <code>uses:</code> unte <code>steps:</code> raayam. Check peru ila avutundi: <b>Validate in acme-dev / Salesforce validate</b>.' },
       { type: 'compare', title: 'Reusable workflow vs composite action',
         left: { head: '♻️ Reusable workflow', kind: 'good', items: ['Whole jobs, with their own runner', '<code>on: workflow_call</code>', 'Can use environments and secrets', 'Up to 10 levels of nesting'] },
         right: { head: '🧱 Composite action', items: ['A few steps inside your job', '<code>action.yml</code> with <code>runs: composite</code>', 'Shares the caller’s runner', 'Good for “install sf + log in”'] } },
@@ -922,7 +922,7 @@ jobs:
         ['⏰', 'cron in UTC', '<code>30 20 * * *</code> = 02:00 IST'], ['🌿', 'Default branch only', 'The file must be on main'], ['🐢', 'Not exact', 'Busy times can delay a run'],
         ['💤', 'Auto-disabled', 'Public repos: after 60 days with no activity'], ['🖱️', 'Add workflow_dispatch', 'So you can also run it by hand'], ['🌙', 'Use for', 'Nightly tests, drift checks, backups']] },
       { type: 'term', title: 'Scratch-org CI: always clean up', lines: '- name: Create a scratch org\n  run: |\n    sf org create scratch --alias ci-scratch --duration-days 1 \\\n      --definition-file config/project-scratch-def.json \\\n      --target-dev-hub devhub --wait 15\n- name: Deploy all source\n  run: sf project deploy start --source-dir force-app --target-org ci-scratch\n- name: Run all Apex tests\n  run: sf apex run test --test-level RunLocalTests --target-org ci-scratch\n- name: Delete the scratch org\n  if: always()\n  run: sf org delete scratch --target-org ci-scratch --no-prompt',
-        note: 'Developer Dev Hub me sirf ~3 active scratch orgs. <code>if: always()</code> nahi lagaya to fail hone par org atka reh jaayega.' },
+        note: 'Developer Dev Hub lo sumaru 3 active scratch orgs matrame. <code>if: always()</code> pettakapothe fail ayinappudu org alage undipothundi.' },
       { type: 'cards', title: 'Make pipelines faster', cols: 3, cards: [
         ['🔺', 'Delta', 'Deploy only what changed'], ['🗄️', 'Cache npm', '<code>cache: npm</code> in setup-node'], ['🧩', 'Fewer plugins', 'Install only what the job uses'],
         ['🛑', 'Cancel old PR runs', '<code>concurrency</code> + <code>cancel-in-progress: true</code> for PRs only'], ['⏱️', 'timeout-minutes', 'Stop stuck jobs early'], ['🏷️', 'Opt-in heavy jobs', 'Scratch CI only on a label']] },
@@ -938,7 +938,7 @@ jobs:
       { type: 'recap', title: 'Recap & homework', items: [
         ['♻️', 'workflow_call', 'inputs, secrets, outputs'], ['🧮', 'matrix', 'One job, many orgs'], ['🧪', 'Scratch CI', 'Create, test, always delete'], ['🩺', 'Debug', 'First red step, re-run with logs']],
         homework: ['Move “install sf + log in” into a composite action and use it in sf-deploy.yml.', 'Why did the required check name change after the refactor?', 'What breaks if the scratch-org delete step has no <code>if: always()</code>?', 'Interview: walk me through your GitHub Actions pipeline from PR to Production.'] },
-      { type: 'title', kicker: 'Part D complete!', title: 'Questions?', sub: 'GitHub Actions pipeline taiyaar — ab wahi kaam Azure DevOps me.', tags: ['Next class → Azure DevOps: Boards & Repos'] }
+      { type: 'title', kicker: 'Part D complete!', title: 'Questions?', sub: 'GitHub Actions pipeline ready — ippudu ade pani Azure DevOps lo.', tags: ['Next class → Azure DevOps: Boards & Repos'] }
     ],
     lab: {
       title: 'Refactor, add scratch-org CI, and run the whole pipeline', time: 90,

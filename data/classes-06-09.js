@@ -34,17 +34,17 @@
     mins: 120,
     topics: 'Metadata types and exact names, package.xml rules and wildcards, source vs metadata format, profiles, what cannot be deployed',
     slides: [
-      { type: 'title', kicker: 'Class 6 · Metadata in depth', title: 'Metadata & package.xml', sub: 'Har cheez ka ek type aur ek exact naam hai — naam sahi, to deploy sahi', tags: ['🧱 Types', '🧾 package.xml', '🔄 Source vs metadata format'] },
-      { type: 'cards', title: 'Aaj kya seekhenge? (Today’s agenda)', cols: 3, cards: [
+      { type: 'title', kicker: 'Class 6 · Metadata in depth', title: 'Metadata & package.xml', sub: 'Prati daaniki oka type, oka exact peru untundi — peru correct aithe deploy correct', tags: ['🧱 Types', '🧾 package.xml', '🔄 Source vs metadata format'] },
+      { type: 'cards', title: 'Ee roju em nerchukuntam? (Today’s agenda)', cols: 3, cards: [
         ['🧱', 'Metadata types', 'CustomObject, ApexClass, Layout…'], ['🔤', 'Exact names', 'Type:Name, parent.child, layouts with spaces'], ['🧾', 'package.xml rules', 'types, members, *, version'],
         ['🔄', 'Two file formats', 'Source format vs metadata format'], ['⚠️', 'Gotchas', 'Profiles, standard objects, folders'], ['🚫', 'What cannot move', 'And what needs manual steps']],
-        hi: 'Class 4 aur 5 me commands chalayi. Aaj samjhenge ki andar kya ho raha hai — taaki error aaye to khud fix kar sako.' },
+        hi: 'Class 4, 5 lo commands run chesam. Ee roju lopala em jarugutundo artham chesukuntam — error vaste meere fix cheyagalagali.' },
       { type: 'compare', title: 'Quick reminder: metadata vs data',
         left: { head: '🧱 Metadata (deploy moves it)', kind: 'good', items: ['The <b>shape</b> of the org', 'Objects, fields, layouts, Apex, flows', 'Lives in files in <code>force-app</code>', 'Saved in Git'] },
         right: { head: '📄 Data (deploy does NOT move it)', items: ['The <b>records</b> in the org', 'Accounts, contacts, Delivery Orders', 'Moved with data tools (Class 11)', 'Not in Git'] },
-        note: 'Restaurant ka menu card = metadata. Aaj ke orders = data.' },
+        note: 'Restaurant menu card = metadata. Ee roju orders = data.' },
 
-      { type: 'section', kicker: 'Part 1', title: 'Metadata Types & Exact Names', sub: 'Salesforce ko har cheez ka type aur poora naam chahiye' },
+      { type: 'section', kicker: 'Part 1', title: 'Metadata Types & Exact Names', sub: 'Salesforce ki prati daani type, poorthi peru kaavali' },
       { type: 'table', title: 'The types you will use most', head: ['Type (exact spelling)', 'What it is', 'Folder in force-app/main/default', 'Example member'], rows: [
         ['<code>CustomObject</code>', 'Object', '<code>objects/</code>', '<code>Delivery_Order__c</code>'], ['<code>CustomField</code>', 'Field', '<code>objects/X/fields/</code>', '<code>Account.Delivery_Rating__c</code>'],
         ['<code>ValidationRule</code>', 'Validation rule', '<code>objects/X/validationRules/</code>', '<code>Delivery_Order__c.Fee_Not_Negative</code>'], ['<code>Layout</code>', 'Page layout', '<code>layouts/</code>', '<code>Account-Account Layout</code>'],
@@ -54,31 +54,31 @@
       { type: 'flow', title: 'Parent and child types', cols: 4, steps: [
         ['CustomObject', 'The parent'], ['CustomField', '<code>Object.Field__c</code>'], ['ValidationRule', '<code>Object.RuleName</code>'], ['ListView, RecordType…', '<code>Object.Name</code> too']],
         en: 'A child’s name is <b>Parent.Child</b> with a dot: <code>Delivery_Order__c.Delivery_Fee__c</code>. A layout is different: <b>Object-Layout Name</b> with a dash, and it can contain spaces.',
-        hi: 'Field akela nahi rehta — wo kisi object ka hai. Isliye naam me object ka naam pehle, phir dot, phir field.' },
+        hi: 'Field ontariga undadu — adi edo object ki chendinadi. Anduke mundu object peru, tarvata dot, tarvata field.' },
       { type: 'term', title: 'Never guess a name — ask the org', lines: '$ sf org list metadata --metadata-type ValidationRule\nFull Name: Delivery_Order__c.Fee_Not_Negative\n$ sf org list metadata --metadata-type Layout\nFull Name: Delivery_Order__c-Delivery Order Layout\n# folder-based types need the folder\n$ sf org list metadata --metadata-type Report --folder unfiled$public\n# spaces? put the whole thing in quotes\n$ sf project retrieve start --metadata "Layout:Delivery_Order__c-Delivery Order Layout"',
-        note: '<b>Full Name</b> column ko copy-paste karo. Typing se galti hoti hai.' },
+        note: '<b>Full Name</b> column ni copy-paste cheyyandi. Type cheste tappulu vastayi.' },
 
-      { type: 'section', kicker: 'Part 2', title: 'package.xml in Depth', sub: 'Order bill — kya pack karna hai, kitna, kaunsa version' },
+      { type: 'section', kicker: 'Part 2', title: 'package.xml in Depth', sub: 'Order bill — em pack cheyali, entha, ye version' },
       { type: 'image', title: 'package.xml = the order bill', src: 'assets/images/package-xml-bill.svg', alt: 'package.xml compared to a food order bill',
         side: [['📦', '&lt;types&gt;', 'One block per type'], ['🍛', '&lt;members&gt;', 'Each item you want'], ['🏷️', '&lt;name&gt;', 'The exact type name'], ['🔢', '&lt;version&gt;', 'API version, e.g. 62.0']] },
       { type: 'term', title: 'Reading a package.xml', lines: '<Package xmlns="http://soap.sforce.com/2006/04/metadata">\n    <types>\n        <members>Delivery_Order__c.Delivery_Fee__c</members>\n        <members>Delivery_Order__c.Delivery_Date__c</members>\n        <name>CustomField</name>\n    </types>\n    <types>\n        <members>*</members>\n        <name>ApexClass</name>\n    </types>\n    <version>62.0</version>\n</Package>',
-        note: '<code>*</code> = is type ke sab items. Ek <code>&lt;types&gt;</code> block me kai <code>&lt;members&gt;</code> ho sakte hain.' },
+        note: '<code>*</code> = ee type lo anni items. Oke <code>&lt;types&gt;</code> block lo chaala <code>&lt;members&gt;</code> undochu.' },
       { type: 'table', title: 'Wildcard * — where it works and where it does not', head: ['Type', '* works?', 'What to do'], rows: [
         ['ApexClass, ApexTrigger, Flow, LWC, PermissionSet', '✅ Yes', 'Gets all of them'], ['CustomObject', '⚠️ Custom only', 'Name standard objects: <code>Account</code>, <code>Case</code>'],
         ['Report, Dashboard, EmailTemplate, Document', '❌ No (folders)', 'Name each: <code>FolderName/ReportName</code>'], ['Profile', '⚠️ Careful', 'Only permissions for items in the same package come back'],
         ['Standard fields', '❌ No', 'Name them: <code>Account.Industry</code>']] },
       { type: 'term', title: 'Four ways to get a package.xml', lines: '# 1. write it by hand (today’s lab)\n# 2. from the files you already have\n$ sf project generate manifest --source-dir force-app --output-dir manifest --name from-source\n# 3. from chosen types\n$ sf project generate manifest --metadata ApexClass --metadata CustomObject:Delivery_Order__c\n# 4. from the whole org (big!)\n$ sf project generate manifest --from-org acme-dev --output-dir manifest --name full-org',
-        note: 'Real projects me har release ka apna manifest hota hai: <code>manifest/release-1.xml</code>.' },
+        note: 'Real projects lo prati release ki sontha manifest untundi: <code>manifest/release-1.xml</code>.' },
 
-      { type: 'section', kicker: 'Part 3', title: 'Source Format vs Metadata Format', sub: 'Ek hi cheez, do tarah ki files' },
+      { type: 'section', kicker: 'Part 3', title: 'Source Format vs Metadata Format', sub: 'Oke vishayam, rendu rakaala files' },
       { type: 'compare', title: 'Same object, two formats',
         left: { head: '📂 Source format (sf CLI, Git)', kind: 'good', items: ['<code>force-app/main/default/…</code>', 'An object is a <b>folder</b>: one file per field', '<code>Delivery_Fee__c.field-meta.xml</code>', 'Small files → easy Git diffs and merges'] },
         right: { head: '🗜️ Metadata format (Metadata API)', items: ['Used by Workbench, ANT, Change Sets', 'An object is <b>one big file</b>', '<code>objects/Delivery_Order__c.object</code>', 'Needs <code>package.xml</code> in the same zip'] },
-        hi: 'Source format = tiffin ke alag alag dabbe. Metadata format = sab ek bade dabbe me. Git ko alag dabbe pasand hain.' },
+        hi: 'Source format = tiffin lo veru veru dabbalu. Metadata format = anni oke pedda dabba lo. Git ki veru dabbalu ishtam.' },
       { type: 'term', title: 'Convert between the two', lines: '# source → metadata format (for Workbench / ANT)\n$ sf project convert source --root-dir force-app --output-dir mdapi-out\nmdapi-out/\n  package.xml\n  objects/Delivery_Order__c.object   ← one file, all fields inside\n  classes/InitiativeService.cls\n# metadata → source format (from an old project)\n$ sf project convert mdapi --root-dir mdapi-out --output-dir force-app-copy',
-        note: 'Class 8 me Workbench aur ANT isi metadata format ke zip ke saath kaam karenge.' },
+        note: 'Class 8 lo Workbench, ANT ide metadata format zip tho pani chestayi.' },
 
-      { type: 'section', kicker: 'Part 4', title: 'Gotchas from Real Projects', sub: 'Ye galtiyan sab karte hain — aap mat karna' },
+      { type: 'section', kicker: 'Part 4', title: 'Gotchas from Real Projects', sub: 'Ee tappulu andaru chestaru — meeru cheyakandi' },
       { type: 'image', title: 'Profiles are tricky — prefer permission sets', src: 'assets/images/sf-permsets-vs-profiles.jpg', alt: 'Permission sets vs profiles',
         side: [['🧩', 'Profile retrieve', 'Brings only permissions for items in the same package.xml'], ['💥', 'Profile deploy', 'Can overwrite access in the target org'], ['✅', 'Team rule', 'Give access with permission sets; keep profiles small']] },
       { type: 'image', title: 'Bring the dependencies', src: 'assets/images/sf-dependencies.jpg', alt: 'An object with its dependent fields, layout, permission set, tests and flow',
@@ -92,7 +92,7 @@
       { type: 'recap', title: 'Recap & homework', items: [
         ['🧱', 'Type:Name', 'Exact type, exact full name — copy from the org'], ['🧾', 'package.xml', 'types → members + name, then version'], ['🔄', 'Two formats', 'Source for Git; metadata for Workbench/ANT/Change Sets'], ['⚠️', 'Gotchas', 'Wildcards, standard objects, profiles, dependencies']],
         homework: ['Write a package.xml with 2 classes, 1 object and its layout.', 'Why does <code>*</code> not bring Account?', 'Name 3 things a deploy cannot move.', 'Interview: what is the difference between source and metadata format?'] },
-      { type: 'title', kicker: 'Well done!', title: 'Questions?', sub: 'Naam sahi = aadha deployment sahi.', tags: ['Next class → Environments, sandboxes & Change Sets'] }
+      { type: 'title', kicker: 'Well done!', title: 'Questions?', sub: 'Peru correct = sagam deployment correct.', tags: ['Next class → Environments, sandboxes & Change Sets'] }
     ],
     lab: {
       title: 'Write package.xml by hand and see both formats', time: 70,
@@ -131,43 +131,43 @@
     mins: 120,
     topics: 'Sandbox types and refresh, Dev → QA → UAT → Prod, deployment connections, outbound and inbound Change Sets, limits, a two-org practice',
     slides: [
-      { type: 'title', kicker: 'Class 7 · Environments', title: 'Sandboxes & Change Sets', sub: 'Kitchen kahan hai, aur khana ek kitchen se doosre tak kaise jaata hai', tags: ['🧪 Sandboxes', '🚚 Change Sets', '🔗 Deployment connections'] },
-      { type: 'cards', title: 'Aaj kya seekhenge? (Today’s agenda)', cols: 3, cards: [
+      { type: 'title', kicker: 'Class 7 · Environments', title: 'Sandboxes & Change Sets', sub: 'Kitchen ekkada undi, food oka kitchen nunchi inkoka kitchen ki ela veltundi', tags: ['🧪 Sandboxes', '🚚 Change Sets', '🔗 Deployment connections'] },
+      { type: 'cards', title: 'Ee roju em nerchukuntam? (Today’s agenda)', cols: 3, cards: [
         ['🏢', 'Environments', 'Dev, QA, UAT, Production'], ['🧪', 'Sandbox types', 'Developer, Dev Pro, Partial, Full'], ['🔄', 'Refresh', 'What happens and when'],
         ['🔗', 'Deployment connection', 'Who may send to whom'], ['🚚', 'Change Sets', 'Outbound → upload → inbound → deploy'], ['⚖️', 'Limits', 'Why teams move to Git and pipelines']],
-        hi: 'Bahut companies aaj bhi Change Sets use karti hain. Interview aur job dono me ye aana chahiye.' },
+        hi: 'Chaala companies ippatiki Change Sets vaadutunnayi. Interview ki, job ki idi telisi undali.' },
 
-      { type: 'section', kicker: 'Part 1', title: 'Environments & Sandboxes', sub: 'Production ko kabhi seedha mat chhuo' },
+      { type: 'section', kicker: 'Part 1', title: 'Environments & Sandboxes', sub: 'Production ni eppudu direct ga muttukokandi' },
       { type: 'image', title: 'Sandboxes = kitchens of different sizes', src: 'assets/images/sandbox-kitchen.svg', alt: 'Sandbox types explained as kitchen sizes',
-        note: 'Sandbox = Production ki copy, testing ke liye. Production = asli restaurant jahan customer khana kha raha hai.' },
+        note: 'Sandbox = Production copy, testing kosam. Production = customer tintunna asalu restaurant.' },
       { type: 'table', title: 'The four sandbox types', head: ['Type', 'What it copies', 'Data storage', 'Refresh every', 'Best for'], rows: [
         ['Developer', 'Metadata only', '200 MB', '1 day', 'One developer building'], ['Developer Pro', 'Metadata only', '1 GB', '1 day', 'Bigger builds, QA'],
         ['Partial Copy', 'Metadata + sample data (template)', '5 GB', '5 days', 'QA and testing'], ['Full', 'Metadata + all data', 'Same as Production', '29 days', 'UAT, staging, performance']],
-        note: 'Kitne sandboxes milenge ye edition aur licence par depend karta hai — Setup → Sandboxes me dekho.' },
+        note: 'Enni sandboxes vastayo edition, licence meeda aadharapadi untundi — Setup → Sandboxes lo chudandi.' },
       { type: 'flow', title: 'A typical path to Production', cols: 4, steps: [
         ['🧑‍💻 Dev sandboxes', 'Developer / Dev Pro — build'], ['🧪 QA', 'Dev Pro / Partial — testers'], ['👔 UAT', 'Partial / Full — business users'], ['🏭 Production', 'Real users, real data']],
-        hi: 'Har step ek checkpoint hai. Bug jitna pehle pakdo, utna sasta.' },
+        hi: 'Prati step oka checkpoint. Bug ni entha mundu pattukunte antha chavaka.' },
       { type: 'cards', title: 'Sandbox facts you must know', cols: 3, cards: [
         ['🔐', 'Login', '<b>test.salesforce.com</b>, or the sandbox’s My Domain URL'], ['👤', 'Username', 'Gets a suffix: <code>ravi@acme.com.qa</code>'], ['✉️', 'Emails', 'User emails get <code>.invalid</code> so customers are not emailed'],
         ['♻️', 'Refresh', 'Replaces everything in the sandbox — commit your work first!'], ['📅', 'Refresh limits', 'Developer: daily · Full: every 29 days'], ['🧪', 'CLI', '<code>sf org login web --instance-url https://test.salesforce.com</code>']] },
 
-      { type: 'section', kicker: 'Part 2', title: 'Change Sets Step by Step', sub: 'Salesforce ka built-in delivery system — sirf clicks' },
+      { type: 'section', kicker: 'Part 2', title: 'Change Sets Step by Step', sub: 'Salesforce built-in delivery system — clicks matrame' },
       { type: 'flow', title: 'The Change Set journey', cols: 6, steps: [
         ['1. Connection', 'Target allows inbound'], ['2. Outbound', 'Create in source'], ['3. Add', 'Components + dependencies'], ['4. Upload', 'Send to target'], ['5. Validate', 'In target, with tests'], ['6. Deploy', 'Or Quick Deploy']],
         en: 'Change Sets only work between orgs connected to the same Production org: Production and its sandboxes.',
-        hi: 'Sirf ek hi company ke orgs ke beech. Free Developer org me Change Sets nahi milte — isliye lab me CLI track bhi hai.' },
+        hi: 'Oke company orgs madhya matrame. Free Developer org lo Change Sets undavu — anduke lab lo CLI track kuda undi.' },
       { type: 'compare', title: 'Outbound vs inbound',
         left: { head: '📤 Outbound (in the source org)', items: ['Setup → <b>Outbound Change Sets</b>', 'New → name + description', 'Add components → View/Add Dependencies', 'Upload → choose the target'] },
         right: { head: '📥 Inbound (in the target org)', kind: 'good', items: ['Setup → <b>Inbound Change Sets</b>', 'Can take a few minutes to arrive', '<b>Validate</b> first, choose a test option', '<b>Deploy</b>, then check Deployment Status'] } },
       { type: 'cards', title: 'Deployment connection — permission to deliver', cols: 3, cards: [
         ['🎯', 'Set in the TARGET org', 'Setup → Deployment Settings'], ['✏️', 'Edit the source org row', 'Tick <b>Allow Inbound Changes</b> → Save'], ['➡️', 'One direction', 'QA → UAT allowed does not mean UAT → QA']],
-        note: 'Jis restaurant me khana pahunchna hai, wahi gate kholta hai.' },
+        note: 'Food ye restaurant ki cheralo, aa restaurant ye gate terustundi.' },
       { type: 'image', title: 'Do not forget the dependencies', src: 'assets/images/sf-dependencies.jpg', alt: 'Object with its dependent components',
         side: [['🔗', 'View/Add Dependencies', 'Shows what your components need'], ['📐', 'Layouts, permission sets', 'Often forgotten'], ['❌', 'Missing one?', 'The deploy fails in the target']] },
       { type: 'table', title: 'Test options when you deploy', head: ['Option', 'What runs', 'When'], rows: [
         ['Default', 'Production: local tests if Apex is included. Sandbox: none', 'Most of the time'], ['Run local tests', 'All tests except managed packages', 'Production releases'],
         ['Run all tests', 'Every test, managed too', 'Rarely: slow'], ['Run specified tests', 'Only the tests you name; each class needs 75%', 'Small, quick releases']],
-        note: 'Production me Apex hai to 75% coverage chahiye, aur saare tests pass hone chahiye.' },
+        note: 'Production lo Apex unte 75% coverage kaavali, anni tests pass avvali.' },
       { type: 'compare', title: 'Change Sets: good and bad',
         left: { head: '👍 Good', kind: 'good', items: ['No tools to install', 'Admins already know clicks', 'Validate + Quick Deploy', 'History in Deployment Status'] },
         right: { head: '👎 Limits', kind: 'bad', items: ['Only related orgs, no Developer orgs', 'Cannot delete components', 'Max 10,000 files; locked after upload (clone it)', 'No Git history, no automation, no easy rollback'] } },
@@ -175,7 +175,7 @@
         ['Who', 'Admins, clicks', 'Developers and pipelines'], ['Repeat for next org', 'Build again or clone', 'Same command, new <code>--target-org</code>'],
         ['History', 'Only in the org', 'Every change in Git'], ['Deletes', '❌ Manual', '✅ destructiveChanges'], ['Any two orgs', '❌ Related only', '✅ Yes']] },
 
-      { type: 'section', kicker: 'Part 3', title: 'Real Project Tips', sub: 'Jo kitaab me nahi likha' },
+      { type: 'section', kicker: 'Part 3', title: 'Real Project Tips', sub: 'Pustakam lo raayani vishayalu' },
       { type: 'cards', title: 'How teams use Change Sets well', cols: 3, cards: [
         ['🏷️', 'Clear names', '<code>REL-1.2 Delivery Order</code> + a description'], ['📋', 'Component list', 'Keep a sheet of what goes in, and why'], ['✅', 'Validate early', 'Validate days before, Quick Deploy in the release window'],
         ['🕘', 'Quiet hours', 'Deploy when users are not busy'], ['🧾', 'Manual steps', 'Write the pre and post steps down'], ['🌿', 'Still use Git', 'Retrieve and commit, so you have history']] },
@@ -184,11 +184,11 @@
         ['🧪', 'Code coverage below 75%', 'Add or fix tests in the source, upload again'], ['🔒', 'Cannot edit an uploaded set', 'Clone it'], ['❓', 'Component type not listed', 'Not supported by Change Sets: do it by hand or with the CLI']] },
       { type: 'flow', title: 'No sandbox? Today’s lab does the same move with the CLI', cols: 4, steps: [
         ['acme-dev', 'Your first Developer org'], ['manifest/delivery.xml', 'The “change set” list'], ['--dry-run', 'Like Validate'], ['acme-prod', 'Your second Developer org']],
-        hi: 'Logic same hai: kya bhejna hai (list), pehle check (validate), phir deploy.' },
+        hi: 'Logic okate: em pampali (list), mundu check (validate), tarvata deploy.' },
       { type: 'recap', title: 'Recap & homework', items: [
         ['🧪', '4 sandbox types', 'Developer, Dev Pro, Partial, Full'], ['🔗', 'Target allows inbound', 'Deployment Settings'], ['🚚', 'Outbound → inbound', 'Add dependencies, validate, deploy'], ['⚖️', 'Limits', 'No deletes, related orgs only, no Git']],
         homework: ['Which sandbox would you pick for UAT, and why?', 'Why can a Developer org not use Change Sets?', 'What do you do when you forgot a field in an uploaded change set?', 'Interview: Change Sets vs CLI — when would you use each?'] },
-      { type: 'title', kicker: 'Great!', title: 'Questions?', sub: 'Change Sets samajh gaye — ab dekhte hain Workbench aur ANT.', tags: ['Next class → Workbench & ANT Migration Tool'] }
+      { type: 'title', kicker: 'Great!', title: 'Questions?', sub: 'Change Sets artham ayyayi — ippudu Workbench, ANT chuddam.', tags: ['Next class → Workbench & ANT Migration Tool'] }
     ],
     lab: {
       title: 'Move Delivery Order from one org to another', time: 70,
@@ -254,12 +254,12 @@ sf.prod.sessionId = paste the Access Token of acme-prod`;
     mins: 120,
     topics: 'Workbench login, explore, SOQL, retrieve and deploy zips; ANT build.xml, build.properties, retrieve, validate, deploy; choosing a tool',
     slides: [
-      { type: 'title', kicker: 'Class 8 · The classic tools', title: 'Workbench & ANT', sub: 'Purane projects me ye tools milenge — samajhna zaroori hai', tags: ['🧰 Workbench', '🐜 ANT', '🗜️ Metadata zip'] },
+      { type: 'title', kicker: 'Class 8 · The classic tools', title: 'Workbench & ANT', sub: 'Paatha projects lo ee tools kanipistayi — artham chesukovadam avasaram', tags: ['🧰 Workbench', '🐜 ANT', '🗜️ Metadata zip'] },
       { type: 'cards', title: 'Where these tools fit', cols: 4, cards: [
         ['🚚', 'Change Sets', 'Clicks, related orgs only (Class 7)'], ['🧰', 'Workbench', 'Browser, any org, zip files'], ['🐜', 'ANT Migration Tool', 'Scripts, retired in Spring ’24'], ['⌨️', 'Salesforce CLI', 'Modern, Git, pipelines (Classes 4–5)']],
-        hi: 'Sab tools andar se ek hi cheez use karte hain: Metadata API. Bas tareeka alag hai.' },
+        hi: 'Anni tools lopala oke daanni vaadatayi: Metadata API. Paddhati matrame veru.' },
 
-      { type: 'section', kicker: 'Part 1', title: 'Workbench', sub: 'Browser me Salesforce ka Swiss army knife' },
+      { type: 'section', kicker: 'Part 1', title: 'Workbench', sub: 'Browser lo Salesforce ki Swiss army knife' },
       { type: 'cards', title: 'What is Workbench?', cols: 3, cards: [
         ['🌐', 'A website', '<b>workbench.developerforce.com</b> — nothing to install'], ['🔌', 'Uses Salesforce APIs', 'Metadata, SOAP, REST, Bulk'], ['⚠️', 'Not an official product', 'Community tool, no Salesforce support'],
         ['🚚', 'Any two orgs', 'Retrieve from one, deploy to another'], ['🔎', 'Query and explore', 'SOQL, objects, fields, REST Explorer'], ['🛑', 'Careful in Production', 'It can change and delete data']] },
@@ -271,35 +271,35 @@ sf.prod.sessionId = paste the Access Token of acme-prod`;
       { type: 'flow', title: 'Retrieve: package.xml in, zip out', cols: 5, steps: [
         ['migration → Retrieve', ''], ['Unpackaged Manifest', 'Choose your package.xml'], ['Single Package ✔', 'Files at the top of the zip'], ['Next → Retrieve', 'Wait for it'], ['Download ZIP', 'Save the file']] },
       { type: 'term', title: 'Inside the zip: metadata format', lines: 'delivery.zip\n  package.xml\n  objects/\n    Delivery_Order__c.object        ← fields + rule inside\n  layouts/\n    Delivery_Order__c-Delivery Order Layout.layout',
-        note: 'Class 6 yaad karo: Workbench <b>metadata format</b> deta hai — ek object = ek badi file.' },
+        note: 'Class 6 gurtu chesukondi: Workbench <b>metadata format</b> istundi — oka object = oka pedda file.' },
       { type: 'table', title: 'Deploy options in Workbench', head: ['Option', 'Means'], rows: [
         ['<b>Check Only</b>', 'Validate: run everything, save nothing'], ['<b>Rollback On Error</b>', 'One failure = nothing is saved (always on in Production)'], ['<b>Single Package</b>', 'package.xml is at the top of the zip'],
         ['<b>Test Level</b>', 'NoTestRun (not Production with Apex), RunSpecifiedTests, RunLocalTests, RunAllTestsInOrg'], ['<b>Purge On Delete</b>', 'Deleted items skip the Recycle Bin']] },
       { type: 'cards', title: 'Common Workbench errors', cols: 3, cards: [
         ['🗜️', 'No package.xml found', 'package.xml is inside a folder: tick/untick Single Package to match the zip'], ['🔑', 'INVALID_SESSION_ID', 'Session expired: log out and log in again'], ['🧩', 'Field does not exist', 'A dependency is missing from the zip']] },
 
-      { type: 'section', kicker: 'Part 2', title: 'ANT Migration Tool', sub: 'Scripts se deployment — pipelines ka purana roop' },
+      { type: 'section', kicker: 'Part 2', title: 'ANT Migration Tool', sub: 'Scripts tho deployment — pipelines ki paatha roopam' },
       { type: 'cards', title: 'ANT in one slide', cols: 3, cards: [
         ['☕', 'Java + Apache Ant', 'Plus <code>ant-salesforce.jar</code> from Salesforce'], ['📜', 'build.xml', 'Targets: retrieve, validate, deploy'], ['🔑', 'build.properties', 'Where to log in — keep it secret'],
         ['🪦', 'Retired in Spring ’24', 'Still runs, no updates after API 59, no support'], ['🏚️', 'Why learn it?', 'Old projects and CI jobs still use it'], ['➡️', 'Move to the CLI', 'Salesforce’s advice for every team']] },
       { type: 'term', title: 'build.xml — the recipe', lines: buildXml.split('\n').slice(0, 14).join('\n') + '\n    …',
-        note: '<code>sf:retrieve</code> aur <code>sf:deploy</code> = ANT ke Salesforce tasks. Har <code>target</code> = ek command.' },
+        note: '<code>sf:retrieve</code>, <code>sf:deploy</code> = ANT lo Salesforce tasks. Prati <code>target</code> = oka command.' },
       { type: 'term', title: 'Log in safely: use the CLI’s token', lines: '# get the access token and URL of an org you are logged in to\n$ sf org display --target-org acme-dev\nAccess Token   00Dxx0000001gPL!AQ4AQ…\nInstance Url   https://acme-dev.develop.my.salesforce.com\n# paste them into build.properties as sessionId + serverurl\n# old way: password + security token (being retired)',
         side: [['🙈', 'Secret', 'Add build.properties to .gitignore'], ['⏰', 'Tokens expire', 'Run sf org display again'], ['🚫', 'Password login', 'Salesforce retires SOAP login() in Summer ’27']] },
       { type: 'term', title: 'Run it', lines: '$ ant retrieve\nretrieve:\n[sf:retrieve] Request Status: Succeeded\nBUILD SUCCESSFUL\n$ ant validate\n[sf:deploy] Request Status: Succeeded\nBUILD SUCCESSFUL\n$ ant deploy\nBUILD SUCCESSFUL   Total time: 14 seconds',
-        note: 'Pehle Jenkins jaise CI tools yahi <code>ant deploy</code> chalate the. Aaj pipeline <code>sf project deploy start</code> chalati hai.' },
+        note: 'Inthaku mundu Jenkins laanti CI tools ide <code>ant deploy</code> run chesevi. Ippudu pipeline <code>sf project deploy start</code> run chestundi.' },
       { type: 'table', title: 'ANT → CLI translation', head: ['ANT', 'Salesforce CLI'], rows: [
         ['<code>&lt;sf:retrieve unpackaged="package.xml"&gt;</code>', '<code>sf project retrieve start --manifest package.xml</code>'], ['<code>&lt;sf:deploy checkOnly="true"&gt;</code>', '<code>sf project deploy validate</code> or <code>--dry-run</code>'],
         ['<code>&lt;sf:deploy&gt;</code>', '<code>sf project deploy start</code>'], ['<code>testLevel="RunLocalTests"</code>', '<code>--test-level RunLocalTests</code>'], ['<code>&lt;sf:deployRecentValidation&gt;</code>', '<code>sf project deploy quick --job-id</code>']] },
 
-      { type: 'section', kicker: 'Part 3', title: 'Choosing a Tool', sub: 'Kaunsa tool, kab' },
+      { type: 'section', kicker: 'Part 3', title: 'Choosing a Tool', sub: 'Ye tool, eppudu' },
       { type: 'table', title: 'Four ways to deploy', head: ['', 'Change Sets', 'Workbench', 'ANT', 'Salesforce CLI'], rows: [
         ['Any two orgs', '❌', '✅', '✅', '✅'], ['Scripts / pipelines', '❌', '❌', '⚠️ Legacy', '✅'], ['Deletes', '❌', '✅ zip', '✅', '✅'],
         ['Files in Git', '❌', '❌', '✅', '✅ source format'], ['Supported', '✅ Salesforce', '⚠️ Community', '❌ Retired', '✅ Salesforce']] },
       { type: 'recap', title: 'Recap & homework', items: [
         ['🧰', 'Workbench', 'Browser, any org, metadata zip, Check Only'], ['🐜', 'ANT', 'build.xml targets, retired, still found at work'], ['🔑', 'Secrets', 'Tokens in build.properties, never in Git'], ['⌨️', 'Today’s choice', 'The CLI for anything new']],
         homework: ['Retrieve your Class 5 Apex classes with Workbench and look at the zip.', 'Which Workbench option makes a deploy a validation?', 'Why did Salesforce retire ANT, and what replaces it?', 'Interview: how would you move a project from ANT to the CLI?'] },
-      { type: 'title', kicker: 'Nice work!', title: 'Questions?', sub: 'Ab aap purana aur naya — dono tareeke jaante ho.', tags: ['Next class → Deploy safely: tests, validate & quick deploy'] }
+      { type: 'title', kicker: 'Nice work!', title: 'Questions?', sub: 'Ippudu meeku paatha, kotta — rendu paddhatulu telusu.', tags: ['Next class → Deploy safely: tests, validate & quick deploy'] }
     ],
     lab: {
       title: 'Same release, two classic tools', time: 80,
@@ -370,14 +370,14 @@ sf.prod.sessionId = paste the Access Token of acme-prod`;
     mins: 120,
     topics: 'Apex and Flow for DevOps, test levels and 75% coverage, validate and quick deploy, dry run, deploy jobs, destructive changes',
     slides: [
-      { type: 'title', kicker: 'Class 9 · Safe releases', title: 'Deploy Safely', sub: 'Tests, validate, quick deploy aur safe delete — Production ko bachao', tags: ['🧪 Tests', '✅ Validate', '⚡ Quick deploy', '🗑️ Destructive changes'] },
-      { type: 'cards', title: 'Aaj kya seekhenge? (Today’s agenda)', cols: 3, cards: [
+      { type: 'title', kicker: 'Class 9 · Safe releases', title: 'Deploy Safely', sub: 'Tests, validate, quick deploy, safe delete — Production ni kaapadandi', tags: ['🧪 Tests', '✅ Validate', '⚡ Quick deploy', '🗑️ Destructive changes'] },
+      { type: 'cards', title: 'Ee roju em nerchukuntam? (Today’s agenda)', cols: 3, cards: [
         ['⚙️', 'Apex & Flow', 'What DevOps needs to know'], ['🧪', 'Tests & coverage', '75% rule, test levels'], ['✅', 'Validate', 'Check everything, save nothing'],
         ['⚡', 'Quick deploy', 'Release in seconds'], ['📋', 'Deploy jobs', 'report, resume, cancel'], ['🗑️', 'Delete safely', 'destructiveChanges.xml']] },
       { type: 'image', title: 'Why: find problems early', src: 'assets/images/sf-shift-left.jpg', alt: 'Cost of a bug from laptop to production',
-        hi: 'Laptop par bug = 5 minute. Production me bug = customer naraz, manager naraz, raat ko call.' },
+        hi: 'Laptop lo bug = 5 nimushalu. Production lo bug = customer ki kopam, manager ki kopam, raatri call.' },
 
-      { type: 'section', kicker: 'Part 1', title: 'Apex, Flows & Tests', sub: 'Code aur automation — dono metadata hain' },
+      { type: 'section', kicker: 'Part 1', title: 'Apex, Flows & Tests', sub: 'Code, automation — rendu metadata ne' },
       { type: 'image', title: 'Apex vs Flow for DevOps', src: 'assets/images/sf-apex-flow-devops.jpg', alt: 'Flow vs Apex for DevOps learners',
         side: [['⚙️', 'Apex', 'Code: classes and triggers. Needs tests.'], ['🔀', 'Flow', 'Automation by clicks. Saved as a <code>Flow</code> file with versions.'], ['📦', 'Both', 'Metadata: retrieve, commit, deploy']] },
       { type: 'cards', title: 'The test rules for Production', cols: 3, cards: [
@@ -387,12 +387,12 @@ sf.prod.sessionId = paste the Access Token of acme-prod`;
         ['<code>NoTestRun</code>', 'Nothing', 'Sandboxes and Developer orgs only'], ['<code>RunSpecifiedTests</code>', 'Tests you name; each class in the deploy needs 75%', 'Small, fast releases'],
         ['<code>RunLocalTests</code>', 'All your tests (not managed packages)', 'Production — the default there when Apex is included'], ['<code>RunAllTestsInOrg</code>', 'Every test in the org', 'Rarely: slow']] },
       { type: 'term', title: 'Run tests from the CLI', lines: '$ sf apex run test --test-level RunLocalTests --code-coverage --result-format human --wait 10\nOutcome           Passed\nTests Ran         2\nPass Rate         100%\nOrg Wide Coverage 100%\n# just one class\n$ sf apex run test --class-names InitiativeServiceTest --result-format human --wait 10',
-        note: 'Deploy se pehle khud test chalao. Pipeline bhi yahi karegi (Class 16).' },
+        note: 'Deploy ki mundu meere tests run cheyyandi. Pipeline kuda ide chestundi (Class 16).' },
       { type: 'cards', title: 'Flows in deployments', cols: 3, cards: [
         ['🔢', 'Versions', 'Each save makes a new version; deploy sends the one in your file'], ['💤', 'Inactive in Production', 'Flows arrive inactive unless “Deploy processes and flows as active” is on'], ['🧪', 'That setting', 'Then Salesforce also checks flow test coverage'],
         ['🔁', 'Retrieve after editing', 'Flows are often changed by admins in Setup'], ['🗑️', 'Old versions', 'Clean up inactive versions in Setup'], ['📋', 'Post step', 'Activate the flow if it arrived inactive']] },
 
-      { type: 'section', kicker: 'Part 2', title: 'Validate & Quick Deploy', sub: 'Pehle check, phir seconds me release' },
+      { type: 'section', kicker: 'Part 2', title: 'Validate & Quick Deploy', sub: 'Mundu check, tarvata seconds lo release' },
       { type: 'flow', title: 'The safe path to Production', cols: 6, steps: [
         ['Preview', 'What will go?'], ['Validate', 'Tests run, nothing saved'], ['Read', 'Fix every failure'], ['Quick deploy', 'Same job, seconds'], ['Verify', 'Smoke test the org'], ['Monitor', 'Watch errors and users']] },
       { type: 'term', title: 'Validate, then quick deploy', lines: '$ sf project deploy validate --manifest manifest/release-1.xml --target-org acme-prod --test-level RunLocalTests\nStatus: Succeeded\nSuccessfully validated the deployment (0Afxx00000ABCDE).\nRun "sf project deploy quick --job-id 0Afxx00000ABCDE" to execute this deploy.\n$ sf project deploy quick --job-id 0Afxx00000ABCDE --target-org acme-prod\nStatus: Succeeded',
@@ -403,14 +403,14 @@ sf.prod.sessionId = paste the Access Token of acme-prod`;
         left: { head: 'sf project deploy start --dry-run', items: ['Check-only deploy', 'Any test level, even NoTestRun', 'Quick check while you work', 'No quick deploy afterwards'] },
         right: { head: 'sf project deploy validate', kind: 'good', items: ['Check-only deploy', 'Must run tests', 'Before a release', 'Gives a job ID for quick deploy'] } },
       { type: 'term', title: 'Long deploys: work with the job', lines: '# start and get the job ID back straight away\n$ sf project deploy start --manifest manifest/release-1.xml --async\nJob ID: 0Afxx00000FGHIJ\n$ sf project deploy report --job-id 0Afxx00000FGHIJ\n$ sf project deploy resume --job-id 0Afxx00000FGHIJ\n$ sf project deploy cancel --job-id 0Afxx00000FGHIJ',
-        note: 'Production deploy 30 minute bhi le sakta hai. Terminal band ho gaya? <code>resume</code> se wapas judo.' },
+        note: 'Production deploy ki 30 nimushalu kuda pattochu. Terminal close ayyinda? <code>resume</code> tho malli connect avvandi.' },
 
-      { type: 'section', kicker: 'Part 3', title: 'Delete Safely', sub: 'File delete karne se org me delete nahi hota' },
+      { type: 'section', kicker: 'Part 3', title: 'Delete Safely', sub: 'File delete chesthe org lo delete avvadu' },
       { type: 'cards', title: 'Why deleting is special', cols: 3, cards: [
         ['📁', 'Delete a file locally', 'The org still has it'], ['🧾', 'destructiveChanges.xml', 'A package.xml that lists what to delete'], ['🔍', 'Check first', '“Where is this used?” — delete references first'],
         ['💥', 'Fields = data', 'Deleting a field deletes its data'], ['♻️', 'Undo window', 'Deleted fields can be restored for 15 days'], ['🧪', 'Try it in a sandbox first', 'Never test deletes in Production']] },
       { type: 'term', title: 'Delete a class with the CLI', lines: '# manifest/delete/destructiveChanges.xml\n<Package xmlns="http://soap.sforce.com/2006/04/metadata">\n    <types>\n        <members>OldHelper</members>\n        <name>ApexClass</name>\n    </types>\n</Package>\n# manifest/delete/package.xml has only <version>62.0</version>\n$ sf project deploy start --manifest manifest/delete/package.xml --post-destructive-changes manifest/delete/destructiveChanges.xml\nDeleted  OldHelper  ApexClass',
-        note: 'Shortcut: <code>sf project delete source --metadata ApexClass:OldHelper</code> — org aur laptop dono se delete.' },
+        note: 'Shortcut: <code>sf project delete source --metadata ApexClass:OldHelper</code> — org, laptop rendu chotla delete.' },
       { type: 'compare', title: 'Pre or post destructive changes?',
         left: { head: '⬅️ --pre-destructive-changes', items: ['Delete first, then deploy', 'When the old item blocks the new one', 'Example: remove a field before adding one with the same name'] },
         right: { head: '➡️ --post-destructive-changes', kind: 'good', items: ['Deploy first, then delete', 'Most common', 'Example: deploy a trigger that no longer calls OldHelper, then delete OldHelper'] } },
@@ -420,7 +420,7 @@ sf.prod.sessionId = paste the Access Token of acme-prod`;
       { type: 'recap', title: 'Recap & homework', items: [
         ['🧪', '75% + all pass', 'RunLocalTests for Production'], ['✅', 'validate → quick', 'Tests once, release in seconds'], ['📋', 'Jobs', 'report, resume, cancel with --job-id'], ['🗑️', 'destructiveChanges', 'Pre or post, check usage first']],
         homework: ['What is the difference between --dry-run and validate?', 'Which test level would you use for a Production release, and why?', 'How do you delete an Apex class from Production?', 'Interview: your validation passed yesterday. Can you quick deploy today? What could stop you?'] },
-      { type: 'title', kicker: 'Safe release done!', title: 'Questions?', sub: 'Ab aap Production me safely deploy kar sakte ho.', tags: ['Next class → Branching strategy & merge conflicts'] }
+      { type: 'title', kicker: 'Safe release done!', title: 'Questions?', sub: 'Ippudu meeru Production ki safe ga deploy cheyagalaru.', tags: ['Next class → Branching strategy & merge conflicts'] }
     ],
     lab: {
       title: 'A safe release: validate, quick deploy, delete', time: 75,
