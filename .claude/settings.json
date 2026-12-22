@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(node .claude/hooks/check-data.js:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(npm run test:unit:*)",
+      "Bash(npm run lint:*)",
+      "Bash(npm run prettier:verify:*)",
+      "PowerShell(powershell -ExecutionPolicy Bypass -File serve.ps1:*)"
+    ],
+    "ask": [
+      "Bash(git push:*)",
+      "PowerShell(git push:*)",
+      "Bash(sf project deploy:*)",
+      "PowerShell(sf project deploy:*)",
+      "PowerShell(.\\scripts\\deploy-to-org.ps1:*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(**/*.key)",
+      "Read(**/server.key)",
+      "Read(./.sf/**)",
+      "Read(./.sfdx/**)",
+      "Read(./acme-salesforce/.sf/**)",
+      "Read(./acme-salesforce/.sfdx/**)",
+      "Edit(./assets/legacy-day-ids.js)",
+      "Bash(node scripts/bump-days:*)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/check-data.js\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}
