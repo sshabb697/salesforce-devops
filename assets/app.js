@@ -138,7 +138,7 @@
           <div class="concept"><h4>❓ Quick quiz</h4><p>Instant feedback with explanations.</p></div>
           <div class="concept"><h4>🧪 Lab</h4><p>Step-by-step practice with a checklist, a way to verify it and a stretch challenge.</p></div>
         </div>
-        <div class="callout ok">🎓 <b>New: classes with slides and step-by-step labs.</b> Classes 1–28 are ready: foundations, VS Code & CLI, Change Sets, Workbench, ANT, safe deploys, branching, scratch orgs, JWT, quality gates, delta deploys, GitHub Actions and Azure DevOps pipelines, Copado, Flosum, DevOps Center, Gearset, release management, security and AI in DevOps. <a href="#classes"><b>Open the classes →</b></a></div>
+        <div class="callout ok">🎓 <b>New: classes with slides and step-by-step labs.</b> All 30 classes are ready: foundations, VS Code & CLI, Change Sets, Workbench, ANT, safe deploys, branching, scratch orgs, JWT, quality gates, delta deploys, GitHub Actions and Azure DevOps pipelines, Copado, Flosum, DevOps Center, Gearset, release management, security and AI in DevOps, and a capstone with demo and interview prep. <a href="#classes"><b>Open the classes →</b></a></div>
         <div class="callout info">🛠️ <b>New here? Start small:</b> build one tiny app with six tools. <a href="#build"><b>Build It 6 Ways →</b></a></div>
         <div class="callout ok">📦 <b>Shared sample app:</b> <code>acme-salesforce/</code> is a ready DX project (Project__c, Apex, LWC, Flow, CI starters).
           Use one app across CLI → GitHub → Azure DevOps → Copado.
@@ -402,7 +402,7 @@
     main.innerHTML = `<h1>🎓 Classes</h1>
       <div class="card"><p>Each class has <b>slides</b> for teaching (about 1 hour) and a <b>step-by-step lab</b> for practice (about 1 hour).
         Present the slides with the arrow keys, or press <b>F</b> for full screen.</p>
-        <div class="callout info">${ready.length} of ${classes.length} classes are ready. The others will be added in batches. Until then, use the matching lessons in the side menu.</div></div>
+        <div class="callout info">${ready.length === classes.length ? `All ${classes.length} classes are ready.` : `${ready.length} of ${classes.length} classes are ready. The others will be added in batches. Until then, use the matching lessons in the side menu.`}</div></div>
       ${[...new Set(classes.map(c => c.part))].map(p => `<div class="card class-list"><h2>${esc(p)}</h2>${classes.filter(c => c.part === p).map(c => `
         <div class="class-row ${c.slides ? 'ready' : ''} ${classDone(c) ? 'done' : ''}"><span class="n">${classDone(c) ? '✓' : c.id}</span>
           <div><b>${c.slides ? `<a href="#class-${c.id}">Class ${c.id}: ${esc(c.title)}</a>` : `Class ${c.id}: ${esc(c.title)}`}</b><br><small>${esc(c.topics)}</small></div>
