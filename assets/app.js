@@ -139,6 +139,7 @@
           <div class="concept"><h4>🧪 Lab</h4><p>Step-by-step practice with a checklist, a way to verify it and a stretch challenge.</p></div>
         </div>
         <div class="callout ok">🎓 <b>New: classes with slides and step-by-step labs.</b> All 30 classes are ready: foundations, VS Code & CLI, Change Sets, Workbench, ANT, safe deploys, branching, scratch orgs, JWT, quality gates, delta deploys, GitHub Actions and Azure DevOps pipelines, Copado, Flosum, DevOps Center, Gearset, release management, security and AI in DevOps, and a capstone with demo and interview prep. <a href="#classes"><b>Open the classes →</b></a></div>
+        <div class="callout info">🧩 <b>New: Concept Cards.</b> Objects, fields, permission sets, Git, deploys and pipelines explained in one picture each. <a href="#concepts"><b>Open the cards →</b></a></div>
         <div class="callout info">🛠️ <b>New here? Start small:</b> build one tiny app with six tools. <a href="#build"><b>Build It 6 Ways →</b></a></div>
         <div class="callout ok">📦 <b>Shared sample app:</b> <code>acme-salesforce/</code> is a ready DX project (Project__c, Apex, LWC, Flow, CI starters).
           Use one app across CLI → GitHub → Azure DevOps → Copado.
@@ -679,6 +680,67 @@
     renderDiagrams();
   }
 
+  // ---------- concept cards (data/concepts.js) ----------
+  function conceptsHome() {
+    const cc = COURSE.concepts;
+    if (!cc) return home();
+    const byId = id => cc.cards.find(c => c.id === id);
+    main.innerHTML = `<div class="eyebrow">Explained in pictures</div><h1>🧩 Concept Cards</h1>
+      <div class="card"><p>${cc.intro}</p></div>
+      ${cc.sections.map(s => `<h2>${esc(s.title)}</h2><div class="cc-index">${s.ids.map(byId).filter(Boolean).map(c => `
+        <a class="cc-tile" href="#concept-${c.id}"><span class="cc-tile-icon">${c.icon}</span><b>${esc(c.title)}</b><small>${esc(c.sub)}</small>
+          <span class="cc-dots">${c.groups.map(([, , col]) => `<i style="background:${col}"></i>`).join('')}</span></a>`).join('')}</div>`).join('')}`;
+    renderNav(0);
+  }
+
+  function conceptView(id) {
+    const cc = COURSE.concepts;
+    const c = cc && cc.cards.find(x => x.id === id);
+    if (!c) return conceptsHome();
+    const order = cc.sections.flatMap(s => s.ids);
+    const i = order.indexOf(id), prev = cc.cards.find(x => x.id === order[i - 1]), next = cc.cards.find(x => x.id === order[i + 1]);
+    const groups = Object.fromEntries(c.groups.map(([k, label, col]) => [k, { label, col }]));
+    const items = [...c.flow, ...c.chips];
+    const g = it => groups[it.g] || { label: '', col: 'var(--brand)' };
+    main.innerHTML = `<div class="cc">
+      <div class="cc-kicker">${esc(c.kicker)}</div>
+      <h1 class="cc-title">${esc(c.title)}</h1>
+      <p class="cc-sub">${esc(c.sub)}</p>
+      <section class="cc-panel">
+        <div class="cc-label">${esc(c.flowTitle)}</div>
+        <div class="cc-flow" style="--n:${c.flow.length}">${c.flow.map((it, k) => `
+          <button class="cc-box" data-i="${k}" style="--c:${g(it).col}"><span class="cc-ic">${it.i}</span><b>${esc(it.t)}</b><small>${esc(it.s)}</small></button>`).join('')}</div>
+        <div class="cc-rail"><span class="cc-pill">${esc(c.pill)}</span></div>
+        <div class="cc-legend">${c.groups.map(([, label, col]) => `<span><i style="background:${col}"></i>${esc(label)}</span>`).join('')}</div>
+      </section>
+      <section class="cc-panel cc-detail" id="ccDetail" aria-live="polite"></section>
+      <div class="cc-label cc-label-out">${esc(c.chipsTitle)}</div>
+      <div class="cc-chips">${c.chips.map((it, k) => `
+        <button class="cc-chip" data-i="${c.flow.length + k}" style="--c:${g(it).col}"><b>${esc(it.t)}</b><small>${esc(g(it).label)}</small></button>`).join('')}</div>
+      <p class="cc-foot">💡 ${esc(c.tip)}</p>
+      <div class="cc-nav">${prev ? `<a class="btn secondary" href="#concept-${prev.id}">← ${esc(prev.title)}</a>` : '<span></span>'}
+        <a class="btn secondary" href="#concepts">All cards</a>
+        ${next ? `<a class="btn" href="#concept-${next.id}">${esc(next.title)} →</a>` : '<span></span>'}</div>
+    </div>`;
+    const detail = $('#ccDetail', main);
+    const show = k => {
+      const it = items[k], gr = g(it);
+      main.querySelectorAll('[data-i]').forEach(b => b.classList.toggle('on', +b.dataset.i === k));
+      detail.style.setProperty('--c', gr.col);
+      detail.innerHTML = `<div class="cc-dhead">${it.i ? `<span class="cc-dic">${it.i}</span>` : ''}<div><h2>${esc(it.t)}</h2>
+          <span class="cc-tag">${esc(gr.label)}</span></div></div>
+        <p class="cc-d">${it.d}</p>
+        ${it.a ? `<div class="cc-a">🛵 <b>Like this:</b> ${it.a}</div>` : ''}
+        ${it.ex ? codeBlock({ src: it.ex, title: 'Example' }) : ''}
+        ${c.hi ? `<div class="cc-hi"><small>ROMAN TELUGU</small>${c.hi}</div>` : ''}
+        <p class="cc-hint">Click any box above or below to explain it here.</p>`;
+      wireCopy(detail);
+    };
+    main.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { show(+b.dataset.i); if (b.classList.contains('cc-chip')) detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
+    show(0);
+    renderNav(0);
+  }
+
   function route() {
     const h = location.hash.slice(1);
     $('#sidebar').classList.remove('open');
@@ -687,6 +749,8 @@
     if (h.startsWith('day-')) lesson(parseInt(h.slice(4), 10));
     else if (h === 'classes') classesHome();
     else if (h.startsWith('class-')) { const [, id, tab] = h.match(/^class-(\d+)(?:-(lab|\d+))?$/) || []; classView(id, tab); }
+    else if (h === 'concepts') conceptsHome();
+    else if (h.startsWith('concept-')) conceptView(h.slice(8));
     else if (h === 'glossary') glossary();
     else if (h === 'setup') setup();
     else if (h === 'generate') cliGuide();
