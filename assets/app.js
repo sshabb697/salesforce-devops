@@ -10,7 +10,7 @@
       k.replace(/^d(\d+)(?=-|$)/, (all, n) => window.LEGACY_DAY_IDS[n - 1] || all), v]));
     return Object.assign({}, old, { done: rename(old.done), quiz: rename(old.quiz), lab: rename(old.lab), notes: rename(old.notes) });
   }
-  const state = Object.assign({ done: {}, quiz: {}, lab: {}, notes: {}, trainer: false, theme: 'light', open: {} },
+  const state = Object.assign({ done: {}, quiz: {}, lab: {}, notes: {}, iq: {}, trainer: false, theme: 'light', open: {} },
     readStore(STORE_KEY) || migrate(readStore(OLD_STORE_KEY)));
   const save = () => localStorage.setItem(STORE_KEY, JSON.stringify(state));
 
@@ -140,6 +140,7 @@
         </div>
         <div class="callout ok">🎓 <b>New: classes with slides and step-by-step labs.</b> All 30 classes are ready: foundations, VS Code & CLI, Change Sets, Workbench, ANT, safe deploys, branching, scratch orgs, JWT, quality gates, delta deploys, GitHub Actions and Azure DevOps pipelines, Copado, Flosum, DevOps Center, Gearset, release management, security and AI in DevOps, and a capstone with demo and interview prep. <a href="#classes"><b>Open the classes →</b></a></div>
         <div class="callout info">🧩 <b>New: Concept Cards.</b> Objects, fields, permission sets, Git, deploys and pipelines explained in one picture each. <a href="#concepts"><b>Open the cards →</b></a></div>
+        <div class="callout ok">🎤 <b>New: Interview Cards.</b> ${(COURSE.interview || { cards: [] }).cards.length} common Salesforce DevOps interview questions, each with a short answer and a picture. Practise and mark the ones you know. <a href="#interview"><b>Start practising →</b></a></div>
         <div class="callout info">🛠️ <b>New here? Start small:</b> build one tiny app with six tools. <a href="#build"><b>Build It 6 Ways →</b></a></div>
         <div class="callout ok">📦 <b>Shared sample app:</b> <code>acme-salesforce/</code> is a ready DX project (Project__c, Apex, LWC, Flow, CI starters).
           Use one app across CLI → GitHub → Azure DevOps → Copado.
@@ -741,16 +742,147 @@
     renderNav(0);
   }
 
+  // ---------- interview cards (data/interview.js) ----------
+  // Marks are saved by card id in state.iq: 1 = I know this, 2 = practise again.
+  let ivState = null; // { id, reveal } while one interview card is on screen
+  const ivFilter = { lvl: 'All', status: 'All' };
+  const ivMark = id => (state.iq || {})[id] || 0;
+  const ivOrder = () => COURSE.interview.sections.flatMap(s => s.ids).filter(id => COURSE.interview.cards.some(c => c.id === id));
+  const ivCard = id => COURSE.interview.cards.find(c => c.id === id);
+  const ivStatusOk = id => ivFilter.status === 'All' || (ivFilter.status === 'New' && !ivMark(id)) ||
+    (ivFilter.status === 'Known' && ivMark(id) === 1) || (ivFilter.status === 'Again' && ivMark(id) === 2);
+  const ivShown = () => ivOrder().filter(id => (ivFilter.lvl === 'All' || ivCard(id).lvl === ivFilter.lvl) && ivStatusOk(id));
+
+  function ivLearn(ref) {
+    const [kind, id] = ref.split(':');
+    if (kind === 'day') { const d = days.find(x => x.key === id); return d && `<a href="#day-${d.n}">📘 Day ${d.n}: ${esc(d.t)}</a>`; }
+    if (kind === 'class') { const c = COURSE.classes.find(x => String(x.id) === id); return c && `<a href="#class-${c.id}">🎓 Class ${c.id}: ${esc(c.title)}</a>`; }
+    if (kind === 'concept') { const c = COURSE.concepts && COURSE.concepts.cards.find(x => x.id === id); return c && `<a href="#concept-${c.id}">🧩 Concept card: ${esc(c.title)}</a>`; }
+    return '';
+  }
+
+  function ivVisual(v) {
+    const box = ([i, t, s], cls = 'iv-box') => `<div class="${cls}"><span class="iv-ic">${i}</span><b>${t}</b>${s ? `<small>${s}</small>` : ''}</div>`;
+    if (v.type === 'flow') return `<div class="iv-flow">${v.steps.map(s => box(s)).join('<span class="iv-arrow" aria-hidden="true">➜</span>')}</div>`;
+    if (v.type === 'grid') return `<div class="iv-grid">${v.items.map(s => box(s)).join('')}</div>`;
+    if (v.type === 'stack') return `<div class="iv-stack${v.pyramid ? ' pyramid' : ''}">${v.layers.map((s, k) => `<div class="iv-layer" style="--k:${k};--n:${v.layers.length}">${box(s)}</div>`).join('')}</div>`;
+    if (v.type === 'compare') {
+      const side = ([i, t, lines], cls) => `<div class="iv-side ${cls}"><div class="iv-side-h"><span class="iv-ic">${i}</span><b>${t}</b></div><ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul></div>`;
+      return `<div class="iv-compare">${side(v.left, 'l')}<div class="iv-vs">${esc(v.vs || 'vs')}</div>${side(v.right, 'r')}</div>`;
+    }
+    return '';
+  }
+
+  function interviewHome() {
+    const iv = COURSE.interview;
+    if (!iv) return home();
+    ivState = null;
+    const all = ivOrder(), known = all.filter(id => ivMark(id) === 1).length, again = all.filter(id => ivMark(id) === 2).length;
+    const shown = new Set(ivShown());
+    const chip = (group, val, label) => `<button class="iv-chip ${ivFilter[group] === val ? 'on' : ''}" data-g="${group}" data-v="${val}">${label}</button>`;
+    main.innerHTML = `<div class="eyebrow">Get ready for the job</div><h1>🎤 Interview Cards</h1>
+      <div class="card"><p>${iv.intro}</p>
+        <div class="iv-progress"><div class="iv-bar"><i style="width:${all.length ? known / all.length * 100 : 0}%"></i><i class="again" style="width:${all.length ? again / all.length * 100 : 0}%"></i></div>
+          <span><b>${known}</b> of ${all.length} known · <b>${again}</b> to practise</span></div>
+        <div class="iv-filters"><span>Level</span>${chip('lvl', 'All', 'All')}${chip('lvl', 'Basic', '🟢 Basic')}${chip('lvl', 'Mid', '🟡 Mid')}${chip('lvl', 'Senior', '🔴 Senior')}</div>
+        <div class="iv-filters"><span>Show</span>${chip('status', 'All', 'All')}${chip('status', 'New', 'Not tried')}${chip('status', 'Again', '🔁 Practise again')}${chip('status', 'Known', '✅ Known')}</div>
+        <div class="iv-actions"><button class="btn" id="ivRandom">🔀 Practise a random card</button>
+          ${known + again ? '<button class="btn secondary" id="ivReset">Clear my marks</button>' : ''}</div></div>
+      ${shown.size ? iv.sections.map(s => {
+        const ids = s.ids.filter(id => shown.has(id));
+        return ids.length ? `<h2>${esc(s.title)}</h2><div class="iv-index">${ids.map(id => {
+          const c = ivCard(id), m = ivMark(id);
+          return `<a class="iv-tile lvl-${c.lvl} ${m === 1 ? 'known' : m === 2 ? 'again' : ''}" href="#interview-${c.id}">
+            <span class="iv-tile-top"><span class="iv-lvl">${c.lvl}</span><span class="iv-state">${m === 1 ? '✅' : m === 2 ? '🔁' : '❔'}</span></span>
+            <b>${esc(c.q)}</b><small>Tap to answer →</small></a>`;
+        }).join('')}</div>` : '';
+      }).join('') : '<div class="card"><p>No cards match these filters.</p></div>'}`;
+    main.querySelectorAll('.iv-chip').forEach(b => b.onclick = () => { ivFilter[b.dataset.g] = b.dataset.v; interviewHome(); });
+    $('#ivRandom').onclick = () => ivRandom();
+    const r = $('#ivReset'); if (r) r.onclick = () => { if (confirm('Clear all your “known” and “practise again” marks?')) { state.iq = {}; save(); interviewHome(); } };
+    renderNav(0);
+  }
+
+  function ivRandom(skip) {
+    const pool = ivShown().filter(id => id !== skip);
+    const fresh = pool.filter(id => ivMark(id) !== 1);
+    const from = fresh.length ? fresh : pool;
+    if (!from.length) return interviewHome();
+    location.hash = 'interview-' + from[Math.floor(Math.random() * from.length)];
+  }
+
+  function interviewView(id, reveal) {
+    const iv = COURSE.interview, c = iv && ivCard(id);
+    if (!c) return interviewHome();
+    ivState = { id, reveal: !!reveal };
+    const order = ivShown().includes(id) ? ivShown() : ivOrder();
+    const i = order.indexOf(id), prev = order[i - 1], next = order[i + 1];
+    const sec = iv.sections.find(s => s.ids.includes(id));
+    const m = ivMark(id);
+    const learn = (c.learn || []).map(ivLearn).filter(Boolean);
+    main.innerHTML = `<div class="iv">
+      <div class="iv-crumb"><a href="#interview">🎤 Interview Cards</a> · ${esc(sec ? sec.title : '')} · card ${i + 1} of ${order.length}</div>
+      <section class="iv-q lvl-${c.lvl}">
+        <span class="iv-lvl">${c.lvl}</span>
+        <h1>${esc(c.q)}</h1>
+        ${reveal ? '' : `<p class="iv-think">🤔 Answer it out loud first, in two or three sentences. Then open the card.</p>
+          <button class="btn iv-reveal" id="ivReveal">Show answer <kbd>Space</kbd></button>`}
+      </section>
+      ${reveal ? `<section class="iv-ans">
+        <div class="iv-label">The short answer</div>
+        <p class="iv-a">${c.a}</p>
+        <div class="iv-label">In one picture</div>
+        <div class="iv-vis">${ivVisual(c.vis)}</div>
+        <div class="iv-cols">
+          <div><div class="iv-label">Say this to stand out</div><ul class="iv-say">${c.say.map(s => `<li>${s}</li>`).join('')}</ul></div>
+          <div>${c.like ? `<div class="iv-like">🛵 <b>Like this:</b> ${c.like}</div>` : ''}
+            ${c.hi ? `<div class="cc-hi"><small>ROMAN TELUGU</small>${c.hi}</div>` : ''}
+            ${c.trap ? `<div class="callout warn">⚠️ <b>Watch out:</b> ${c.trap}</div>` : ''}</div>
+        </div>
+        ${c.ex ? codeBlock({ src: c.ex, title: 'Example' }) : ''}
+        ${learn.length ? `<div class="iv-learn"><div class="iv-label">Learn it properly</div>${learn.join('')}</div>` : ''}
+        <div class="iv-markrow"><span>Did you know it?</span>
+          <button class="btn ${m === 1 ? 'done' : 'secondary'}" data-mark="1">✅ I knew this</button>
+          <button class="btn ${m === 2 ? 'again' : 'secondary'}" data-mark="2">🔁 Practise again</button></div>
+      </section>` : ''}
+      <div class="cc-nav">${prev ? `<a class="btn secondary" href="#interview-${prev}">← Previous</a>` : '<span></span>'}
+        <button class="btn secondary" id="ivRand">🔀 Random</button>
+        ${next ? `<a class="btn" href="#interview-${next}">Next →</a>` : '<a class="btn secondary" href="#interview">All cards</a>'}</div>
+    </div>`;
+    const rv = $('#ivReveal'); if (rv) rv.onclick = () => interviewView(id, true);
+    $('#ivRand').onclick = () => ivRandom(id);
+    main.querySelectorAll('[data-mark]').forEach(b => b.onclick = () => {
+      state.iq = state.iq || {};
+      const v = +b.dataset.mark;
+      if (state.iq[id] === v) delete state.iq[id]; else state.iq[id] = v;
+      save();
+      if (state.iq[id] && next) location.hash = 'interview-' + next; else interviewView(id, true);
+    });
+    wireCopy(main);
+    renderNav(0);
+  }
+
+  document.addEventListener('keydown', e => {
+    if (!ivState || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+    if ((e.key === ' ' || e.key === 'Enter') && !ivState.reveal) { e.preventDefault(); interviewView(ivState.id, true); }
+    const order = ivShown().includes(ivState.id) ? ivShown() : ivOrder(), i = order.indexOf(ivState.id);
+    if (e.key === 'ArrowRight' && order[i + 1]) location.hash = 'interview-' + order[i + 1];
+    if (e.key === 'ArrowLeft' && order[i - 1]) location.hash = 'interview-' + order[i - 1];
+  });
+
   function route() {
     const h = location.hash.slice(1);
     $('#sidebar').classList.remove('open');
     window.scrollTo(0, 0);
     deckState = null;
+    ivState = null;
     if (h.startsWith('day-')) lesson(parseInt(h.slice(4), 10));
     else if (h === 'classes') classesHome();
     else if (h.startsWith('class-')) { const [, id, tab] = h.match(/^class-(\d+)(?:-(lab|\d+))?$/) || []; classView(id, tab); }
     else if (h === 'concepts') conceptsHome();
     else if (h.startsWith('concept-')) conceptView(h.slice(8));
+    else if (h === 'interview') interviewHome();
+    else if (h.startsWith('interview-')) interviewView(h.slice(10));
     else if (h === 'glossary') glossary();
     else if (h === 'setup') setup();
     else if (h === 'generate') cliGuide();
