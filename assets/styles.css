@@ -436,15 +436,19 @@ table.gloss td:first-child { white-space: nowrap; font-weight: 600; }
 
 .iv-box { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 3px; padding: 12px 10px; border-radius: 12px;
   background: var(--panel); border: 1.5px solid var(--border); border-top: 4px solid var(--brand); min-width: 0; }
-.iv-box b { font-size: .98rem; line-height: 1.25; overflow-wrap: anywhere; }
-.iv-box small { color: var(--muted); font-size: .8rem; line-height: 1.35; overflow-wrap: anywhere; }
+.iv-box b { font-size: .98rem; line-height: 1.25; overflow-wrap: break-word; }
+.iv-box small { color: var(--muted); font-size: .8rem; line-height: 1.35; overflow-wrap: break-word; }
 .iv-ic { font-size: 1.6rem; line-height: 1.2; }
 .iv-flow { display: flex; align-items: stretch; gap: 6px; }
 .iv-flow .iv-box { flex: 1; }
 .iv-flow .iv-box:nth-of-type(5n+2) { border-top-color: #7c3aed; } .iv-flow .iv-box:nth-of-type(5n+3) { border-top-color: #e8820c; }
 .iv-flow .iv-box:nth-of-type(5n+4) { border-top-color: #16a34a; } .iv-flow .iv-box:nth-of-type(5n+5) { border-top-color: #dc2626; }
+.iv-flow.many .iv-box { padding: 10px 6px; }
+.iv-flow.many .iv-box b { font-size: .86rem; }
+.iv-flow.many .iv-box small { font-size: .74rem; }
+.iv-flow.many .iv-arrow { font-size: .9rem; }
 .iv-arrow { align-self: center; color: var(--muted); font-size: 1.1rem; flex: none; }
-.iv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.iv-grid { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 10px; }
 .iv-grid .iv-box:nth-child(4n+2) { border-top-color: #7c3aed; } .iv-grid .iv-box:nth-child(4n+3) { border-top-color: #e8820c; } .iv-grid .iv-box:nth-child(4n+4) { border-top-color: #16a34a; }
 .iv-stack { display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .iv-layer { width: 100%; }
@@ -476,6 +480,7 @@ table.gloss td:first-child { white-space: nowrap; font-weight: 600; }
   .iv-arrow { transform: rotate(90deg); }
   .iv-compare, .iv-cols { grid-template-columns: minmax(0, 1fr); }
   .iv-vs { justify-self: center; }
+  .iv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .iv-stack.pyramid .iv-layer { width: 100%; }
   .iv-layer .iv-box { flex-wrap: wrap; }
 }

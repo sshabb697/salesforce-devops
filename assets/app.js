@@ -763,8 +763,8 @@
 
   function ivVisual(v) {
     const box = ([i, t, s], cls = 'iv-box') => `<div class="${cls}"><span class="iv-ic">${i}</span><b>${t}</b>${s ? `<small>${s}</small>` : ''}</div>`;
-    if (v.type === 'flow') return `<div class="iv-flow">${v.steps.map(s => box(s)).join('<span class="iv-arrow" aria-hidden="true">➜</span>')}</div>`;
-    if (v.type === 'grid') return `<div class="iv-grid">${v.items.map(s => box(s)).join('')}</div>`;
+    if (v.type === 'flow') return `<div class="iv-flow${v.steps.length > 5 ? ' many' : ''}">${v.steps.map(s => box(s)).join('<span class="iv-arrow" aria-hidden="true">➜</span>')}</div>`;
+    if (v.type === 'grid') return `<div class="iv-grid" style="--cols:${v.items.length % 3 === 0 ? 3 : Math.min(v.items.length, 4)}">${v.items.map(s => box(s)).join('')}</div>`;
     if (v.type === 'stack') return `<div class="iv-stack${v.pyramid ? ' pyramid' : ''}">${v.layers.map((s, k) => `<div class="iv-layer" style="--k:${k};--n:${v.layers.length}">${box(s)}</div>`).join('')}</div>`;
     if (v.type === 'compare') {
       const side = ([i, t, lines], cls) => `<div class="iv-side ${cls}"><div class="iv-side-h"><span class="iv-ic">${i}</span><b>${t}</b></div><ul>${lines.map(l => `<li>${l}</li>`).join('')}</ul></div>`;
